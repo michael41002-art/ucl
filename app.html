@@ -719,12 +719,20 @@ async function load(){
 
  
 function rounds(){return [...new Set(S.data.matches.map(m=>m.round))].filter(Boolean).sort();}
+function activeRound(){
+  const rs=rounds(),t=now();
+  return rs.find(r=>S.data.matches.some(m=>m.round===r&&!m.final&&!m.note&&t-kick(m)<12*36e5))||rs[rs.length-1]||"";
+}
 function pickDefaultRound(){
   const rs=rounds();if(!rs.length){S.round=null;return;}
+  const act=activeRound();
   
-  try{const B=breakInfo();if(B&&rs.includes(B.r)&&!lsGet("ucl-brk-"+B.r)){lsSet("ucl-brk-"+B.r,"1");S.round=B.r;lsSet("ucl-round",B.r);S.gleague="all";return;}}catch(e){}
+  try{const B=breakInfo();if(B&&rs.includes(B.r)&&!lsGet("ucl-brk-"+B.r)){lsSet("ucl-brk-"+B.r,"1");lsSet("ucl-active",act);S.round=B.r;lsSet("ucl-round",B.r);S.gleague="all";return;}}catch(e){}
+  
+  const ae=document.activeElement,typing=!!(ae&&ae.matches("input")&&ae.closest("#games"));
+  if(act>(lsGet("ucl-active")||"")&&!typing){lsSet("ucl-active",act);S.round=act;lsSet("ucl-round",act);S.gleague="all";return;}
   if(S.round&&rs.includes(S.round))return;
-  S.round=rs.find(r=>S.data.matches.some(m=>m.round===r&&!m.final&&!locked(m)))||rs.find(r=>S.data.matches.some(m=>m.round===r&&!m.final))||rs[rs.length-1];
+  S.round=act;
 }
 function renderMe(){
   const me=S.data&&S.data.me;
@@ -1831,15 +1839,10 @@ function natParty(){
   (function f(t){const k=t-t0;x.clearRect(0,0,W,H);P.forEach(p=>{if(p.d){p.vy=Math.min(p.vy+0.03,4);p.x+=p.vx+Math.sin((k+p.r*500)/400);}else{p.vy+=0.33;p.vx*=0.99;p.x+=p.vx;}p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,Math.min(1,(T-k)/800));x.fillRect(-p.s/2,-p.s/2,p.s,p.s*1.6);x.restore();});if(k<T)requestAnimationFrame(f);else c.remove();})(t0);
 }
 function lastDoneRound(){const d=S.data;return rounds().filter(r=>{const ms=d.matches.filter(m=>m.round===r);return ms.length&&ms.every(m=>m.final)&&ms.some(m=>m.all&&m.all.length);}).sort().pop()||"";}
-function curWeek(){
-  const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jerusalem",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).formatToParts(new Date(now()));
-  const g=k=>(p.find(x=>x.type===k)||{}).value;const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
-  const d=new Date(Date.UTC(+g("year"),+g("month")-1,+g("day"))-((wd-5+7)%7)*864e5);return "w"+d.toISOString().slice(0,10);
-}
 function updateBadges(){
   const d=S.data;if(!d)return;
   const g=document.querySelector('nav.tabs [data-tab="games"]'),t=document.querySelector('nav.tabs [data-tab="table"]');
-  const cw=curWeek(),og=!!(d.me&&d.matches.some(m=>!locked(m)&&!m.mine&&!m.note&&(m.round===cw||kick(m)-now()<48*36e5)));
+  const cw=activeRound(),og=!!(d.me&&d.matches.some(m=>!locked(m)&&!m.mine&&!m.note&&(m.round===cw||kick(m)-now()<48*36e5)));
   if(g){if(og)g.setAttribute("data-dot","1");else g.removeAttribute("data-dot");}
   const bt=document.querySelector('nav.tabs [data-tab="me"]'),ob=bonusPending();if(bt){if(ob)bt.setAttribute("data-dot","1");else bt.removeAttribute("data-dot");}
   const lr=lastDoneRound();if(S.tab==="table"&&lr)lsSet("ucl-seen-round",lr);
