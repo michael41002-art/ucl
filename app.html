@@ -674,6 +674,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+// נתונים שנשמרים במכשיר כדי שמסך ייפתח מיד (כל פנייה לשרת לוקחת 1.5–3 שניות), ומתרעננים ברקע. ישן מ-max = כאילו אין
+const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
+const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
 const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUSY="השרת עמוס כרגע, מנסים שוב";
 const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
@@ -699,19 +702,24 @@ const ptsBadge=s=>s==null?"":`<span class="pts p${s}" dir="ltr">${s>0?"+":""}${s
 
  
 let loading=false;
+S.wrote=0;
+function applyNow(fn){S.wrote++;fn(S.data);renderAll();load();}
 async function load(){
   if(loading)return;loading=true;
   if(!S.data&&S.token){try{const c=JSON.parse(lsGet("ucl-state")||"null");if(c&&c.t===S.token&&c.d){S.data=c.d;S.stale=true;renderAll();}}catch(e){}}
+  const wrote=S.wrote;
   try{
     const d=await call("api_state",S.token||"");
+    if(wrote!==S.wrote){loading=false;return load();}
     S.clockSkew=Date.parse(d.serverTime)-Date.now();
     if(S.token&&!d.me){S.token=null;lsSet("ucl-token",null);}
     S.data=d;S.loadErr=null;S.stale=false;loadRetryN=0;clearTimeout(loadRetryT);
     
-    try{if(S.token&&d.me){const sig=JSON.stringify(Object.assign({},d,{serverTime:""}));if(sig!==S.cacheSig){S.cacheSig=sig;localStorage.setItem("ucl-state",JSON.stringify({t:S.token,d:d}));}}else{S.cacheSig=null;localStorage.removeItem("ucl-state");}}catch(e){}
+    try{if(S.token&&d.me){const sig=JSON.stringify(Object.assign({},d,{serverTime:""}));if(sig!==S.cacheSig){S.cacheSig=sig;localStorage.setItem("ucl-state",JSON.stringify({t:S.token,d:d}));}}else{S.cacheSig=null;localStorage.removeItem("ucl-state");devPut("chat",null);}}catch(e){}
   }catch(e){S.loadErr=errMsg(e);scheduleLoadRetry();}
   if(S.data&&S.token){pendRestore();flushAll();}
   loading=false;renderAll();
+  if(!S.loadErr)leaguePrefetch();
   pushInit();
   showNews();
   if(location.hash==="#admin")openAdminDeep();
@@ -944,11 +952,20 @@ function boldGuess(list){
     if(share>.34&&df<3)return;const s=(1-share)*3+df*.6+(+x.h + +x.a)*.3;if(s>bs){bs=s;best=x;}});
   return best;
 }
+function pvSave(id,d){
+  const all=(devGet("pv",864e5)||{d:{}}).d;all[id]={at:Date.now(),d:d};
+  Object.keys(all).sort((a,b)=>all[b].at-all[a].at).slice(20).forEach(k=>delete all[k]);devPut("pv",all);
+}
 async function togglePv(id){
   S.pvOpen=S.pvOpen||new Set();S.pv=S.pv||{};
   if(S.pvOpen.has(id)){S.pvOpen.delete(id);renderGames();return;}
+  // רקע שכבר נטען במכשיר מוצג מיד, ואם עברה רבע שעה מתעדכן ברקע
+  const saved=(devGet("pv",864e5)||{d:{}}).d,c=saved[id];
+  if(!S.pv[id]&&c&&Date.now()-c.at<216e5)S.pv[id]=c.d;
   S.pvOpen.add(id);renderGames();
-  if(!S.pv[id]){try{S.pv[id]=await call("api_preview",id);}catch(x){S.pv[id]={err:1};}renderGames();}
+  if(S.pv[id]&&!S.pv[id].err&&c&&Date.now()-c.at<9e5)return;
+  try{const d=await call("api_preview",id);S.pv[id]=d;if(d&&d.ok)pvSave(id,d);}catch(x){if(!S.pv[id])S.pv[id]={err:1};}
+  renderGames();
 }
 function qHtml(qq,lbl){
   const q=qq&&qq.round?qq:(S.data.questions||[]).find(x=>x.round===S.round);if(!q)return "";
@@ -2323,7 +2340,7 @@ async function groupInvite(g){
   try{await navigator.clipboard.writeText(text+"\n"+url);toast("ההזמנה הועתקה, אפשר להדביק בווטסאפ");}catch(e){toast("קוד ההזמנה: "+g.code);}
 }
 async function groupAct(fn,args,okMsg,after){
-  try{const r=await call(fn,S.token,...args);if(after)after(r);while(loading)await new Promise(w=>setTimeout(w,150));await load();if(okMsg)toast(typeof okMsg==="function"?okMsg(r):okMsg);return r;}catch(e){toast(errMsg(e));return null;}
+  try{const r=await call(fn,S.token,...args);if(after)after(r);applyNow(d=>{const id=fn==="api_group_leave"?args[0]:r.group&&r.group.id;if(!id)return;d.groups=(d.groups||[]).filter(g=>g.id!==id).concat(r.group||[]).sort((a,b)=>a.name.localeCompare(b.name,"he"));});if(okMsg)toast(typeof okMsg==="function"?okMsg(r):okMsg);return r;}catch(e){toast(errMsg(e));return null;}
 }
 function setGroup(id){S.tgroup=id||"";lsSet("ucl-tgroup",S.tgroup||null);}
 
@@ -2670,14 +2687,21 @@ document.addEventListener("submit",async e=>{
  
 const PRE=Date.parse("2026-10-30T00:00:00Z");
 const LGN={eng:"פרמייר ליג",esp:"לה ליגה",ger:"בונדסליגה",ita:"סרייה A",isr:"ליגת העל",ucl:"ליגת האלופות",nat:"נבחרות",c_isr:"גביע המדינה",c_eng:"הגביע האנגלי",c_efl:"גביע הליגה האנגלי",c_esp:"גביע המלך",c_ses:"הסופר קאפ הספרדי",c_ger:"הגביע הגרמני",c_ita:"הגביע האיטלקי",c_sit:"הסופר קאפ האיטלקי"};
-S.league=null;S.leagueAt=0;S.lsub="eng";S.leagueLoading=false;S.leagueErr="";
+S.lsub="eng";S.leagueLoading=false;S.leagueErr="";
+{const c=devGet("league",3*864e5);S.league=c?c.d:null;S.leagueAt=c?c.at:0;} // הטבלאות מהפעם הקודמת: המסך נפתח מיד ומתעדכן ברקע
 async function loadLeagueData(){
   if(S.leagueLoading)return;S.leagueLoading=true;
-  try{S.league=await call("api_league");S.leagueAt=Date.now();S.leagueErr="";}catch(e){S.leagueErr=errMsg(e);}
+  try{S.league=await call("api_league");S.leagueAt=Date.now();S.leagueErr="";if((S.league.leagues||[]).some(x=>x.table.length))devPut("league",S.league);}catch(e){S.leagueErr=errMsg(e);}
   S.leagueLoading=false;
   if(S.tab==="league")renderLeague();if(S.tab==="bonus")renderBonus();if(S.tab==="admin")renderAdmin();
 }
-function loadLeague(){renderLeague();if(!S.league||Date.now()-S.leagueAt>300000)loadLeagueData();}
+function loadLeague(){renderLeague();if(!S.league||Date.now()-S.leagueAt>300000)loadLeagueData();if(!lstatsGet(S.lsub))loadLstats(S.lsub);}
+// פעם אחת אחרי שהאפליקציה עלתה, בזמן פנוי: מביאים את הטבלאות מראש, כדי שגם הכניסה הראשונה למסך תהיה מיידית
+let leaguePre=false;
+function leaguePrefetch(){
+  if(leaguePre)return;leaguePre=true;
+  if(Date.now()-S.leagueAt>18e5)setTimeout(()=>{if(!document.hidden)loadLeagueData();},2500);
+}
 function renderLeague(){
   const el=$("#league");
   if(!S.league){el.innerHTML=S.leagueErr&&!S.leagueLoading?'<div class="empty"><strong>לא הצלחנו לטעון</strong>'+esc(S.leagueErr)+'</div>':'<div class="skl"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>';return;}
@@ -2691,14 +2715,19 @@ function renderLeague(){
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-x=lsub]");if(!t)return;S.lsub=t.dataset.s;renderLeague();});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-x=lview],[data-x=lcat]");if(!t)return;if(t.dataset.x==="lview")S.lview=t.dataset.s;else S.lcat=t.dataset.s;renderLeague();});
-S.lstats={};S.lstatsBusy={};
+S.lstats={};S.lstatsAt={};S.lstatsBusy={};
+function lstatsGet(k){
+  if(!S.lstats[k]){const c=devGet("ls-"+k,3*864e5);if(c){S.lstats[k]=c.d;S.lstatsAt[k]=c.at;}}
+  return S.lstats[k];
+}
 function loadLstats(k){
   if(S.lstatsBusy[k])return;S.lstatsBusy[k]=true;
-  call("api_leaguestats",k).then(d=>{S.lstats[k]=d||{cats:[]};}).catch(()=>{S.lstats[k]={cats:[]};}).then(()=>{S.lstatsBusy[k]=false;if(S.tab==="league")renderLeague();});
+  call("api_leaguestats",k).then(d=>{if(d&&d.cats&&d.cats.length){S.lstats[k]=d;devPut("ls-"+k,d);}else if(!S.lstats[k])S.lstats[k]={cats:[]};}).catch(()=>{if(!S.lstats[k])S.lstats[k]={cats:[]};}).then(()=>{S.lstatsAt[k]=Date.now();S.lstatsBusy[k]=false;if(S.tab==="league")renderLeague();});
 }
 function lstatsHtml(cur){
   if(!cur)return "";
-  const d=S.lstats[cur.key];
+  const d=lstatsGet(cur.key);
+  if(d&&Date.now()-S.lstatsAt[cur.key]>36e5)loadLstats(cur.key);
   if(!d){loadLstats(cur.key);return '<div class="skl"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>';}
   if(!d.cats||!d.cats.length)return '<div class="empty"><strong>אין עדיין סטטיסטיקות</strong>נסו שוב מאוחר יותר.</div>';
   const c=d.cats.find(x=>x.key===S.lcat)||d.cats[0];
@@ -2926,7 +2955,7 @@ document.addEventListener("click",async e=>{
   else if(a==="rulesOpen"){openRules();}
   else if(a==="rulesX"){closeRules();}
   else if(a==="profBack"){setTab(S.prevTab&&S.prevTab!=="profile"?S.prevTab:"table");window.scrollTo(0,0);}
-  else if(a==="favSave"){t.disabled=true;try{await call("api_profile",S.token,$("#favSel").value);if(document.activeElement)document.activeElement.blur();await load();toast("הקבוצה נשמרה");}catch(x){toast(errMsg(x));}t.disabled=false;}
+  else if(a==="favSave"){t.disabled=true;try{const v=$("#favSel").value;await call("api_profile",S.token,v);if(document.activeElement)document.activeElement.blur();applyNow(d=>{const p=d.me&&d.players.find(x=>x.id===d.me.id),q=d.teams.find(x=>x.key===v);if(p){p.favKey=v;p.fav=q?q.heb:"";}});toast("הקבוצה נשמרה");}catch(x){toast(errMsg(x));}t.disabled=false;}
 });
 const _setTab2=setTab;setTab=function(t){_setTab2(t);if(t==="profile")renderProfile();};
 const _renderAll=renderAll;renderAll=function(){_renderAll();renderProfile();};
@@ -3124,7 +3153,7 @@ function chatMsgHtml(m,prev){
     +'<div class="chcol"><div class="chb"'+(m.pend?"":' data-ch="sel" data-k="'+esc(key)+'" role="button" tabindex="0" aria-expanded="'+sel+'" aria-label="פעולות להודעה"')+'>'+b+'</div>'+chatReactsHtml(m)+(sel?chatActsHtml(m,mine):"")+'</div></div>';
 }
 function chatListHtml(){
-  if(!CH.loaded)return '<div class="empty">'+(CH.err?esc(CH.err)+' <button type="button" class="btn ghost" data-ch="reload">נסו שוב</button>':"טוען הודעות…")+'</div>';
+  if(!CH.loaded&&!CH.msgs.length)return '<div class="empty">'+(CH.err?esc(CH.err)+' <button type="button" class="btn ghost" data-ch="reload">נסו שוב</button>':"טוען הודעות…")+'</div>';
   const all=CH.msgs.concat(CH.pend),me=chatMe();
   if(!all.length)return '<div class="empty"><strong>עוד אין כאן הודעות</strong>תהיו הראשונים לכתוב משהו 👋</div>';
   let h=CH.more?'<div class="chmore"><button type="button" id="chOld" data-ch="old"'+(CH.oldBusy?" disabled":"")+'>'+(CH.oldBusy?"טוען…":"הודעות קודמות")+'</button></div>':"";
@@ -3170,7 +3199,8 @@ function renderChatCtx(){const c=$("#chCtx");if(c)c.innerHTML=chatCtxHtml();}
 function renderChat(){
   const el=$("#chat");if(!el||S.tab!=="chat")return;
   const me=chatMe();
-  if(CH.tok!==S.token){clearTimeout(CH.t);Object.assign(CH,{msgs:[],pend:[],cur:0,last:0,loaded:false,idle:0,mod:false,notif:"all",more:false,sel:null,err:"",reply:null,edit:null,ref:null,pin:null,tok:S.token});el.innerHTML="";}
+  if(CH.tok!==S.token){clearTimeout(CH.t);Object.assign(CH,{msgs:[],pend:[],cur:0,last:0,loaded:false,idle:0,mod:false,notif:"all",more:false,sel:null,err:"",reply:null,edit:null,ref:null,pin:null,tok:S.token});el.innerHTML="";
+    const c=me&&devGet("chat",7*864e5);if(c&&c.d.t===S.token){CH.msgs=c.d.msgs;CH.pin=c.d.pin;}} // ההודעות מהפעם הקודמת, עד שהשרת עונה
   if(!me){el.innerHTML=S.data?'<div class="empty"><strong>הצ\'אט של המשתתפים</strong>כדי לקרוא ולכתוב צריך להיכנס למשחק.<div style="margin-top:14px"><button class="btn" type="button" data-tab="games">לכניסה</button></div></div>':'<div class="empty">טוען…</div>';return;}
   chatAbh();
   if(!$("#chList"))el.innerHTML='<div id="chHead"></div><div class="chlist" id="chList" role="log" aria-live="polite" aria-label="הודעות"></div>'
@@ -3194,14 +3224,20 @@ function chatSchedule(){
   clearTimeout(CH.t);
   if(S.tab==="chat"&&!document.hidden)CH.t=setTimeout(chatPoll,CH.idle>24?15000:5000);
 }
+// התשובה הראשונה מהשרת מחליפה את ההודעות השמורות (ולא מתמזגת איתן): הודעה שנמחקה בינתיים לא נשארת
+function chatFresh(){if(!CH.loaded){CH.msgs=[];CH.cur=0;}}
 async function chatPoll(){
   if(CH.busy||S.tab!=="chat"||document.hidden||!S.token||!chatMe()||CH.tok!==S.token)return;
   CH.busy=true;clearTimeout(CH.t);
   const tok=S.token,first=!CH.loaded;
   try{
     const r=await call("api_chat",tok,first?0:CH.cur,CH.last);
-    if(tok===S.token){const ch=chatMerge(r);CH.loaded=true;CH.err="";CH.idle=ch?0:CH.idle+1;if(ch||first)renderChatList(first?"open":undefined);chatBadge();}
-  }catch(e){if(first&&tok===S.token){CH.err=errMsg(e);renderChatList();}CH.idle+=4;}
+    if(tok===S.token){
+      const saved=first&&!CH.loaded&&CH.msgs.length,away=saved&&!chatAtBottom()&&!$("#chNew"); // כבר גוללים בהודעות השמורות: לא מקפיצים
+      chatFresh();const ch=chatMerge(r);CH.loaded=true;CH.err="";CH.idle=ch?0:CH.idle+1;if(ch||first)renderChatList(first?(away?"keep":"open"):undefined);chatBadge();
+      if(ch||first)devPut("chat",{t:tok,msgs:CH.msgs.slice(-60),pin:CH.pin});
+    }
+  }catch(e){if(first&&tok===S.token){CH.err=errMsg(e);if(CH.msgs.length)toast(CH.err);else renderChatList();}CH.idle+=4;}
   CH.busy=false;chatSchedule();
 }
 async function chatLoadOld(){
@@ -3243,7 +3279,7 @@ async function chatSend(text,again){
   p.fail=false;CH.idle=0;renderChatList(true);
   try{
     const r=await call("api_chat_send",S.token,p.x,CH.cur,p.opts);
-    CH.pend=CH.pend.filter(x=>x!==p);chatMerge(r);CH.loaded=true;renderChatList(true);chatBadge();
+    CH.pend=CH.pend.filter(x=>x!==p);chatFresh();chatMerge(r);CH.loaded=true;renderChatList(true);chatBadge();
   }catch(e){p.fail=true;renderChatList();toast(errMsg(e));}
   chatSchedule();
 }
@@ -3376,7 +3412,7 @@ const _stC=setTab;setTab=function(t){
   const was=S.tab;
   if(t==="chat"&&was!=="chat"){CH.newFrom=chatSeen();CH.openAt=Date.now();}
   _stC(t);document.body.classList.toggle("inchat",t==="chat");
-  if(t==="chat"){CH.idle=0;renderChat();if(was!=="chat"&&CH.loaded)renderChatList("open");chatPoll();}
+  if(t==="chat"){CH.idle=0;renderChat();if(was!=="chat"&&(CH.loaded||CH.msgs.length))renderChatList("open");chatPoll();}
   else{clearTimeout(CH.t);if(was==="chat"){CH.sel=null;CH.newFrom=0;chatMenClose();}}
   chatBadge();
 };
