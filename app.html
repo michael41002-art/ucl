@@ -776,7 +776,7 @@ const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(
 
 const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
 const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
-const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUSY="השרת עמוס כרגע, מנסים שוב";
+const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="3cb6022",BUSY="השרת עמוס כרגע, מנסים שוב";
 const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
 
@@ -805,22 +805,45 @@ let loading=false;
 
 S.wrote=0;
 function applyNow(fn){S.wrote++;fn(S.data);renderAll();load();}
+
+const ST={t:null,sig:"",v:"",raw:"",old:""};
+function stBuild(){
+  const d=JSON.parse(ST.raw),o=JSON.parse(ST.old);
+  d.matches=o.m.concat(d.matches).sort((a,b)=>kick(a)-kick(b));d.questions=o.q.concat(d.questions);return d;
+}
+async function stateCall(again){
+  const t=S.token||"",ok=!again&&ST.t===t&&!!ST.raw,d=await call("api_state",t,{s:ok?ST.sig:"",h:ok?ST.v:""});
+  if(d.same&&ok){const x=stBuild();x.serverTime=d.serverTime;return x;}
+  if(!d.sig)return d; 
+  if(d.same||(!d.old&&!(ok&&d.oldV===ST.v))){if(again)throw new Error("הנתונים לא הגיעו במלואם, נסו שוב");return stateCall(true);}
+  if(d.old)ST.old=JSON.stringify(d.old);
+  delete d.old;ST.t=t;ST.sig=d.sig;ST.v=d.oldV;ST.raw=JSON.stringify(d);
+  return stBuild();
+}
+
+function stFromDevice(){
+  try{
+    const c=JSON.parse(lsGet("ucl-state")||"null");if(!c||c.t!==S.token)return null;
+    if(!c.raw)return c.d||null;
+    ST.t=c.t;ST.sig=c.sig;ST.v=c.v;ST.raw=c.raw;ST.old=c.old;return stBuild();
+  }catch(e){ST.t=null;ST.raw="";return null;}
+}
 async function load(){
   if(loading)return;loading=true;
-  if(!S.data&&S.token){try{const c=JSON.parse(lsGet("ucl-state")||"null");if(c&&c.t===S.token&&c.d){S.data=c.d;S.stale=true;renderAll();}}catch(e){}}
+  if(!S.data&&S.token){const c=stFromDevice();if(c){S.data=c;S.stale=true;try{renderAll();}catch(e){}}}
   const wrote=S.wrote;
   try{
-    const d=await call("api_state",S.token||"");
+    const d=await stateCall();
     if(wrote!==S.wrote){loading=false;return load();}
     S.clockSkew=Date.parse(d.serverTime)-Date.now();
     if(S.token&&!d.me){S.token=null;lsSet("ucl-token",null);}
     S.data=d;S.loadErr=null;S.stale=false;loadRetryN=0;clearTimeout(loadRetryT);
     
-    try{if(S.token&&d.me){const sig=JSON.stringify(Object.assign({},d,{serverTime:""}));if(sig!==S.cacheSig){S.cacheSig=sig;localStorage.setItem("ucl-state",JSON.stringify({t:S.token,d:d}));}}else{S.cacheSig=null;localStorage.removeItem("ucl-state");devPut("chat",null);}}catch(e){}
+    try{if(S.token&&d.me){if(d.sig&&d.sig!==S.cacheSig){localStorage.setItem("ucl-state",JSON.stringify(ST));S.cacheSig=d.sig;}}else{S.cacheSig=null;localStorage.removeItem("ucl-state");devPut("chat",null);}}catch(e){}
   }catch(e){S.loadErr=errMsg(e);scheduleLoadRetry();}
   if(S.data&&S.token){pendRestore();flushAll();}
   loading=false;renderAll();
-  if(!S.loadErr)leaguePrefetch();
+  if(!S.loadErr){leaguePrefetch();errFlush();}
   pushInit();
   showNews();
   if(location.hash==="#admin")openAdminDeep();
@@ -871,7 +894,28 @@ function scheduleLoadRetry(){
 }
 
 function logErr(where,e){
-  try{console.error(where,e);const l=JSON.parse(lsGet("ucl-errors")||"[]");l.push({t:new Date().toISOString(),w:where,m:String((e&&(e.stack||e.message))||e).slice(0,400)});lsSet("ucl-errors",JSON.stringify(l.slice(-20)));}catch(x){}
+  try{console.error(where,e);const l=JSON.parse(lsGet("ucl-errors")||"[]");l.push({t:new Date().toISOString(),w:where,m:String((e&&(e.stack||e.message))||e).slice(0,400)});lsSet("ucl-errors",JSON.stringify(l.slice(-20)));errQueue(where,e);}catch(x){}
+}
+
+const ERRQ={q:[],t:null};
+function errQueue(where,e){
+  const msg=String((e&&e.message)||e||"");
+  
+  if(!msg||/^[\u0590-\u05FF]/.test(msg)||/^Script error|ResizeObserver loop/.test(msg))return;
+  const at=String((e&&e.stack)||"").split("\n").slice(1).map(s=>(/^\s*at ([\w$.]+)|^([\w$.]+)@/.exec(s)||[])).map(x=>x[1]||x[2]).filter(Boolean).slice(0,3).join(" < ");
+  const m=(msg+(at?" ["+at+"]":"")).slice(0,220),k=String(where)+"|"+m,sent=JSON.parse(lsGet("ucl-errsent")||"{}");
+  if(Date.now()-(sent[k]||0)<36e5||ERRQ.q.some(x=>x.k===k))return;
+  ERRQ.q.push({k:k,w:String(where).slice(0,40),m:m,d:/iPhone|iPad/.test(navigator.userAgent)?"אייפון":/Android/.test(navigator.userAgent)?"אנדרואיד":"מחשב"});
+  if(ERRQ.q.length>5)ERRQ.q.shift();
+  clearTimeout(ERRQ.t);ERRQ.t=setTimeout(errFlush,4000);
+}
+async function errFlush(){
+  const q=ERRQ.q;if(!q.length||!S.token||navigator.onLine===false)return;
+  ERRQ.q=[];
+  try{
+    const r=await call("api_err",S.token,q.map(x=>({w:x.w,m:x.m,d:x.d,b:typeof BUILD==="string"?BUILD:""})));if(!r||!r.ok)throw 0;
+    const s=JSON.parse(lsGet("ucl-errsent")||"{}"),n={};Object.keys(s).forEach(k=>{if(Date.now()-s[k]<36e5)n[k]=s[k];});q.forEach(x=>{n[x.k]=Date.now();});lsSet("ucl-errsent",JSON.stringify(n));
+  }catch(x){ERRQ.q=q.concat(ERRQ.q).slice(-5);}
 }
 window.addEventListener("error",e=>logErr("error",e.error||e.message));
 window.addEventListener("unhandledrejection",e=>logErr("promise",e.reason));
@@ -926,7 +970,7 @@ function matchRow(m){
     const st=S.saveState[m.id];
     const stTxt=st?saveHtml(st):(me&&!m.mine?`<span class="save">עוד לא ניחשת</span>`:"");
     const jk=me?`<button type="button" class="jk${m.joker?" on":""}" data-x="joker" data-mid="${m.id}" aria-pressed="${!!m.joker}" title="ג'וקר: נקודות כפולות במשחק הזה">x2 ג'וקר</button>`:"";
-    foot=`<div class="foot"><span>${m.count} מתוך ${S.data.players.length} ניחשו</span><span class="ctl"><span id="st-${m.id}">${stTxt}</span>${jk}</span></div>`;
+    foot=`<div class="foot"><span>${me?m.count+" מתוך "+S.data.players.length+" ניחשו":m.count===1?"ניחוש אחד":m.count+" ניחושים"}</span><span class="ctl"><span id="st-${m.id}">${stTxt}</span>${jk}</span></div>`;
   }else{
     const jt=m.joker?' <span class="tag">x2</span>'+(m.note&&!m.final?' <button type="button" class="jk on" data-x="joker" data-mid="'+m.id+'" title="המשחק נדחה: אפשר להעביר את הג׳וקר למשחק אחר במחזור">הורדת הג׳וקר</button>':""):"";
     foot=me?`<div class="foot">${m.mine?`<span class="mine">הניחוש שלך ${sc(m.mine.h,m.mine.a)} ${ptsBadge(m.minePts)}${jt}</span>`:(kick(m)<PRE?`<span class="mine">לפני שהתחלנו לנחש</span>`:`<span class="mine">לא ניחשת</span>`)}</div>`:"";
@@ -1384,7 +1428,7 @@ function adminParts(){
 }
  
 
-const ATASK={sync:["results","syncnow","עדכון עכשיו"],syncfail:["results","syncnow","עדכון עכשיו"],isr:["main","go","לליגת העל",{s:"games",open:"isr"}],chat:["chat","go","לדיווחים",{s:"msgs",to:"ax-reports"}],drafts:["results","go","לאישור",{s:"games",f:"draft"}],stale:["results","go","להזנת תוצאות",{s:"games",f:"wait"}],qwait:["questions","go","לשאלות",{s:"games",open:"pq"}],soon:["messages","go","מי חסר",{s:"now",to:"ax-miss"}]};
+const ATASK={sync:["results","syncnow","עדכון עכשיו"],syncfail:["results","syncnow","עדכון עכשיו"],isr:["main","go","לליגת העל",{s:"games",open:"isr"}],chat:["chat","go","לדיווחים",{s:"msgs",to:"ax-reports"}],drafts:["results","go","לאישור",{s:"games",f:"draft"}],stale:["results","go","להזנת תוצאות",{s:"games",f:"wait"}],qwait:["questions","go","לשאלות",{s:"games",open:"pq"}],errs:["main","go","לתקלות",{s:"sys",open:"errs"}],soon:["messages","go","מי חסר",{s:"now",to:"ax-miss"}]};
 function admTasks(P){return ((P.D.kpi&&P.D.kpi.alerts)||[]).filter(a=>{const d=ATASK[a.k];return !d||(d[0]==="main"?isMain():can(d[0]));});}
 function admGoBtn(o,label){return '<button type="button" class="btn small" data-ax="go" data-s="'+o.s+'"'+(o.f?' data-f="'+o.f+'"':'')+(o.open?' data-open="'+o.open+'"':'')+(o.to?' data-to="'+o.to+'"':'')+'>'+label+'</button>';}
 function admTaskRow(a){
@@ -1488,6 +1532,9 @@ function sysCards(){
   const T=X.triggers;
   C.trig='<div class="card"><h2>משימות אוטומטיות</h2>'+(T.error?'<p class="err2">'+esc(T.error)+'</p>':T.list.map(t=>'<div class="arow"><span class="names2">'+'<i class="ad-dot '+(t.n===1?'':t.n?'warn':'bad')+'" aria-hidden="true"></i>'+esc(t.he)+'<small class="meta2">'+(t.n===1?'פעיל':t.n?'רשום '+t.n+' פעמים':'חסר')+'</small></span></div>').join(""))+'<p class="muted2">עדכון אחרון: '+(X.sync.at?tf.format(new Date(X.sync.at))+' ('+ago(X.sync.at)+')':'עוד לא')+(X.sync.fails?' · '+X.sync.fails+' כשלים ברצף':'')+'</p>'+(X.sync.res?'<p class="muted2" dir="auto">'+esc(X.sync.res)+'</p>':'')+'<div class="row"><button type="button" class="btn ghost small" data-ax="sysTrig">בדיקה ותיקון של המשימות</button><button type="button" class="btn ghost small" data-ax="sysCache">ניקוי מטמון</button></div></div>';
   
+  const er=X.errs||[];
+  C.errs='<div class="card"><div class="summary"><h2>תקלות</h2>'+(er.length?'<button type="button" class="btn ghost small" data-ax="errClear">ניקוי הרשימה</button>':'')+'</div><p>'+(er.length?'מה שנשבר אצל השחקנים או בשרת, האחרון למעלה. בלי שמות ובלי פרטים אישיים.':'לא דווחה אף תקלה.')+'</p>'+er.map(r=>'<div class="arow"><span class="names2"><span dir="auto">'+esc(r.w)+'</span><small class="meta2" dir="ltr" style="text-align:end;overflow-wrap:anywhere">'+esc(r.m)+'</small><small class="meta2">'+(r.n===1?'פעם אחת':r.n+' פעמים')+(r.players?', '+(r.players===1?'אצל שחקן אחד':'אצל '+r.players+' שחקנים'):'')+(r.dev.length?', '+r.dev.map(esc).join(" ו־"):'')+'. לאחרונה '+ago(r.last)+(r.build?', גרסה <bdi>'+esc(r.build)+'</bdi>':'')+'</small></span></div>').join("")+'</div>';
+  
   C.sheets='<div class="card"><h2>הלשוניות בגיליון</h2>'+X.sheets.map(s=>'<div class="arow"><span class="names2">'+(s.exists&&s.missing.length?'<i class="ad-dot warn" aria-hidden="true"></i>':'')+esc(s.name)+'<small class="meta2">'+(s.exists?s.rows+' שורות'+(s.missing.length?' · חסרות עמודות: '+s.missing.map(esc).join(", "):''):'עוד לא נוצרה (תיווצר כשתצטרך)')+'</small></span></div>').join("")+'</div>';
   
   C.exp='<div class="card"><h2>גיבוי ידני</h2><p>הורדה של לשונית כקובץ CSV. בלי קודים, אסימונים, מיילים והתראות.</p><div class="row"><select id="sysExp">'+SYS_EXPORT.map(e=>'<option value="'+e[0]+'">'+e[1]+'</option>').join("")+'</select><button type="button" class="btn ghost small" data-ax="sysExport">הורדה</button></div></div>';
@@ -1500,6 +1547,7 @@ document.addEventListener("click",async e=>{
   if(a==="sysReload")sysRefresh();
   else if(a==="sysMaint"){const on=t.dataset.on==="1";if(!confirm(on?"להפעיל מצב תחזוקה? השחקנים לא יוכלו לשנות ניחושים עד שתסיים.":"לסיים את התחזוקה?"))return;t.disabled=true;try{await call("api_admin_maintenance",S.adminCode,on,on?($("#sysMsg").value||""):"");toast(on?"מצב תחזוקה הופעל":"התחזוקה הסתיימה");await sysRefresh();load();}catch(x){toast(errMsg(x));t.disabled=false;}}
   else if(a==="sysTrig"){t.disabled=true;try{const r=await call("api_admin_triggers_fix",S.adminCode);toast(r.done.length?r.done.join(", "):"כל המשימות תקינות");await sysRefresh();}catch(x){toast(errMsg(x));t.disabled=false;}}
+  else if(a==="errClear"){if(!confirm("לנקות את רשימת התקלות?"))return;t.disabled=true;try{await call("api_admin_errors_clear",S.adminCode);toast("הרשימה נוקתה");await sysRefresh();S.adashAt=0;loadDash();}catch(x){toast(errMsg(x));t.disabled=false;}}
   else if(a==="sysCache"){if(!confirm("לנקות את המטמון? הטעינה הבאה תהיה קצת יותר איטית."))return;t.disabled=true;try{await call("api_admin_cache_clear",S.adminCode);toast("המטמון נוקה");t.disabled=false;}catch(x){toast(errMsg(x));t.disabled=false;}}
   else if(a==="sysExport"){const k=$("#sysExp").value;t.disabled=true;try{const r=await call("api_admin_export",S.adminCode,k);const b=new Blob(["﻿"+r.csv],{type:"text/csv;charset=utf-8"}),u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download=r.name+"-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast("הורדו "+r.rows+" שורות");}catch(x){toast(errMsg(x));}t.disabled=false;}
 });
@@ -2584,6 +2632,7 @@ function renderAdmin(){
     can("chat")&&admTool("words","מילים חסומות",chatWordsHtml,"הודעה עם מילה כזאת לא נשלחת")]);
   else body=P.status+(maintOn()?sysPart("maint"):"")+admMore([
     admTool("rules","חוקי ניקוד וסימולציה",rulesHtml,"מה היה קורה עם חוקים אחרים"),
+    admTool("errs","תקלות",()=>sysPart("errs"),"מה נשבר אצל השחקנים"),
     admTool("integ","תקינות הנתונים",()=>S.sys?sysPart("top")+sysPart("integ"):sysPart("top"),"בדיקה של הגיליון"),
     admTool("trig","משימות אוטומטיות ומטמון",()=>sysPart("trig"),"מה רץ ומתי"),
     admTool("sheets","הלשוניות בגיליון",()=>sysPart("sheets"),"כמה שורות בכל אחת"),
@@ -3694,7 +3743,7 @@ const isLiveNow=m=>!m.final&&!m.note&&locked(m)&&kick(m)<=now()&&now()-kick(m)<9
 const ngBase=(p,j)=>p==null?null:j?p/2:p;
 
 function ngVerdict(c){
-  if(!S.data.me)return {k:"none",t:"הניחושים של כולם כאן"};
+  if(!S.data.me)return {k:"none",t:"כדי לראות את הניחושים צריך להיכנס"};
   if(!c.mine)return {k:"none",t:"לא ניחשת במשחק הזה"};
   if(c.minePts==null||!(c.final))return {k:"wait",t:"מחכים לתוצאה"};
   const b=ngBase(c.minePts,c.joker),now0=c.live?"כרגע: ":"";
@@ -3815,7 +3864,7 @@ function liveInfoHtml(m,c,k,v){
   const rows=(c.all||[]).map(x=>({x:x,r:by[x.name]||{rank:"",pts:""}})).sort((p,q)=>(p.r.rank||999)-(q.r.rank||999)||p.x.name.localeCompare(q.x.name,"he"));
   return '<div class="ng-head'+(v.k==="exact"?" ex":"")+'"><div aria-live="polite"><h2>'+esc(v.t)+'</h2>'+(c.mine?'<p>הניחוש שלך: <bdi dir="rtl">'+sc(c.mine.h,c.mine.a)+'</bdi>'+(m.joker?", עם ג'וקר":"")+'</p>':"")+'</div>'+(v.p!=null?'<b class="ng-plus" dir="ltr">+'+v.p+'</b>':"")+'</div>'
     +(tl?'<div class="ng-if">'+tl+'</div>':"")
-    +(rows.length?'<div class="ng-lt"><span>'+(c.live?"הטבלה אם זה ייגמר ככה":"מי ניחש מה")+'</span><span>נק׳</span></div><ul class="ng-rows">'+rows.map(o=>'<li class="ng-row'+(o.x.me?" me":"")+'" data-n="'+esc(o.x.name)+'"><span class="rk">'+o.r.rank+'</span><b>'+esc(o.x.name)+(o.x.joker?' <u>x2</u>':"")+'</b><span class="gs"><bdi dir="rtl">'+sc(o.x.h,o.x.a)+'</bdi>'+(o.x.pts?' <i dir="ltr">+'+o.x.pts+'</i>':"")+'</span><b class="tp">'+o.r.pts+'</b></li>').join("")+'</ul>':m.all?'<p class="ng-none">אף אחד לא ניחש את המשחק הזה.</p>':m.count?'<p class="ng-none">הניחושים של כולם נטענים.</p>':"")
+    +(rows.length?'<div class="ng-lt"><span>'+(c.live?"הטבלה אם זה ייגמר ככה":"מי ניחש מה")+'</span><span>נק׳</span></div><ul class="ng-rows">'+rows.map(o=>'<li class="ng-row'+(o.x.me?" me":"")+'" data-n="'+esc(o.x.name)+'"><span class="rk">'+o.r.rank+'</span><b>'+esc(o.x.name)+(o.x.joker?' <u>x2</u>':"")+'</b><span class="gs"><bdi dir="rtl">'+sc(o.x.h,o.x.a)+'</bdi>'+(o.x.pts?' <i dir="ltr">+'+o.x.pts+'</i>':"")+'</span><b class="tp">'+o.r.pts+'</b></li>').join("")+'</ul>':m.all?'<p class="ng-none">אף אחד לא ניחש את המשחק הזה.</p>':m.count&&S.data.me?'<p class="ng-none">הניחושים של כולם נטענים.</p>':"")
     +'<div class="mn-two">'+(rows.length?'<button type="button" class="mn-b2" data-x="ngView" data-v="reveal" data-k="v">מי הלך עם מי</button>':"")+(S.data.me?'<button type="button" class="mn-b2" data-x="ngChat" data-k="c">דיון בצ\'אט</button>':"")+'</div>';
 }
 
@@ -3908,6 +3957,7 @@ function standHtml(rows,all){
 function renderTableInner(){
   const el=$("#table");if(!S.data)return;
   const d=S.data,g=curGroup(),lv=S.tround!=="all"&&S.tround||S.gman?"":liveTableHtml(),top='<div class="sn-top"><h2>'+(lv?"הטבלה עכשיו":"הטבלה")+'</h2>'+(!d.me?"":S.gman?'<button type="button" class="sn-pick" data-x="gman">סגירה</button>':'<button type="button" class="sn-pick" data-x="snOpen" data-k="group" aria-haspopup="dialog"><span>'+esc(g?g.name:"כולם")+'</span>'+ICO("M6 9l6 6 6-6",18)+'</button>')+'</div>'+groupBarHtml();
+  if(!d.me){el.innerHTML='<div class="tstack">'+top+'<div class="empty"><strong>הטבלה פתוחה למשתתפים</strong>כדי לראות את הדירוג ואת הניחושים צריך להיכנס.<div style="margin-top:14px"><button type="button" class="btn" data-tab="games">למסך הכניסה</button></div></div></div>';return;}
   if(!d.standings.length){el.innerHTML='<div class="tstack">'+top+'<div class="empty"><strong>הטבלה ריקה</strong>ברגע שהחברים יצטרפו וינחשו, הדירוג יופיע כאן.</div></div>';return;}
   const done=rounds().filter(r=>d.matches.some(m=>m.round===r&&m.final&&m.all&&m.all.length));
   if(!S.tround||(S.tround!=="all"&&done.indexOf(S.tround)<0))S.tround="all";
@@ -4210,7 +4260,7 @@ function bnNatHtml(){
   const d=S.data,b=d.bonus,N=b.nat;if(!N)return "";
   const open=bnNatOpen(),v=bnMine("nat"),row=(b.all||[]).find(x=>x.me),per=row&&row.per?row.per.nat:null,tint=bnTint("nat",v);
   const sub=open?(d.me?"אפשר לשנות עד "+fFull.format(new Date(N.lockAt)):"כדי לבחור צריך להיכנס"):N.answer?"זכתה: "+N.answer+(per>0?". "+ptsTxt(per):""):"הבחירות ננעלו. הנקודות ייכנסו כשהטורניר ייגמר";
-  const btn=open?(d.me?(v?"לשנות":"לבחור"):""):"מה בחרו";
+  const btn=open?(d.me?(v?"לשנות":"לבחור"):""):d.me?"מה בחרו":"";
   return '<div class="bn-nat'+(tint?" on":"")+'"'+(tint?' style="'+tint+'"':"")+'><div><p>מי תזכה בליגת האומות?</p><b>'+(v?esc(v):d.me?(open?"עוד לא בחרת":"לא נבחרה נבחרת"):"ליגת האומות")+'</b><p>'+esc(sub)+'</p></div>'+(btn?'<button type="button" class="mn-go'+(v||!open?" bn-soft":"")+'" data-x="bnT" data-k="nat" aria-haspopup="dialog">'+btn+'</button>':"")+'</div>';
 }
 function periodQHtml(open){
@@ -4228,7 +4278,7 @@ function renderBonus(){
   const now1=(bnNatOpen()?nat:"")+qo;
   if(now1)h+='<h3 class="bn-h">פתוח עכשיו</h3>'+now1;
   h+='<h3 class="bn-h">'+(d.me?"הבחירות שלך לעונה":"הבחירות לעונה")+'</h3>';
-  if(open&&!d.me)h+='<div class="sn-card sn-pad"><h3>האלופות ומלכי השערים</h3><p>כדי לבחור צריך להיכנס. אפשר לבחור עד '+esc(fFull.format(new Date(b.lockAt)))+'.</p><button type="button" class="mn-go" data-tab="games">למסך הכניסה</button></div>';
+  if(!d.me)h+='<div class="sn-card sn-pad"><h3>האלופות ומלכי השערים</h3><p>'+(open?'כדי לבחור צריך להיכנס. אפשר לבחור עד '+esc(fFull.format(new Date(b.lockAt))):'הבחירות ננעלו. כדי לראות מה בחרו צריך להיכנס')+'.</p><button type="button" class="mn-go" data-tab="games">למסך הכניסה</button></div>';
   else{
     if(open)h+='<div class="sn-card sn-pad bn-pg"><div><p><b>'+n+'</b> מתוך '+all.length+'</p><p><b>'+bnLeft(Date.parse(b.lockAt)-now())+'</b>'+esc(fFull.format(new Date(b.lockAt)))+'</p></div><i role="img" aria-label="'+n+' מתוך '+all.length+' בחירות"><i style="width:'+Math.round(n*100/all.length)+'%"></i></i><p>'+(n===all.length?"הכול מלא. אפשר לשנות עד הנעילה":b.count+" מתוך "+d.players.length+" כבר התחילו לבחור")+'</p></div>';
     if((b.scorers||[]).length)h+='<div class="sn-seg" role="group" aria-label="סוג הבחירה">'+["אלופות","מלכי שערים"].map((x,i)=>'<button type="button" data-x="bnSeg" data-i="'+i+'" aria-pressed="'+(seg===i)+'">'+x+'</button>').join("")+'</div>';
