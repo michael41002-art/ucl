@@ -607,6 +607,7 @@ main .wrap>:empty{display:none}.wsw+.rounds{margin-top:0}
  
 .bn-top{justify-content:flex-start;gap:4px;margin-inline-start:-10px}.bn-top>span{margin-inline-start:auto;font-size:14px;color:var(--muted)}.bn-h{margin:10px 0 0;font-size:18px;font-weight:600}
 .bn-nat{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);transition:background-color .35s ease}.bn-nat>div{min-width:0}.bn-nat p{margin:0;font-size:14px;line-height:1.4}.bn-nat b{display:block;font-size:26px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.bn-soft{background:var(--surface);color:var(--ink)}.bn-nat:not(.on) .bn-soft{background:var(--accent-soft)}
+.sn-card.qdeck{margin-top:12px;padding:0;overflow:hidden;scroll-margin-top:76px}.qdeck .qcard{margin:0;padding-bottom:12px;box-shadow:none;border:0;border-radius:0;background:none}.qd-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#F6D88F;color:#26324D}.qdeck .qd-h h2{margin:0;font-size:18px;font-weight:600;color:inherit}.qdeck .qd-h p{margin:0;font-size:14px;color:inherit}.qd-h>span{flex:none;font-size:14px;font-weight:600}.qdeck h3:focus{outline:none}.qd-n{display:flex;justify-content:space-between;padding:0 8px 8px}.qd-n button{min-height:44px;border:0;background:none;padding:0 12px;font-weight:600;color:var(--accent)}.qd-n button:disabled{visibility:hidden}
 .q-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;margin:0 0 6px;font-size:14px;color:var(--muted)}.qcard h3{line-height:1.35}.q-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:8px;margin-top:12px}.q-o button{min-height:48px;border:0;border-radius:14px;padding:8px;background:var(--accent-soft);color:var(--ink);font-weight:600;line-height:1.25;overflow-wrap:anywhere}.q-o [aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}.sn-card .q-n{margin:10px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}.q-n b{color:var(--ink);font-weight:600}.qcard .qnum{margin-top:12px}.qcard details.all{margin-top:10px}
 .bn-pg>div{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.sn-card.bn-pg p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}.bn-pg p:last-child:not(:first-child){text-align:end}.bn-pg>p:last-child:last-child{text-align:start}.bn-pg b{display:block;font-weight:600;color:var(--ink)}.bn-pg>div>p:first-child b{display:inline;font-size:44px;line-height:1}.bn-pg>i{display:block;height:8px;margin:14px 0 10px;border-radius:4px;background:var(--accent-soft);overflow:hidden}.bn-pg>i>i{display:block;height:8px;border-radius:4px;background:#D99A1C;transition:width .35s ease}
 .bn-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bn-t{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px;min-height:124px;border:0;border-radius:22px;padding:14px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);text-align:start;transition:background-color .35s ease}.bn-t>span{font-size:14px;max-width:100%;overflow-wrap:anywhere}.bn-t b{display:block;font-size:21px;font-weight:600;line-height:1.1}.bn-t small{display:block;margin-top:4px;font-size:14px;line-height:1.35}.bn-t.no{background:none;box-shadow:inset 0 0 0 2px #98A5BE}
@@ -1074,13 +1075,40 @@ async function togglePv(id){
 }
 
 function qLabel(q){const m=/^m\d{4}-(\d\d)/.exec(q.round);return m?"שאלת "+HEB_M[+m[1]-1].slice(1):q.round.charAt(0)==="s"?"שאלת העונה":"שאלת השבוע";}
+ 
+const qOpen=q=>!q.locked&&!(q.lockAt&&now()>=Date.parse(q.lockAt));
+const qList=()=>(S.data.questions||[]).filter(qOpen).sort((a,b)=>(Date.parse(a.lockAt)||1/0)-(Date.parse(b.lockAt)||1/0)||(a.round<b.round?-1:1));
+function qDeckHtml(){
+  if(!S.data.me)return "";
+  const l=qList(),wait=l.filter(q=>q.mine===""),n=wait.length,q=l.find(x=>x.round===S.qcur)||wait[0];if(!q)return "";
+  const i=l.indexOf(q),pt=wait.reduce((s,x)=>s+(+x.pts||0),0),nav=(j,t)=>'<button type="button" data-x="qGo" data-k="'+(l[j]?esc(l[j].round):"")+'"'+(l[j]?"":" disabled")+'>'+t+'</button>';
+  return '<section class="sn-card qdeck" id="qdeck" aria-label="שאלות פתוחות"><div class="qd-h"><div><h2>'+(n===1?"שאלה אחת מחכה לך":n?n+" שאלות מחכות לך":"ענית על כל השאלות")+'</h2><p>'+(n?"עד "+ptsTxt(pt)+" נוספות":"אפשר לשנות תשובה עד הנעילה")+'</p></div>'+(l.length>1?'<span>'+(i+1)+' מתוך '+l.length+'</span>':'')+'</div>'+qHtml(q)
+    +(l.length>1?'<div class="qd-n">'+nav(i-1,"הקודמת")+nav(i+1,"הבאה")+'</div>':'')+'</section>';
+}
+
+function qDoneHtml(){
+  if(!S.data.me)return "";const l=qList();if(!l.length||S.qcur||l.some(q=>q.mine===""))return "";
+  return '<div class="sn-card sn-due">'+moreRow('data-x="qGo" data-k="'+esc(l[0].round)+'"',l.length===1?"ענית על השאלה הפתוחה":"ענית על כל "+l.length+" השאלות","אפשר לשנות עד הנעילה","לשינוי")+'</div>';
+}
+
+function qGo(r,focus){
+  clearTimeout(S.qT);S.qcur=r||null;renderGames();
+  const d=$("#qdeck");if(d&&focus){const h=d.querySelector("h3");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}const b=d.getBoundingClientRect();if(b.top<60||b.top>innerHeight-120)d.scrollIntoView({block:"start",behavior:calmUi()?"auto":"smooth"});}
+}
+function qAnswer(v,r){
+  if(S.tab==="games"){
+    S.qcur=r;clearTimeout(S.qT);
+    S.qT=setTimeout(()=>{if(S.qcur!==r)return;const d=$("#qdeck"),on=!!(d&&d.contains(document.activeElement));if(S.tab==="games")qGo(null,on);else S.qcur=null;},900);
+  }
+  saveAns(v,r);
+}
 function qHtml(qq){
   const q=qq&&qq.round?qq:(S.data.questions||[]).find(x=>x.round===S.round);if(!q)return "";
   const me=S.data.me,lk=q.locked||(q.lockAt&&now()>=Date.parse(q.lockAt)),n=q.count+" מתוך "+S.data.players.length+" כבר ענו",B='<b>'+esc(q.mine)+'</b>';
   let h='<section class="sn-card sn-pad qcard"><p class="q-top"><span>'+qLabel(q)+", "+ptsTxt(q.pts)+'</span>'+(q.lockAt&&!lk?'<span>עד '+fDay.format(new Date(q.lockAt))+", "+fTime.format(new Date(q.lockAt))+'</span>':"")+'</p><h3>'+esc(q.text)+'</h3>';
   if(!lk&&me){
     if(q.options.length)h+='<div class="q-o">'+q.options.map(o=>'<button type="button" data-x="qans" data-k="'+esc(q.round)+'" data-q="'+esc(q.round)+'" data-v="'+esc(o)+'" aria-pressed="'+(String(q.mine)===o)+'"><bdi'+(/[א-תa-z]/i.test(o)?'':' dir="ltr"')+'>'+esc(o)+'</bdi></button>').join("")+'</div>';
-    else h+='<form class="qnum" data-form="qnum"><input id="qIn" class="qin" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="'+esc(q.mine)+'" aria-label="התשובה שלך" autocomplete="off"><button class="btn small" type="submit">שמירה</button></form>';
+    else h+='<form class="qnum" data-form="qnum" data-q="'+esc(q.round)+'"><input id="qIn-'+esc(q.round)+'" class="qin" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="'+esc(q.mine)+'" aria-label="התשובה שלך" autocomplete="off"><button class="btn small" type="submit">שמירה</button></form>';
     h+='<p class="q-n" aria-live="polite">'+(q.mine!==""?"התשובה שלך: "+B+". ":"")+n+'</p>';
   }else if(!lk)h+='<p class="q-n">'+n+'</p>';
   else{
@@ -1098,10 +1126,10 @@ async function saveAns(v,qid){
 }
 document.addEventListener("submit",e=>{
   const f=e.target;if(f.dataset.form!=="qnum")return;
-  e.preventDefault();const v=$("#qIn").value.trim();
+  e.preventDefault();const v=f.querySelector(".qin").value.trim();
   if(!/^[0-9]{1,3}$/.test(v)){toast("צריך לכתוב מספר");return;}
   if(document.activeElement)document.activeElement.blur();
-  saveAns(v);
+  qAnswer(v,f.dataset.q);
 });
 function qOptions(q){return String(q.options||"").split("|").map(s=>s.trim()).filter(Boolean);}
 function qAdminHtml(A){
@@ -2189,11 +2217,12 @@ function renderGames(){
   const act=!!me&&ms.some(m=>!locked(m)&&!m.note);
   const nowL=ms.filter(isLiveNow);
   
-  let h=israelCardHtml()+googleLinkHtml()+liveNowHtml(ms)+(nowL.length&&!ms.some(m=>!locked(m)&&!m.note&&!pickNow(m))?"":heroHtml(ms))+leaguesBackHtml()+weekSwitchHtml(ms);
+  let h=israelCardHtml()+googleLinkHtml()+liveNowHtml(ms)+(nowL.length&&!ms.some(m=>!locked(m)&&!m.note&&!pickNow(m))?"":heroHtml(ms))+qDeckHtml()+leaguesBackHtml()+weekSwitchHtml(ms);
   if(me){const fin=ms.filter(m=>m.final);if(fin.length)h+='<p class="mn-sum">הנקודות שלך במחזור: <b>'+fin.reduce((s,m)=>s+(m.minePts||0),0)+'</b></p>';}
   
-  const q=(S.data.questions||[]).find(x=>x.round===S.round),qWait=!!(me&&q&&!q.locked&&q.mine===""&&!(q.lockAt&&now()>=Date.parse(q.lockAt)));
-  const more=newsStripHtml()+qHtml()+storyCardHtml()+catchUpHtml()+roundSummaryHtml()+bonusBanner()+pushBanner()+gToolsHtml();
+  
+  const q=(S.data.questions||[]).find(x=>x.round===S.round);
+  const more=newsStripHtml()+qDoneHtml()+(q&&!(me&&qOpen(q))?qHtml(q):"")+storyCardHtml()+catchUpHtml()+roundSummaryHtml()+bonusBanner()+pushBanner()+gToolsHtml();
   const lgs=[...new Set(ms.map(m=>m.league).filter(Boolean))];
   
   const missOf=m=>!locked(m)&&!pickNow(m);
@@ -2204,7 +2233,7 @@ function renderGames(){
 
   const chips=[["all","הכל"]].concat(missN?[["miss","לא ניחשתי ("+missN+")"]]:[],lgs.length>1?lgs.map(k=>[k,(typeof LGN!=="undefined"&&LGN[k])||k]):[]);
   
-  const jump=msF.length>4?'<button type="button" class="chip mn-jump" data-x="toMore">'+(qWait?"שאלת השבוע מחכה":"עוד השבוע")+'</button>':"";
+  const jump=msF.length>4?'<button type="button" class="chip mn-jump" data-x="toMore">'+"עוד השבוע"+'</button>':"";
   if(chips.length>1||jump)h+='<div class="rounds lgf">'+jump+(chips.length>1?chips:[]).map(x=>'<button type="button" class="chip'+(x[0]==="miss"?" chmiss":"")+'" data-x="gleague" data-s="'+x[0]+'" aria-pressed="'+((S.gleague||"all")===x[0])+'">'+esc(x[1])+'</button>').join("")+'</div>';
   const isDone=m=>!!(m.final||m.note);
   const grp=list=>{const days=[];list.slice().sort((x,y)=>kick(x)-kick(y)).forEach(m=>{const k=fDay.format(new Date(kick(m)));let d=days.find(x=>x.k===k);if(!d)days.push(d={k,ms:[]});d.ms.push(m);});return days.map(d=>'<div class="day"><h3>'+d.k+'</h3>'+dayRows(d.ms)+'</div>').join("");};
@@ -2613,7 +2642,8 @@ document.addEventListener("click",e=>{
   else if(a==="ideaClose"){S.idea=false;renderIdea();}
   else if(a==="pv")togglePv(t.dataset.mid);
   else if(a==="pvmore"){S.pvMore=S.pvMore||new Set();const id=t.dataset.mid;S.pvMore.has(id)?S.pvMore.delete(id):S.pvMore.add(id);renderGames();}
-  else if(a==="qans")saveAns(t.dataset.v,t.dataset.q);
+  else if(a==="qans")qAnswer(t.dataset.v,t.dataset.q);
+  else if(a==="qGo")qGo(t.dataset.k,true);
   else if(a==="newsX")closeNews();
   else if(a==="newsMore")openNewsModal();
   else if(a==="ilGo"){const m=S.data.matches.find(x=>x.id===t.dataset.mid);if(m){S.round=m.round;lsSet("ucl-round",m.round);S.gleague="all";renderGames();setTimeout(()=>{const e=document.getElementById("m-"+m.id);if(e){e.scrollIntoView({behavior:"smooth",block:"center"});const i=e.querySelector("input.g");if(i)setTimeout(()=>i.focus({preventScroll:true}),400);}},60);}}
