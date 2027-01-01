@@ -593,6 +593,35 @@ main .wrap>:empty{display:none}.wsw+.rounds{margin-top:0}
 @media (prefers-reduced-motion:no-preference){.mn-num.pop{animation:mnpop .22s ease-out}@keyframes mnpop{from{transform:scale(1.07)}}.mn-sheet{animation:mnup .26s cubic-bezier(.2,.8,.2,1)}@keyframes mnup{from{transform:translateY(28px)}}}
 .mn-num.none{opacity:.45;transform:scale(.5)}
 @media (max-height:640px){.mn-rd{width:46px;height:46px}.mn-num{font-size:60px}.mn-main{min-height:48px}.mn-foot{gap:7px;padding-block:8px}}
+ 
+.ng-now{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}.ng-now h2{margin:0;font-size:18px;font-weight:600}
+.ng-card{display:block;width:100%;border:0;padding:0;border-radius:24px;overflow:hidden;background:#0C1B3D;color:#fff;text-align:start;box-shadow:var(--shadow)}
+.ng-cf{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;min-height:112px}
+.ng-cs{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.ng-cs.h{padding-inline:16px 30px}.ng-cs.a{flex-direction:row-reverse;padding-inline:30px 16px}.ng-cs b{font-weight:600;line-height:1.15;min-width:0;overflow-wrap:break-word}.ng-cs.a b{text-align:end}.ng-cs em{font-style:normal;font-weight:600;font-size:52px;line-height:1;font-variant-numeric:tabular-nums}
+@media (max-width:374px){.ng-cs b{font-size:15px!important}.ng-cs em{font-size:42px}.ng-cs.h{padding-inline:12px 22px}.ng-cs.a{padding-inline:22px 12px}}
+.ng-cb{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;font-size:14px;color:#C9D2E6}.ng-v{color:#fff;font-weight:600;font-size:15px}.ng-card.gold .ng-cb{background:#F5B82E;color:#0C1B3D}.ng-card.gold .ng-v{color:#0C1B3D}
+.ng-ov .sc,.ng-card .sc{color:inherit}.ng-ov .sc i,.ng-card .sc i{color:inherit}.ng-ov .sc b,.ng-card .sc b{font-weight:600}
+.ng-ov{background:#0C1B3D;color:#fff;transition:background-color .7s ease,color .7s ease}.ng-ov.sealed{background:var(--bg);color:var(--ink)}.ng-ov :focus-visible{outline-color:currentColor}
+.ng-clock{flex:1;text-align:center;font-weight:600}
+.ng-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+.ng-field{position:relative;flex:none;overflow:hidden}.ng-field.live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;height:clamp(200px,36vh,316px)}.ng-field.reveal{flex:1 0 clamp(330px,58vh,560px)}
+.ng-field>i{position:absolute;inset:0;pointer-events:none}
+.ng-s{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:0 12px;text-align:center}.ng-s b{font-weight:600;line-height:1.1;max-width:6.6em;overflow-wrap:anywhere}.ng-s .mn-num{font-size:clamp(84px,17vh,136px);line-height:1.08}
+.ng-gold{background:#F5B82E}
+.ng-fa,.ng-fh{background:var(--soft)}.ng-fd{background:var(--bg);clip-path:polygon(56.5% 0,60% 0,44% 100%,40.5% 100%)}.ng-fh{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%)}
+.ng-field.on .ng-fa,.ng-field.on .ng-fh{background:var(--full)}.ng-field.on .ng-fd{background:#0C1B3D;clip-path:polygon(39% 0,56% 0,44% 100%,27% 100%)}.ng-field.on .ng-fh{clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%)}
+.ng-t{position:absolute;top:18px;max-width:38%;font-weight:600;line-height:1.1;color:var(--soft)}.ng-t.h{right:18px}.ng-t.a{left:18px;text-align:left}.ng-field.on .ng-t{color:var(--full)}
+.ng-g{position:absolute;transform:translate(-50%,-50%);text-align:center}.ng-g>span{display:inline-block;max-width:100%;opacity:0;transform:scale(.7)}.ng-g b{display:block;font-weight:600;line-height:1;white-space:nowrap}.ng-g small{display:block;margin-top:3px;font-size:14px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}.ng-g q{display:block;quotes:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ng-g.d small{font-size:12.5px}.ng-g.d.me>span{padding:5px 6px}.ng-g.me>span{background:#F5B82E;color:#0C1B3D;border-radius:14px;padding:7px 10px}
+.ng-field.on .ng-g>span{opacity:1;transform:none}
+.ng-seal{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}.ng-seal span{background:var(--surface);color:var(--ink);border-radius:20px;padding:16px 22px;font-size:14px;box-shadow:var(--shadow)}.ng-seal b{display:block;font-size:24px;font-weight:600;line-height:1.2}.ng-field.on .ng-seal{opacity:0}
+.ng-info{flex:none;display:flex;flex-direction:column;gap:14px;width:100%;max-width:560px;margin:0 auto;padding:16px 16px 20px}.ng-info h2{margin:0;font-size:24px;font-weight:600;line-height:1.15}.ng-info p{margin:5px 0 0;font-size:15px;line-height:1.5;color:#C9D2E6}.sealed .ng-info p{color:var(--muted)}
+.ng-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.ng-plus{font-size:44px;font-weight:600;line-height:1}.ng-head.ex h2,.ng-head.ex .ng-plus{color:#F5B82E}
+.ng-if{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ng-if div{border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.4;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}.ng-if b{display:block;font-weight:600;font-size:16px}
+.ng-lt{display:flex;justify-content:space-between;font-size:14px;color:#C9D2E6;padding-inline:14px;margin-bottom:-6px}
+.ng-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.ng-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto 40px;gap:8px;align-items:center;min-height:52px;padding:6px 14px;border-radius:14px;background:#1D2E5A}.ng-row>b{font-weight:600;min-width:0;overflow-wrap:anywhere}.ng-row .rk{font-weight:600;font-size:17px}.ng-row .tp{text-align:end;font-size:17px}.ng-row .gs{font-size:15px;white-space:nowrap}.ng-row .gs i{font-style:normal;font-weight:600;color:#F5B82E}.ng-row u{text-decoration:none;font-size:12px;border:1px solid currentColor;border-radius:99px;padding:1px 6px}
+.ng-row.me{background:#fff;color:#0C1B3D}.ng-row.me .gs i{color:inherit}.ng-ov .ex~.ng-rows .me{background:#F5B82E}
+.ng-ov .mn-b2{border-color:#7D8BB0;color:#fff}.ng-ov .mn-two{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.ng-ov .mn-main,.mn-main.ng-cta{background:#F5B82E;color:#0C1B3D}
+@media (prefers-reduced-motion:no-preference){.ng-fa,.ng-fh,.ng-fd{transition:clip-path .7s cubic-bezier(.2,.8,.2,1),background-color .7s ease}.ng-t{transition:color .7s ease}.ng-seal{transition:opacity .25s ease}.ng-g>span{transition:opacity .35s ease .45s,transform .5s cubic-bezier(.2,.8,.2,1) .4s}.ng-gold.run{animation:ngflood .8s cubic-bezier(.2,.8,.2,1)}@keyframes ngflood{from{clip-path:circle(0% at var(--x) 60%)}to{clip-path:circle(140% at var(--x) 60%)}}}
 </style>
 </head>
 <body>
@@ -1179,8 +1208,9 @@ function newsSeen(){
   const old=lsGet("ucl-news");if(!old)return [];
   return NEWS.items.slice(1+(old==="2026-11-02a"?3:old==="2026-11-01b"?6:old==="2026-11-01a"?7:old==="2026-10-30g"?11:old==="2026-10-30f"?16:old==="2026-10-30e"?20:old==="2026-10-30d"?21:old==="2026-10-30c"?22:23)).map(x=>x[1]);
 }
-function liveCopy(m){
-  const L=S.live&&S.live[m.id];if(!L||m.final||L.h==null)return m;
+
+function liveCopy(m,X){
+  const G=X||S.live,L=G&&G[m.id];if(!L||m.final||L.h==null)return m;
   const sg=x=>x>0?1:x<0?-1:0;
   const pt=(h,a,j)=>{if(h==null||a==null||h===""||a==="")return null;h=+h;a=+a;const p=h===L.h&&a===L.a?3:sg(h-a)===sg(L.h-L.a)?1:0;return j?p*2:p;};
   const c=Object.assign({},m,{final:true,hg:L.h,ag:L.a,live:L});
@@ -1199,15 +1229,19 @@ async function pollLive(){
 }
 setInterval(pollLive,60000);setTimeout(pollLive,3000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollLive();});
-function liveTableHtml(){
-  const d=S.data,L=S.live||{};
-  const lm=d.matches.filter(m=>!m.final&&L[m.id]&&L[m.id].h!=null);
-  if(!lm.length)return "";
-  const add={},exa={};
-  lm.forEach(m=>{const c=liveCopy(m);(c.all||[]).forEach(x=>{if(x.pts==null)return;add[x.name]=(add[x.name]||0)+x.pts;if((x.joker?x.pts/2:x.pts)===3)exa[x.name]=(exa[x.name]||0)+1;});});
+
+function liveRows(L){
+  const d=S.data,add={},exa={};
+  d.matches.filter(m=>!m.final&&L[m.id]&&L[m.id].h!=null).forEach(m=>{const c=liveCopy(m,L);(c.all||[]).forEach(x=>{if(x.pts==null)return;add[x.name]=(add[x.name]||0)+x.pts;if((x.joker?x.pts/2:x.pts)===3)exa[x.name]=(exa[x.name]||0)+1;});});
   const rows=d.standings.map(r=>({name:r.name,me:r.me,old:r.rank,pts:r.pts+(add[r.name]||0),ex:r.ex+(exa[r.name]||0),add:add[r.name]||0}));
   rows.sort((a,b)=>b.pts-a.pts||b.ex-a.ex||a.name.localeCompare(b.name,"he"));
   let k=0;rows.forEach((o,i)=>{if(i===0||o.pts!==rows[i-1].pts||o.ex!==rows[i-1].ex)k=i+1;o.rank=k;});
+  return rows;
+}
+function liveTableHtml(){
+  const L=S.live||{},lm=S.data.matches.filter(m=>!m.final&&L[m.id]&&L[m.id].h!=null);
+  if(!lm.length)return "";
+  const rows=liveRows(L);
   const mv=o=>o.rank<o.old?'<span class="mv up"><bdi dir="ltr">▲'+(o.old-o.rank)+'</bdi></span>':o.rank>o.old?'<span class="mv dn"><bdi dir="ltr">▼'+(o.rank-o.old)+'</bdi></span>':'';
   return '<div class="card livet"><div><h2><span class="ldot"></span>טבלה חיה</h2><p>אם המשחקים שרצים עכשיו ייגמרו ככה: '+lm.map(m=>esc(m.home)+' '+L[m.id].h+' – '+L[m.id].a+' '+esc(m.away)).join(" · ")+'</p></div><div class="tbl-wrap"><table><thead><tr><th class="num">#</th><th>שם</th><th class="num">נק׳</th><th class="num">עכשיו</th></tr></thead><tbody>'+rows.map(o=>'<tr class="'+(o.me?"me-row":"")+'"><td class="rank">'+o.rank+mv(o)+'</td><td class="name"><span class="who">'+avFor(o.name)+esc(o.name)+'</span></td><td class="total">'+o.pts+'</td><td class="num">'+(o.add?'<bdi dir="ltr">+'+o.add+'</bdi>':'')+'</td></tr>').join("")+'</tbody></table></div></div>';
 }
@@ -2136,7 +2170,9 @@ function renderGames(){
   if(!S.round){el.innerHTML=`<div class="empty"><strong>עוד אין משחקים</strong>המשחקים של המחזור הבא יופיעו כאן.</div>`;return;}
   const me=S.data.me,ms=S.data.matches.filter(m=>m.round===S.round);
   const act=!!me&&ms.some(m=>!locked(m)&&!m.note);
-  let h=israelCardHtml()+googleLinkHtml()+heroHtml(ms)+leaguesBackHtml()+weekSwitchHtml(ms);
+  const nowL=ms.filter(isLiveNow);
+  
+  let h=israelCardHtml()+googleLinkHtml()+liveNowHtml(ms)+(nowL.length&&!ms.some(m=>!locked(m)&&!m.note&&!pickNow(m))?"":heroHtml(ms))+leaguesBackHtml()+weekSwitchHtml(ms);
   if(me){const fin=ms.filter(m=>m.final);if(fin.length)h+='<p class="mn-sum">הנקודות שלך במחזור: <b>'+fin.reduce((s,m)=>s+(m.minePts||0),0)+'</b></p>';}
   
   const q=(S.data.questions||[]).find(x=>x.round===S.round),qWait=!!(me&&q&&!q.locked&&q.mine===""&&!(q.lockAt&&now()>=Date.parse(q.lockAt)));
@@ -2155,7 +2191,7 @@ function renderGames(){
   if(chips.length>1||jump)h+='<div class="rounds lgf">'+jump+(chips.length>1?chips:[]).map(x=>'<button type="button" class="chip'+(x[0]==="miss"?" chmiss":"")+'" data-x="gleague" data-s="'+x[0]+'" aria-pressed="'+((S.gleague||"all")===x[0])+'">'+esc(x[1])+'</button>').join("")+'</div>';
   const isDone=m=>!!(m.final||m.note);
   const grp=list=>{const days=[];list.slice().sort((x,y)=>kick(x)-kick(y)).forEach(m=>{const k=fDay.format(new Date(kick(m)));let d=days.find(x=>x.k===k);if(!d)days.push(d={k,ms:[]});d.ms.push(m);});return days.map(d=>'<div class="day"><h3>'+d.k+'</h3>'+dayRows(d.ms)+'</div>').join("");};
-  const upF=msF.filter(m=>!isDone(m)),dnF=msF.filter(isDone);
+  const upF=msF.filter(m=>!isDone(m)&&nowL.indexOf(m)<0),dnF=msF.filter(isDone);
   h+=grp(upF);
   if(act&&!ms.some(m=>m.joker))h+='<p class="jkline">עוד לא בחרת ג\'וקר למחזור. לחיצה על "ג\'וקר x2" מכפילה את הנקודות במשחק אחד.</p>';
   const moreBox='<div class="mn-more" id="mnMore"><h2>עוד השבוע</h2>'+more+'</div>';
@@ -3615,7 +3651,7 @@ function duelHtml(D){
     +'<div class="mn-field" style="background:'+c.a.tint+'"><i class="mn-seam'+(m.joker?" jok":"")+'"></i><i class="mn-home" style="background:'+c.h.tint+'"></i>'+side("h",m.home,c.h)+side("a",m.away,c.a)+'</div>'
     +'<div class="mn-foot"><h2 aria-live="polite">'+(lk?"המשחק התחיל, הניחוש ננעל":esc(verdictTxt(m,p)))+'</h2><p class="mn-st" id="duSt">'+(st?saveHtml(st):m.count+' מתוך '+S.data.players.length+' ניחשו')+'</p>'
     +'<div class="mn-two"><button type="button" class="mn-b2 jok" data-x="joker" data-mid="'+esc(m.id)+'" data-k="j" aria-pressed="'+!!m.joker+'"'+(lk?" disabled":"")+'>'+(m.joker?"הג'וקר כאן, x2":"ג'וקר x2")+'</button><button type="button" class="mn-b2" data-x="duInfo" data-k="i" aria-expanded="'+info+'">רקע למשחק</button></div>'
-    +'<button type="button" class="mn-main" data-x="duNext" data-k="n">'+(D.i===n-1?"לכרטיס שלי":p||lk?"למשחק הבא":"לדלג בינתיים")+'</button></div>'
+    +(lk&&isLiveNow(m)?'<button type="button" class="mn-main ng-cta" data-x="night" data-mid="'+esc(m.id)+'" data-k="g">לחשיפת הניחושים</button>':"")+'<button type="button" class="mn-main" data-x="duNext" data-k="n">'+(D.i===n-1?"לכרטיס שלי":p||lk?"למשחק הבא":"לדלג בינתיים")+'</button></div>'
     +(info?'<div class="mn-veil" data-x="duInfo"></div><div class="mn-sheet" role="region" aria-label="רקע למשחק"><h2>לפני שמנחשים</h2>'+pvHtml(m)+'<button type="button" class="mn-b2" data-x="duChat" data-mid="'+esc(m.id)+'" data-k="c">דיון על המשחק בצ\'אט</button><button type="button" class="mn-main" data-x="duInfo" data-k="b">חזרה לניחוש</button></div>':'');
 }
 
@@ -3686,6 +3722,160 @@ document.addEventListener("keydown",e=>{
 
 document.getElementById("themeBtn").addEventListener("click",()=>{if(S.data)renderGames();});
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.data)renderGames();});}catch(e){}
+
+ 
+
+const isLiveNow=m=>!m.final&&!m.note&&locked(m)&&kick(m)<=now()&&now()-kick(m)<9e6;
+const ngBase=(p,j)=>p==null?null:j?p/2:p;
+
+function ngVerdict(c){
+  if(!S.data.me)return {k:"none",t:"הניחושים של כולם כאן"};
+  if(!c.mine)return {k:"none",t:"לא ניחשת במשחק הזה"};
+  if(c.minePts==null||!(c.final))return {k:"wait",t:"מחכים לתוצאה"};
+  const b=ngBase(c.minePts,c.joker),now0=c.live?"כרגע: ":"";
+  return b===3?{k:"exact",t:now0+(c.live?"בול!":"היה בול!"),p:c.minePts}:b===1?{k:"dir",t:now0+"כיוון",p:c.minePts}:{k:"miss",t:now0+"פספוס",p:0};
+}
+const ngClock=c=>c.live?(c.live.state==="post"?"נגמר, מתעדכן":!c.live.clock?"חי":/^\d/.test(c.live.clock)?"חי, דקה "+c.live.clock.replace(/['’]/g,""):c.live.clock):c.final?"הסתיים":"המשחק התחיל";
+
+ 
+
+function revealZones(list,max){
+  const z={h:[],d:[],a:[]};max=max||5;
+  list.forEach(x=>{const s=+x.h>+x.a?"h":+x.h<+x.a?"a":"d",k=+x.h+":"+ +x.a;let g=z[s].find(y=>y.k===k);if(!g)z[s].push(g={k:k,h:+x.h,a:+x.a,names:[],me:false});if(x.me){g.me=true;g.names.unshift(x.name);}else g.names.push(x.name);});
+  Object.keys(z).forEach(s=>{
+    z[s].sort((x,y)=>(y.me-x.me)||y.names.length-x.names.length||x.h+x.a-y.h-y.a||x.h-y.h);
+    if(z[s].length>max){const r=z[s].splice(max-1);z[s].push({rest:r.reduce((n,g)=>n+g.names.length,0),names:[]});}
+  });
+  return z;
+}
+function revealTxt(list,m){
+  const n=list.length;if(!n)return {h:"אף אחד לא ניחש",t:"הפעם אין מה לחשוף."};
+  const c={h:0,d:0,a:0};list.forEach(x=>{c[+x.h>+x.a?"h":+x.h<+x.a?"a":"d"]++;});
+  const nm={h:"על "+m.home,a:"על "+m.away,d:"על תיקו"},k=Object.keys(c).sort((x,y)=>c[y]-c[x]),top=k[0];
+  const h=n===1?"ניחוש אחד בלבד":c[top]===n?"כולם "+nm[top]:c[top]*2>n?"הרוב "+nm[top]:c[top]*2===n&&c[k[1]]<c[top]?"חצי מהחבורה "+nm[top]:"החבורה חלוקה";
+  const me=list.find(x=>x.me);if(!me)return {h:h,t:""};
+  const same=list.filter(x=>!x.me&&+x.h===+me.h&&+x.a===+me.a).map(x=>x.name);
+  return {h:h,t:n===1?"":!same.length?"אף אחד אחר לא ניחש כמוך. אם זה ייגמר ככה, הבול יהיה רק שלך.":same.length===1?"גם הניחוש של "+same[0]+" זהה לשלך.":"עוד "+same.length+" ניחשו בדיוק אותו דבר."};
+}
+
+function ifGoal(m,side){
+  const L=S.live&&S.live[m.id];if(!L||L.h==null||L.state==="post")return null;
+  const X=Object.assign({},S.live);X[m.id]=Object.assign({},L,{h:L.h+(side==="h"?1:0),a:L.a+(side==="a"?1:0)});
+  const c=liveCopy(m,X),r=liveRows(X).find(x=>x.me);
+  return {v:c.minePts==null?"":ngBase(c.minePts,m.joker)===3?"בול":c.minePts>0?"כיוון":"פספוס",rank:r?r.rank:null};
+}
+
+ 
+const ngSeen=()=>{try{return JSON.parse(lsGet("ucl-night-seen")||"[]");}catch(e){return [];}};
+const ngMark=id=>{const s=ngSeen();if(s.indexOf(id)<0)lsSet("ucl-night-seen",JSON.stringify(s.concat(id).slice(-40)));};
+function liveNowHtml(ms){
+  const l=ms.filter(isLiveNow).sort(byKick);if(!l.length)return "";
+  return '<section class="ng-now" aria-label="משחקים חיים"><h2><span class="ldot"></span>'+(l.length===1?"משחק חי":l.length+" משחקים חיים")+'</h2>'+l.map(ngCard).join("")+'</section>';
+}
+function ngCard(m){
+  const c=liveCopy(m),k=matchCols(m),v=ngVerdict(c),fresh=S.data.me&&ngSeen().indexOf(m.id)<0&&(m.count>0);
+  const sd=(t,s,col,cls)=>'<span class="ng-cs '+cls+'" style="color:'+col.ink+'"><b style="font-size:'+nameSz(t,20,15)+'px">'+esc(t)+'</b><em>'+(c.live?s:"–")+'</em></span>';
+  const line=v.k==="none"||v.k==="wait"?esc(v.t):esc(v.t)+(v.p?' <b dir="ltr">+'+v.p+'</b>':"");
+  return '<button type="button" class="ng-card'+(v.k==="exact"?" gold":"")+'" id="m-'+esc(m.id)+'" data-x="night" data-mid="'+esc(m.id)+'"><span class="ng-cf" style="background:'+k.a.full+'"><i class="mn-home" style="background:'+k.h.full+'"></i>'+sd(m.home,c.hg,k.h,"h")+sd(m.away,c.ag,k.a,"a")+'</span>'
+    +'<span class="ng-cb"><span>'+esc(ngClock(c))+(c.mine?', ניחשת <bdi dir="rtl">'+sc(c.mine.h,c.mine.a)+'</bdi>':"")+'</span><span class="ng-v">'+(fresh?"לחשיפת הניחושים":line)+'</span></span></button>';
+}
+
+ 
+let ngT=null;
+function nightEl(){let d=$("#night");if(d)return d;d=document.createElement("div");d.id="night";d.className="mn-ov ng-ov";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");document.body.appendChild(d);return d;}
+const nightMatch=()=>S.night&&S.data&&S.data.matches.find(x=>x.id===S.night.id);
+function openNight(id){
+  const m=S.data&&S.data.matches.find(x=>x.id===id);if(!m)return;
+  const first=!!S.data.me&&ngSeen().indexOf(id)<0&&m.count>0;
+  S.night={id:id,view:first?"reveal":"live",sealed:first,back:id};
+  nightEl();document.body.classList.add("noscroll","mn-open");renderNight();const b=$("#night [data-x=ngX]");if(b)b.focus({preventScroll:true});
+  if(first){if(m.all)ngOpenSeal(900);else load();}
+  pollLive();
+}
+
+function ngOpenSeal(ms){
+  if(ngT)return;ngT=setTimeout(()=>{ngT=null;const m=nightMatch();if(!m||!S.night.sealed||!m.all)return;S.night.sealed=false;ngMark(m.id);renderNight();},ms);
+}
+function closeNight(){
+  if(!S.night)return;clearTimeout(ngT);ngT=null;const id=S.night.back;S.night=null;const d=$("#night");if(d)d.remove();document.body.classList.remove("noscroll","mn-open");renderGames();
+  const n=document.getElementById("m-"+id);if(n)n.focus({preventScroll:true});
+}
+function renderNight(){
+  const N=S.night,el=$("#night"),m=nightMatch();if(!N||!el)return;if(!m){closeNight();return;}
+  if(N.sealed&&m.all)ngOpenSeal(900);
+  const c=liveCopy(m),k=matchCols(m),a=document.activeElement,key=a&&el.contains(a)?a.dataset.k:null,scr=el.querySelector(".ng-body"),top=scr?scr.scrollTop:0;
+  const old={};el.querySelectorAll(".ng-row").forEach(r=>{old[r.dataset.n]=r.offsetTop;});
+  const score=c.final?c.hg+":"+c.ag:"",v=ngVerdict(c),goal=N.score&&score&&N.score!==score?(+N.score.split(":")[0]!==+c.hg?"h":"a"):"",flood=v.k==="exact"&&N.v&&N.v!=="exact"?goal||"h":"";
+  
+  const sig=N.id+N.view;
+  if(N.sig!==sig){N.sig=sig;el.innerHTML='<div class="mn-bar"><button type="button" class="mn-x" data-x="ngX" data-k="x" aria-label="סגירה וחזרה למשחקים">'+ICO("M6 6l12 12M18 6L6 18")+'</button><b class="ng-clock"></b><span class="mn-x"></span></div><div class="ng-body"><div class="ng-field"></div><div class="ng-info"></div></div>';}
+  el.classList.toggle("sealed",N.sealed);el.querySelector(".ng-clock").textContent=N.sealed?"שריקת הפתיחה":ngClock(c);
+  const F=el.querySelector(".ng-field"),I=el.querySelector(".ng-info");
+  F.className="ng-field "+N.view;if(N.view==="live")F.style.minHeight="";
+  if(N.view==="reveal"){
+    if(!F.firstChild||N.all!==!!m.all){N.all=!!m.all;F.innerHTML=revealHtml(m,k);F.style.minHeight=ngTall(m.all||[])+"px";if(!N.sealed&&N.all)F.classList.add("on");else void F.offsetWidth;}
+    if(!N.sealed)F.classList.add("on");
+    const t=revealTxt(m.all||[],m),mine=m.mine?'הניחוש שלך: <bdi dir="rtl">'+sc(m.mine.h,m.mine.a)+'</bdi>'+(m.joker?", עם ג'וקר":""):"";
+    I.innerHTML=(N.sealed?'<div aria-live="polite"><h2>מי הלך עם מי?</h2><p>'+(mine||"לא ניחשת במשחק הזה")+'</p></div>':'<div aria-live="polite"><h2>'+esc(t.h)+'</h2><p>'+(mine?mine+". ":"")+esc(t.t)+'</p></div><button type="button" class="mn-main" data-x="ngView" data-v="live" data-k="v">'+(c.final&&!c.live?"לתוצאה":"למשחק החי")+'</button>');
+  }else{
+    F.innerHTML=scoreHtml(m,c,k,v.k==="exact",flood,goal);
+    I.innerHTML=liveInfoHtml(m,c,k,v);
+    I.querySelectorAll(".ng-row").forEach(r=>{const y=old[r.dataset.n];if(y!=null&&y!==r.offsetTop&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&r.animate)r.animate([{transform:"translateY("+(y-r.offsetTop)+"px)"},{transform:"none"}],{duration:600,easing:"cubic-bezier(.3,1.2,.4,1)"});});
+  }
+  if(score)N.score=score;N.v=v.k;el.querySelector(".ng-body").scrollTop=top;
+  if(key){const n=el.querySelector('[data-k="'+key+'"]')||el.querySelector("[data-x=ngX]");if(n&&n!==document.activeElement)n.focus({preventScroll:true});}
+}
+
+const ngTall=list=>{const z=revealZones(list);return 110+72*Math.max(z.h.length,z.d.length,z.a.length,1);};
+
+function revealHtml(m,k){
+  const z=revealZones(m.all||[]),grp=(g,i,n,s)=>{
+    const y=(i+.5)/n,Y=19+y*77,t=Y/100,x=s==="h"?78-6*t:s==="d"?47.5-12*t:19.5-6*t,w=s==="h"?40:s==="d"?15:30,sz=s==="d"?22:n>3?26:32;
+    
+    const cap=s==="d"?(n>2?1:2):3,few=g.names.length<=cap,shown=few?g.names:g.names.slice(0,s==="d"?1:2),rest=few?0:g.names.length-shown.length;
+    const nm=s==="d"?shown.map(x=>"<q>"+esc(x)+"</q>").join("")+(rest?"<q>ועוד "+rest+"</q>":""):esc(shown.join(", ")+(rest?" ועוד "+rest:""));
+    return '<div class="ng-g '+s+(g.me?" me":"")+'" style="top:'+Y.toFixed(1)+'%;left:'+x.toFixed(1)+'%;width:'+w+'%;color:'+(s==="h"?k.h.ink:s==="a"?k.a.ink:"#fff")+'"><span>'+(g.rest?'<small>ועוד '+g.rest+'</small>':'<b style="font-size:'+sz+'px"><bdi dir="rtl">'+g.h+' : '+g.a+'</bdi></b><small>'+nm+'</small>')+'</span></div>';};
+  const all=["h","d","a"].map(s=>z[s].map((g,i)=>grp(g,i,z[s].length,s)).join("")).join("");
+  return '<i class="ng-fa" style="--soft:'+k.a.tint+';--full:'+k.a.full+'"></i><i class="ng-fd"></i><i class="ng-fh" style="--soft:'+k.h.tint+';--full:'+k.h.full+'"></i>'
+    +'<b class="ng-t h" style="--soft:'+k.h.text+';--full:'+k.h.ink+';font-size:'+nameSz(m.home,24,18)+'px">'+esc(m.home)+'</b><b class="ng-t a" style="--soft:'+k.a.text+';--full:'+k.a.ink+';font-size:'+nameSz(m.away,24,18)+'px">'+esc(m.away)+'</b>'+all
+    +'<div class="ng-seal"><span><b>'+(m.count===1?"ניחוש חתום אחד":m.count+" ניחושים חתומים")+'</b>'+(m.all?"נחשפים עכשיו":"מחכים לשרת, עוד רגע נחשפים")+'</span></div>';
+}
+function scoreHtml(m,c,k,gold,flood,goal){
+  const sd=(t,s,col,cls)=>'<div class="ng-s" style="color:'+(gold?"#0C1B3D":col.ink)+'"><b style="font-size:'+nameSz(t,26,20)+'px">'+esc(t)+'</b><span class="mn-num'+(goal===cls?" pop":"")+'">'+(c.final?s:"–")+'</span></div>';
+  return '<i class="ng-fill" style="background:'+k.a.full+'"></i><i class="mn-home" style="background:'+k.h.full+'"></i>'+(gold?'<i class="ng-gold'+(flood?" run":"")+'" style="--x:'+(flood==="a"?"28%":"72%")+'"></i>':"")+sd(m.home,c.hg,k.h,"h")+sd(m.away,c.ag,k.a,"a");
+}
+function liveInfoHtml(m,c,k,v){
+  const tile=(s,t,col)=>{const g=c.live&&S.data.me?ifGoal(m,s):null;return g?'<div style="background:'+col.full+';color:'+col.ink+'">אם '+esc(t)+' כובשת<b>'+[g.v,g.rank?"מקום "+g.rank:""].filter(Boolean).join(", ")+'</b></div>':"";};
+  const tl=tile("h",m.home,k.h)+tile("a",m.away,k.a),by={};liveRows(S.live||{}).forEach(r=>{by[r.name]=r;});
+  const rows=(c.all||[]).map(x=>({x:x,r:by[x.name]||{rank:"",pts:""}})).sort((p,q)=>(p.r.rank||999)-(q.r.rank||999)||p.x.name.localeCompare(q.x.name,"he"));
+  return '<div class="ng-head'+(v.k==="exact"?" ex":"")+'"><div aria-live="polite"><h2>'+esc(v.t)+'</h2>'+(c.mine?'<p>הניחוש שלך: <bdi dir="rtl">'+sc(c.mine.h,c.mine.a)+'</bdi>'+(m.joker?", עם ג'וקר":"")+'</p>':"")+'</div>'+(v.p!=null?'<b class="ng-plus" dir="ltr">+'+v.p+'</b>':"")+'</div>'
+    +(tl?'<div class="ng-if">'+tl+'</div>':"")
+    +(rows.length?'<div class="ng-lt"><span>'+(c.live?"הטבלה אם זה ייגמר ככה":"מי ניחש מה")+'</span><span>נק׳</span></div><ul class="ng-rows">'+rows.map(o=>'<li class="ng-row'+(o.x.me?" me":"")+'" data-n="'+esc(o.x.name)+'"><span class="rk">'+o.r.rank+'</span><b>'+esc(o.x.name)+(o.x.joker?' <u>x2</u>':"")+'</b><span class="gs"><bdi dir="rtl">'+sc(o.x.h,o.x.a)+'</bdi>'+(o.x.pts?' <i dir="ltr">+'+o.x.pts+'</i>':"")+'</span><b class="tp">'+o.r.pts+'</b></li>').join("")+'</ul>':m.all?'<p class="ng-none">אף אחד לא ניחש את המשחק הזה.</p>':m.count?'<p class="ng-none">הניחושים של כולם נטענים.</p>':"")
+    +'<div class="mn-two">'+(rows.length?'<button type="button" class="mn-b2" data-x="ngView" data-v="reveal" data-k="v">מי הלך עם מי</button>':"")+(S.data.me?'<button type="button" class="mn-b2" data-x="ngChat" data-k="c">דיון בצ\'אט</button>':"")+'</div>';
+}
+
+ 
+const _rgN=renderGames;renderGames=function(){_rgN.apply(this,arguments);if(S.night)renderNight();armKick();};
+
+let kickT=null;
+function armKick(){
+  clearTimeout(kickT);if(!S.data)return;const t=now(),k=S.data.matches.filter(m=>!m.final&&!m.note&&kick(m)>t).map(kick),n=Math.min.apply(null,k);
+  if(!k.length||n-t>36e5)return;
+  kickT=setTimeout(()=>{if(S.tab==="games")renderGames();else armKick();setTimeout(()=>{const a=document.activeElement;if(document.hidden||(a&&a.matches&&a.matches("input,select,textarea")))return;load();},Math.random()*4000);},n-t+300);
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-x]");if(!t)return;const a=t.dataset.x;
+  if(a==="night"){if(S.duel)closeDuel();openNight(t.dataset.mid);return;}
+  if(!S.night)return;
+  if(a==="ngX")closeNight();
+  else if(a==="ngView"){S.night.view=t.dataset.v;S.night.sealed=false;renderNight();}
+  else if(a==="ngChat"){const id=S.night.id;closeNight();chatDiscuss(id);}
+});
+document.addEventListener("keydown",e=>{
+  if(!S.night)return;
+  if(e.key==="Escape"){closeNight();return;}
+  if(e.key==="Tab"){const l=[...document.querySelectorAll("#night button")],f=l[0],z=l[l.length-1],a=document.activeElement;if(!f)return;if(!$("#night").contains(a)){e.preventDefault();f.focus();}else if(e.shiftKey&&a===f){e.preventDefault();z.focus();}else if(!e.shiftKey&&a===z){e.preventDefault();f.focus();}}
+});
 
 
 
