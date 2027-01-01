@@ -776,7 +776,7 @@ const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(
 
 const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
 const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
-const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="67e8499",BUSY="השרת עמוס כרגע, מנסים שוב";
+const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="8115e0e",BUSY="השרת עמוס כרגע, מנסים שוב";
 const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
 
@@ -2466,8 +2466,9 @@ function setSave(mid,st){
 
 
 const PEND_KEY="ucl-pending";
-const pendGet=()=>{try{return JSON.parse(lsGet(PEND_KEY)||"{}")||{};}catch(e){return {};}};
-const pendSet=o=>lsSet(PEND_KEY,Object.keys(o).length?JSON.stringify(o):null);
+let pendMem=null; 
+const pendGet=()=>{if(pendMem)return pendMem;try{return JSON.parse(lsGet(PEND_KEY)||"{}")||{};}catch(e){return {};}};
+function pendSet(o){const s=Object.keys(o).length?JSON.stringify(o):null;lsSet(PEND_KEY,s);pendMem=lsGet(PEND_KEY)===s?null:o;}
 const FINAL_ERR=/ננעל|התחיל|לא נמצא|להתחבר מחדש|שני מספרים|מוקפא/; 
 const TEMP_ERR=/אין חיבור לשרת|בעיית חיבור לשרת|לא הגיב בזמן|לא זמין כרגע|עמוס כרגע/; 
 let retryT=null,retryN=0;
@@ -2480,25 +2481,32 @@ function scheduleRetry(){
   const ms=[2e3,5e3,1e4,2e4,3e4][Math.min(retryN,4)];retryN++;
   retryT=setTimeout(()=>{retryT=null;flushAll();},ms);
 }
-function flushPick(mid){
+ 
+function flushPick(){
   enqueue(async()=>{
-    const x=pendGet()[mid];if(!x)return;
+    const all=pendGet(),tok=S.token,l=Object.keys(all).filter(mid=>all[mid].tok===tok).map(mid=>({m:mid,h:all[mid].h,a:all[mid].a}));
+    if(!tok||!l.length)return;
     try{
-      await call("api_pick",x.tok,mid,x.h,x.a);
-      const q=pendGet();const newer=q[mid]&&(q[mid].h!==x.h||q[mid].a!==x.a);
-      if(!newer){delete q[mid];pendSet(q);}
-      const m=S.data&&S.data.matches.find(y=>y.id===mid);
-      if(m&&x.tok===S.token&&!newer)m.mine=x.h===""&&x.a===""?null:{h:+x.h,a:+x.a}; 
-      if(!newer)setSave(mid,"ok");
-      retryN=0;
+      const r=l.length===1?[(await call("api_pick",tok,l[0].m,l[0].h,l[0].a),{})]:(await call("api_picks",tok,l)).r;
+      retryN=0;l.forEach((x,i)=>r[i]&&r[i].e?pickRefused(x,r[i].e):pickSaved(x,tok));
     }catch(e){
       const msg=errMsg(e);
-      if(FINAL_ERR.test(msg)){const q=pendGet();delete q[mid];pendSet(q);setSave(mid,"bad");toast(msg);return;}
-      setSave(mid,"wait");scheduleRetry();
+      if(FINAL_ERR.test(msg)){l.forEach(x=>pickRefused(x,msg));return;}
+      l.forEach(x=>{if(pendGet()[x.m])setSave(x.m,"wait");});scheduleRetry();
     }
   });
 }
-function flushAll(){const p=pendGet();Object.keys(p).forEach(mid=>{if(p[mid].tok===S.token)flushPick(mid);});outFlushAll();}
+const pickNewer=x=>{const p=pendGet()[x.m];return !!p&&(p.h!==x.h||p.a!==x.a);}; 
+function pickDrop(x){const q=pendGet();delete q[x.m];pendSet(q);clearTimeout(slowT[x.m]);}
+function pickSaved(x,tok){
+  const m=S.data&&S.data.matches.find(y=>y.id===x.m);
+  if(pickNewer(x))return;
+  pickDrop(x);if(tok!==S.token)return;
+  if(m)m.mine=x.h===""&&x.a===""?null:{h:+x.h,a:+x.a};
+  if(S.saveState[x.m]!=="ok")setSave(x.m,"ok");
+}
+function pickRefused(x,msg){if(pickNewer(x))return;pickDrop(x);setSave(x.m,"bad");toast(msg);}
+function flushAll(){const p=pendGet();if(Object.keys(p).some(mid=>p[mid].tok===S.token))flushPick();outFlushAll();}
 
 
 
@@ -2584,15 +2592,21 @@ function sendOptimistic(key,fn,undo){
   return enqueue(fn).then(()=>optSeq[key]===n?"latest":"stale",e=>{if(optSeq[key]===n)undo();else load();toast(errMsg(e));return false;});
 }
 
-function savePick(mid){
-  const m=S.data.matches.find(x=>x.id===mid),d=S.drafts[mid];if(!m||!d||!S.token)return;
-  if(locked(m)){toast("המשחק כבר התחיל, הניחוש ננעל");renderGames();return;}
+
+
+const slowT={},LAST_MIN=2*60000,SLOW_MS=12000;
+function pickLocal(mid){
+  const m=S.data.matches.find(x=>x.id===mid),d=S.drafts[mid];if(!m||!d||!S.token)return false;
+  if(locked(m)){toast("המשחק כבר התחיל, הניחוש ננעל");renderGames();return false;}
   const clear=d.h===""&&d.a==="";
-  if(!clear&&!(/^\d{1,2}$/.test(d.h)&&/^\d{1,2}$/.test(d.a)))return;
+  if(!clear&&!(/^\d{1,2}$/.test(d.h)&&/^\d{1,2}$/.test(d.a)))return false;
   const p=pendGet();p[mid]={h:d.h,a:d.a,tok:S.token};pendSet(p);
-  setSave(mid,"saving");
-  flushPick(mid);
+  const st=navigator.onLine===false?"wait":pendMem||kick(m)-now()<LAST_MIN?"saving":"ok"; 
+  if(S.saveState[mid]!==st)setSave(mid,st);
+  clearTimeout(slowT[mid]);slowT[mid]=setTimeout(()=>{if(pendGet()[mid]&&S.saveState[mid]!=="wait")setSave(mid,"wait");},SLOW_MS);
+  return true;
 }
+function savePick(mid){if(pickLocal(mid))flushPick();}
 
  
 document.addEventListener("click",e=>{
@@ -3765,7 +3779,7 @@ function duelStep(side,k){
   if(locked(m)){toast("המשחק כבר התחיל, הניחוש ננעל");renderDuel();return;}
   const was=pickNow(m),p=stepScore(was,side,k);
   if(was&&was.h===p.h&&was.a===p.a)return;
-  S.drafts[m.id]={h:String(p.h),a:String(p.a)};S.saveState[m.id]="";
+  S.drafts[m.id]={h:String(p.h),a:String(p.a)};S.saveState[m.id]="";pickLocal(m.id);
   clearTimeout(timers[m.id]);timers[m.id]=setTimeout(()=>{timers[m.id]=null;savePick(m.id);},700);
   S.duel.anim=side;renderDuel();
 }
