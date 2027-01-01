@@ -1367,6 +1367,7 @@ function admTaskRow(a){
 }
 function nowHtml(P,A){
   const D=P.D,k=D.kpi||{},tasks=admTasks(P),n=tasks.length;
+  S.admPeek={t:S.token,n:n,at:now()};
   let h='<div class="ad-hero'+(n?'':' ok')+'"><div class="ad-hl"><strong>'+n+'</strong><span><b>'+(n===1?'דבר אחד לטפל בו':n?'דברים לטפל בהם':'הכול מטופל')+'</b><small>'+(n?'כל השאר תקין':'אין כרגע משהו שמחכה לך')+'</small></span></div>'+tasks.map(admTaskRow).join("")+'</div>';
   if(can("messages"))h+=P.upcoming;
   const num=[[k.players,"משתתפים"],[k.active7,"פעילים השבוע"],[k.upcoming72,"משחקים ב־3 ימים"]].filter(x=>x[0]!=null);
@@ -3999,6 +4000,18 @@ function openProfile(name){
   if(!name||!S.data)return;S.profMine=false;if(S.tab!=="profile")S.prevTab=S.tab;S.profile=name;
   S.prVs=S.prCame=!!(S.data.me&&S.data.me.name!==name);S.pr.name=null;setTab("profile");window.scrollTo(0,0);
 }
+
+function admRowHtml(){
+  const p=S.admPeek,n=p&&p.t===S.token?p.n:null;
+  return '<div class="sn-card sn-due">'+moreRow('data-adm="open"',"ניהול",n==null?"תוצאות, שחקנים, משחקים והודעות":n===1?"דבר אחד מחכה לטיפול":n?n+" דברים מחכים לטיפול":"הכול מטופל","להיכנס")+'</div>';
+}
+async function admPeekLoad(){
+  const t=S.token,p=S.admPeek;if(!t||S.admPeekBusy||(p&&p.t===t&&now()-p.at<3e5))return;
+  S.admPeekBusy=true;let n=null;
+  try{n=admTasks({D:await call("api_admin_dash",t)}).length;}catch(e){}
+  S.admPeekBusy=false;if(S.token!==t)return;
+  S.admPeek={t:t,n:n,at:now()};if(S.tab==="profile"&&n!=null)renderProfile();
+}
 function renderProfile(){
   const el=$("#profile");if(S.tab!=="profile"||!S.data)return;
   const d=S.data,name=S.profile,p=d.players.find(x=>x.name===name);
@@ -4009,11 +4022,12 @@ function renderProfile(){
   if(!isMe&&d.me&&S.prVs)el.innerHTML='<div class="tstack">'+versusHtml(d.me.name,name)+'</div>';
   else{
     const k=plKit(name),c=mnSide(k[0],k[1],isDark()),t=S.pr.tab;
-    el.innerHTML='<div class="tstack">'+profHead(name,row,c,isMe)+(isMe&&bonusPending()?'<div class="sn-card sn-due">'+moreRow('data-tab="bonus"',"בונוס ושאלות עונתיות","יש ניחושים שמחכים לך","להשלים")+'</div>':"")+'<div class="sn-seg" role="group" aria-label="חלקי הפרופיל">'+PR_TABS.map((n,i)=>'<button type="button" data-x="prTab" data-i="'+i+'" aria-pressed="'+(i===t)+'">'+n+'</button>').join("")+'</div>'+(t===1?picksTab(name,isMe):t===2?achTab(name):t===3?styleTab(name):seasonTab(name,row,isMe))+'</div>';
+    el.innerHTML='<div class="tstack">'+profHead(name,row,c,isMe)+(isMe&&bonusPending()?'<div class="sn-card sn-due">'+moreRow('data-tab="bonus"',"בונוס ושאלות עונתיות","יש ניחושים שמחכים לך","להשלים")+'</div>':"")+(isMe&&d.me.admin?admRowHtml():"")+'<div class="sn-seg" role="group" aria-label="חלקי הפרופיל">'+PR_TABS.map((n,i)=>'<button type="button" data-x="prTab" data-i="'+i+'" aria-pressed="'+(i===t)+'">'+n+'</button>').join("")+'</div>'+(t===1?picksTab(name,isMe):t===2?achTab(name):t===3?styleTab(name):seasonTab(name,row,isMe))+'</div>';
     const w=el.querySelector(".sn-wk");if(w){w.scrollLeft=x0==null?-w.scrollWidth:x0;S.pr.wkAt=name;}
   }
   if(key){const n=el.querySelector(key);if(n)n.focus({preventScroll:true});}
   if(S.sn)renderSn();
+  if(isMe&&d.me.admin)admPeekLoad();
 }
 
  
