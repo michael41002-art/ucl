@@ -572,6 +572,7 @@ main .wrap>:empty{display:none}.wsw+.rounds{margin-top:0}
 .sn-tbl tr.me-row>*{background:var(--me,var(--accent-soft));border-top-color:transparent}.sn-tbl tr.me-row>:not(:first-child){box-shadow:1px 0 var(--me,var(--accent-soft))}.sn-tbl tr.me-row+tr>*{border-top-color:transparent}.sn-tbl tr.me-row>:first-child{border-start-start-radius:16px;border-end-start-radius:16px}.sn-tbl tr.me-row>:last-child{border-start-end-radius:16px;border-end-end-radius:16px}
 .sn-form{display:flex;align-items:center;gap:5px;min-height:14px}.sn-form i{flex:none;width:10px;height:10px;border-radius:50%}.sn-form .x{width:14px;height:14px;background:#D99A1C;border:3px solid #F6D88F}.sn-form .d{background:var(--accent)}.brk .sn-form .d{background:#AFC4F0}.sn-form .m{border:2px solid #8490A8}
 .sn-lg{display:flex;align-items:center;gap:14px;margin:0;padding:0 12px;font-size:13px;color:var(--muted)}
+.legal{margin:12px 0 0;font-size:14px;color:var(--muted);text-align:center}.legal a{color:var(--accent)}.sn-sheet .del-f{display:flex;flex-direction:column;gap:12px;margin-top:4px}.del-f input{font-size:16px;min-height:48px}.del-f .field label{font-size:14px}.del-f .btn{min-height:48px}.sn-sheet p b{color:var(--ink)}
 .sn-more{margin-top:8px}.sn-more h2{margin:0 0 4px;font-size:18px;font-weight:600}
 .sn-row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:60px;border:0;background:none;padding:8px 0;text-align:start}.sn-row+.sn-row{border-top:1px solid var(--line)}.sn-row>span{min-width:0;overflow-wrap:anywhere}.sn-row b{display:block;font-weight:600}.sn-row small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}.sn-row em{flex:none;font-style:normal;font-size:14px;font-weight:600;color:var(--accent)}.sn-row em.n{color:var(--ink)}
 .sn-live{margin-inline:-16px;background:#0C1B3D;color:#fff;padding-bottom:16px;overflow:hidden}.sn-live :focus-visible{outline-color:#fff;outline-offset:-4px}.sn-live .sc,.sn-live .sc i{color:inherit}.sn-live .sc b{font-weight:600}
@@ -776,7 +777,7 @@ const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(
 
 const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
 const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
-const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="44c5038",BUSY="השרת עמוס כרגע, מנסים שוב";
+const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="8f5b665",BUSY="השרת עמוס כרגע, מנסים שוב";
 const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
 
@@ -933,7 +934,7 @@ function renderWho(){
   const ae=document.activeElement;if(ae&&box.contains(ae)&&ae.matches("input"))return;
   if(S.gname){box.innerHTML=gNameHtml();return;}
   if(!gisOk()){box.innerHTML='<div class="card"><div><h2>כניסה</h2><p>הכניסה למשחק היא דרך האפליקציה.</p></div><a class="btn" href="'+APP_LINK+'">למעבר לאפליקציה</a></div>';return;}
-  box.innerHTML='<div class="card"><div><h2>כניסה למשחק</h2><p>נכנסים עם חשבון Google בלחיצה אחת. שחקנים חדשים בוחרים שם לטבלה.</p></div><div id="gbtn" class="gbtn"></div></div>';
+  box.innerHTML='<div class="card"><div><h2>כניסה למשחק</h2><p>נכנסים עם חשבון Google בלחיצה אחת. שחקנים חדשים בוחרים שם לטבלה.</p></div><div id="gbtn" class="gbtn"></div>'+legalHtml("בכניסה")+'</div>';
 }
 
 const TB={"לאציו":["LAZ","#87D8F7","#0B1F3A"],"מילאן":["MIL","#D7141A","#111111"],"יובנטוס":["JUV","#111111","#FFFFFF"],"פרוזינונה":["FRO","#FFD200","#1A3E8C"],"בולוניה":["BOL","#A21C26","#FFFFFF"],"טורינו":["TOR","#8A1E03","#FFFFFF"],"ג'נואה":["GEN","#A6192E","#FFFFFF"],"קליארי":["CAG","#002350","#FFFFFF"],"אטאלנטה":["ATA","#1E71B8","#111111"],"לצ'ה":["LEC","#FFE200","#D7141A"],"סאסואולו":["SAS","#00A752","#111111"],"מונצה":["MON","#E30613","#FFFFFF"],"פיורנטינה":["FIO","#482E92","#FFFFFF"],"פארמה":["PAR","#FFD200","#1B3F8B"],"אודינזה":["UDI","#111111","#FFFFFF"],"ונציה":["VEN","#F37021","#0B5C3A"],"צ'לסי":["CHE","#034694","#FFFFFF"],"טוטנהאם":["TOT","#FFFFFF","#132257"],"באייר לברקוזן":["B04","#E32221","#111111"],"מכבי תל אביב":["MTA","#FFDD00","#0038A8"],"מכבי חיפה":["MHA","#00843D","#FFFFFF"],"הפועל באר שבע":["HBS","#E30613","#FFFFFF"],"בית\"ר ירושלים":["BJR","#FFD700","#111111"],"ניוקאסל":["NEW","#111111","#FFFFFF"],"ברייטון":["BHA","#0057B8","#FFFFFF"],"גלאטסראיי":["GAL","#A90432","#FDB912"],"שטוטגרט":["VFB","#E32219","#FFFFFF"],"שחטאר דונייצק":["SHA","#F26522","#111111"],"ספורטינג ליסבון":["SCP","#00804A","#FFFFFF"],"אתלטיקו מדריד":["ATM","#CB3524","#FFFFFF"],"באיירן מינכן":["FCB","#DC052D","#FFFFFF"],"ברצלונה":["BAR","#004D98","#EDBB00"],"אסטון וילה":["AVL","#670E36","#95BFE5"],"בודה/גלימט":["BOD","#FFD700","#111111"],"ליל":["LIL","#E01E13","#FFFFFF"],"פיינורד":["FEY","#E3001B","#FFFFFF"],"אינטר":["INT","#0068A8","#FFFFFF"],"לאסק לינץ":["LAS","#111111","#FFFFFF"],"סלובן ברטיסלבה":["SLO","#2E86C1","#FFFFFF"],"מנצ'סטר יונייטד":["MUN","#DA291C","#FBE122"],"רומא":["ROM","#8E1F2F","#F0BC42"],"ויאריאל":["VIL","#FFE667","#005187"],"פריז סן ז'רמן":["PSG","#004170","#FFFFFF"],"א.א.ק אתונה":["AEK","#FFD200","#111111"],"ריאל מדריד":["RMA","#FFFFFF","#00529F"],"פנרבחצ'ה":["FEN","#002D72","#FFED00"],"ליברפול":["LIV","#C8102E","#FFFFFF"],"בורוסיה דורטמונד":["BVB","#FDE100","#111111"],"בטיס":["BET","#00954C","#FFFFFF"],"פורטו":["POR","#003893","#FFFFFF"],"נאפולי":["NAP","#12A0D7","#FFFFFF"],"לאנס":["RCL","#EC1C24","#FFE500"],"קומו":["COM","#003DA5","#FFFFFF"],"פ.ס.וו איינדהובן":["PSV","#ED1C24","#FFFFFF"],"קלוב ברוז'":["BRU","#0078C1","#FFFFFF"],"לייפציג":["RBL","#DD0741","#FFFFFF"],"מנצ'סטר סיטי":["MCI","#6CABDD","#1C2C5B"],"סלביה פראג":["SLA","#E30613","#FFFFFF"],"ארסנל":["ARS","#EF0107","#FFFFFF"],"ויקינג":["VIK","#002F6C","#FFFFFF"],"סבאח":["SAB","#1F4E9E","#FFFFFF"]};
@@ -2843,7 +2844,7 @@ function gNameHtml(){
     if(g.pick)h+='<form class="row" data-form="gclaim"><div class="field pin"><label for="gPin">הקוד הישן</label><input id="gPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div><button class="btn" type="submit">חיבור</button></form>';
     h+='<div class="err" id="gErr"></div><div class="row"><button class="btn ghost" type="button" data-x="gMode" data-m="new">אני שחקן חדש</button><button class="btn ghost" type="button" data-x="gCancel">ביטול</button></div>';
   }else{
-    h+='<form data-form="gname" class="tstack"><div class="field"><label for="gName">שם</label><input id="gName" maxlength="20" autocomplete="off" value="'+esc(g.suggested)+'"></div><div class="err" id="gErr"></div><div class="row"><button class="btn" type="submit">הצטרפות</button>'+(cl.length?'<button class="btn ghost" type="button" data-x="gMode" data-m="claim">כבר שיחקתי קודם עם קוד</button>':'')+'<button class="btn ghost" type="button" data-x="gCancel">ביטול</button></div></form>';
+    h+='<form data-form="gname" class="tstack"><div class="field"><label for="gName">שם</label><input id="gName" maxlength="20" autocomplete="off" value="'+esc(g.suggested)+'"></div>'+legalHtml("בהרשמה")+'<div class="err" id="gErr"></div><div class="row"><button class="btn" type="submit">הצטרפות</button>'+(cl.length?'<button class="btn ghost" type="button" data-x="gMode" data-m="claim">כבר שיחקתי קודם עם קוד</button>':'')+'<button class="btn ghost" type="button" data-x="gCancel">ביטול</button></div></form>';
   }
   return h+'</div>';
 }
@@ -2910,7 +2911,7 @@ document.addEventListener("submit",async e=>{
   e.preventDefault();const btn=f.querySelector("button[type=submit]"),name=$("#gName").value.trim(),err=$("#gErr");
   if(name.length<2){err.textContent="השם צריך להכיל לפחות 2 תווים";return;}
   btn.disabled=true;
-  try{const r=await call("api_google",S.gcred,name);if(r&&r.token){S.token=r.token;lsSet("ucl-token",r.token);S.gname=null;S.gcred=null;await load();toast("ברוך הבא, "+name);}}
+  try{const r=await call("api_google",S.gcred,name);if(r&&r.token){termsYes();S.token=r.token;lsSet("ucl-token",r.token);S.gname=null;S.gcred=null;await load();toast("ברוך הבא, "+name);}}
   catch(x){btn.disabled=false;err.textContent=errMsg(x);}
 });
 
@@ -3287,12 +3288,19 @@ document.addEventListener("submit",async e=>{
 const CH_EMOJI=["👍","😂","🔥","😮","😢","❤️"],CH_EDIT=5*60000,CH_NOTIF={all:"כל הודעה",men:"רק אזכורים",off:"בלי התראות"};
 const CH={msgs:[],pend:[],cur:0,last:0,loaded:false,busy:false,t:null,idle:0,mod:false,notif:"all",more:false,oldBusy:false,sel:null,tok:null,err:"",reply:null,edit:null,ref:null,withPick:true,pin:null,newFrom:0,openAt:0,men:null,io:null,sending:false,rt:null,rn:0};
 const CHP_KEY="ucl-chat-pend",CHP_MAX=36e5; 
+
+let BLK={t:null,l:[]};
+function blkList(){
+  if(BLK.t!==S.token){let o=null;try{o=JSON.parse(lsGet("ucl-blk")||"null");}catch(e){}BLK={t:S.token,l:o&&o.t===S.token?o.l:[]};}
+  return BLK.l;
+}
+function blkSet(l){BLK={t:S.token,l:l};lsSet("ucl-blk",l.length?JSON.stringify(BLK):null);}
 const chatSeen=()=>+(lsGet("ucl-chat-seen")||0);
 const chatMe=()=>S.data&&S.data.me;
 function chatUnread(){
   const d=S.data,me=chatMe();if(!me)return 0;
-  const seen=chatSeen(),ids=new Set(((d.chat&&d.chat.ids)||[]).filter(i=>i>seen));
-  CH.msgs.forEach(m=>{if(!m.k&&m.pid!==me.id&&m.id>seen)ids.add(m.id);});
+  const seen=chatSeen(),ids=new Set(((d.chat&&d.chat.ids)||[]).filter(i=>i>seen)),bl=blkList();
+  CH.msgs.forEach(m=>{if(bl.indexOf(m.pid)>=0)ids.delete(m.id);else if(!m.k&&m.pid!==me.id&&m.id>seen)ids.add(m.id);});
   return ids.size;
 }
 function chatBadge(){
@@ -3339,6 +3347,7 @@ function chatActsHtml(m,mine){
     +(canEdit?'<button type="button" data-ch="edit" data-id="'+m.id+'">עריכה</button>':"")
     +(CH.mod?'<button type="button" data-ch="'+(pinned?"unpin":"pin")+'" data-id="'+m.id+'">'+(pinned?"ביטול נעיצה":"נעיצה")+'</button>':"")
     +(!mine&&!CH.mod?'<button type="button" data-ch="report" data-id="'+m.id+'">דיווח</button>':"")
+    +(!mine?'<button type="button" data-ch="block" data-id="'+m.id+'">חסימה</button>':"")
     +(mine||CH.mod?'<button type="button" class="dg" data-ch="del" data-id="'+m.id+'">מחיקה</button>':"")+'</div></div>';
 }
 function chatMsgHtml(m,prev){
@@ -3348,7 +3357,8 @@ function chatMsgHtml(m,prev){
   const key=m.pend?m.key:String(m.id),sel=!m.pend&&CH.sel===key;
   const k=plKit(nm),c=mnSide(k[0],k[1],isDark());
   let b="";
-  if(m.r)b+='<button type="button" class="chq" data-ch="jump" data-id="'+(+m.r.id)+'"><b>'+esc(m.r.n)+'</b><span>'+esc(m.r.x)+'</span></button>';
+  if(m.r&&blkList().some(i=>(chatPlayer(i)||{}).name===m.r.n))b+='<span class="chq"><span>תשובה להודעה ממשתתף חסום</span></span>';
+  else if(m.r)b+='<button type="button" class="chq" data-ch="jump" data-id="'+(+m.r.id)+'"><b>'+esc(m.r.n)+'</b><span>'+esc(m.r.x)+'</span></button>';
   if(m.m)b+=chatMatchHtml(m.m);
   if(m.x)b+='<span class="chx" dir="auto">'+chatTextHtml(m.x)+'</span>';
   const foot=m.fail?'לא נשלח. <button type="button" data-ch="retry" data-k="'+esc(m.key)+'">לנסות שוב</button><button type="button" data-ch="drop" data-k="'+esc(m.key)+'">ביטול</button>'
@@ -3360,7 +3370,7 @@ function chatMsgHtml(m,prev){
 }
 function chatListHtml(){
   if(!CH.loaded&&!CH.msgs.length)return '<div class="empty">'+(CH.err?esc(CH.err)+' <button type="button" class="btn ghost" data-ch="reload">נסו שוב</button>':"טוען הודעות…")+'</div>';
-  const all=CH.msgs.concat(CH.pend),me=chatMe();
+  const bl=blkList(),all=CH.msgs.filter(m=>bl.indexOf(m.pid)<0).concat(CH.pend),me=chatMe();
   if(!all.length)return '<div class="empty"><strong>עוד אין כאן הודעות</strong>אפשר לפתוח בניחוש למשחק הבא</div>';
   let h=CH.more?'<div class="chmore"><button type="button" id="chOld" data-ch="old"'+(CH.oldBusy?" disabled":"")+'>'+(CH.oldBusy?"טוען…":"הודעות קודמות")+'</button></div>':"";
   let day="",prev=null,sep=false;
@@ -3429,7 +3439,7 @@ function chatMerge(r){
   CH.msgs.sort((a,b)=>a.id-b.id);
   if(CH.msgs.length)CH.last=Math.max(CH.last,CH.msgs[CH.msgs.length-1].id);
   if("pin" in r&&JSON.stringify(r.pin||null)!==JSON.stringify(CH.pin||null)){CH.pin=r.pin||null;ch++;}
-  if("mod" in r)CH.mod=!!r.mod;if(r.notif)CH.notif=r.notif;if("more" in r)CH.more=!!r.more;
+  if("mod" in r)CH.mod=!!r.mod;if(r.notif)CH.notif=r.notif;if(r.blk)blkSet(r.blk);if("more" in r)CH.more=!!r.more;
   return ch;
 }
 
@@ -3461,6 +3471,7 @@ async function chatPreload(){
   if(l.length&&l[l.length-1].id>=last)return;
   const live=mine&&CH.loaded,r=await call("api_chat",tok,live?CH.cur:0,0,true);
   if(tok!==S.token||S.tab==="chat"||(mine&&live!==CH.loaded))return; 
+  if(r.blk)blkSet(r.blk);
   if(live)chatMerge(r);else if(CH.tok===tok){CH.msgs=r.msgs;CH.pin=r.pin||null;}
   const msgs=live?CH.msgs:r.msgs;
   devPut("chat",{t:tok,msgs:msgs.slice(-60),pin:live?CH.pin:r.pin||null});
@@ -3551,6 +3562,7 @@ function chatSubmit(){
   const v=t.value.trim().slice(0,300);
   if(CH.edit){const id=CH.edit;CH.edit=null;t.value="";t.style.height="";renderChatCtx();chatEditSave(id,v);return;}
   if(!v&&!CH.ref)return;
+  if(!termsOk()){termsAsk().then(y=>{if(y)chatSubmit();});return;}
   t.value="";t.style.height="";chatMenClose();t.focus();
   chatSend(v);
 }
@@ -3580,6 +3592,18 @@ async function chatReport(id){
   CH.sel=null;renderChatList("keep");
   if(!await appConfirm("לדווח על ההודעה?","המנהלים יראו את ההודעה ויחליטו מה לעשות. הכותב לא יודע מי דיווח.","דיווח"))return;
   try{await call("api_chat_report",S.token,id,"");toast("תודה, הדיווח נשלח למנהלים");}catch(e){toast(errMsg(e));}
+}
+async function chatBlock(id){
+  const m=CH.msgs.find(x=>x.id===id);if(!m)return;
+  CH.sel=null;renderChatList("keep");
+  if(!await appConfirm("לחסום את "+chatName(m)+"?","ההודעות האלה יוסתרו אצלך, לא יגיעו עליהן התראות, ולא תהיה ביניכם הזמנה לדו-קרב. לא נשלחת על כך הודעה. אפשר לבטל בפרופיל, תחת \"הקבוצה והחשבון\".","חסימה",true))return;
+  if(await blkSend(m.pid,true))toast(chatName(m)+" ברשימת החסומים");
+}
+
+async function blkSend(pid,on){
+  const tok=S.token;
+  try{const r=await call("api_chat_block",tok,pid,on);if(tok!==S.token)return false;blkSet(r.blk);renderChatList("keep");chatBadge();return true;}
+  catch(e){toast(errMsg(e));return false;}
 }
 async function chatPin(id){
   const was=CH.pin,m=CH.msgs.find(x=>x.id===id);
@@ -3638,6 +3662,7 @@ document.addEventListener("click",e=>{
   else if(a==="refX"){CH.ref=null;renderChatCtx();}
   else if(a==="del")chatDelete(id);
   else if(a==="report")chatReport(id);
+  else if(a==="block")chatBlock(id);
   else if(a==="pin")chatPin(id);
   else if(a==="unpin")chatPin(0);
   else if(a==="pinT"){CH.pinOpen=!CH.pinOpen;const h=$("#chHead");h.innerHTML=chatHeadHtml();h.querySelector(".grow").focus({preventScroll:true});}
@@ -4304,7 +4329,7 @@ function seasonCanvas(){
 }
 
  
-const SN_T={group:"איזו טבלה?",set:"הקבוצה והחשבון",rival:"מול מי?",lg:"איזו ליגה?",bnAll:"הבחירות של כולם",bn:a=>bnTitle(a)},SN_PUB=["stats","lg","rules","bn","bnAll"];
+const SN_T={group:"איזו טבלה?",set:"הקבוצה והחשבון",rival:"מול מי?",blk:"משתתפים חסומים",del:"מחיקת החשבון",lg:"איזו ליגה?",bnAll:"הבחירות של כולם",bn:a=>bnTitle(a)},SN_PUB=["stats","lg","rules","bn","bnAll"];
 const snTitle=N=>typeof SN_T[N.k]==="function"?SN_T[N.k](N.a):SN_T[N.k];
 function openSn(k,arg){
   const a=document.activeElement;S.sn={k:k,a:arg,back:a&&a.dataset&&a.dataset.x?snKey(a):""};
@@ -4322,7 +4347,7 @@ function groupSheet(){
 function setSheet(){
   const d=S.data,p=d.players.find(x=>x.id===d.me.id)||{},t=[{key:"",heb:"בלי קבוצה"}].concat(d.teams.slice().sort((a,b)=>a.heb.localeCompare(b.heb,"he")));
   return '<p>הקבוצה צובעת את הפרופיל ואת הצד שלך בטבלה, והסמל שלה מופיע ליד השם.</p><div class="sn-teams">'+t.map(x=>{const k=x.key?mnKit(x.heb):["transparent","transparent"];return '<button type="button" data-x="favPick" data-i="'+esc(x.key)+'" aria-pressed="'+((p.favKey||"")===x.key)+'"><i style="background:linear-gradient(105deg,'+k[1]+' 50%,'+k[0]+' 50%)"></i>'+esc(x.heb)+'</button>';}).join("")+'</div>'+pushCardHtml()
-    +'<div>'+moreRow('data-x="snTheme"',"מראה","בהיר, כהה או לפי המכשיר",{dark:"כהה",light:"בהיר"}[lsGet("ucl-theme")]||"לפי המכשיר")+moreRow('data-x="rulesOpen"',"חוקי המשחק","ניקוד, ג'וקר, שאלת השבוע ובונוס","לקרוא")+(d.me.admin?moreRow('data-adm="open"',"ניהול","תוצאות, שחקנים, משחקים והודעות","להיכנס"):"")+moreRow('data-act="logout"',"יציאה מהחשבון","הניחושים והנקודות נשארים שמורים","לצאת")+'</div>';
+    +'<div>'+moreRow('data-x="snTheme"',"מראה","בהיר, כהה או לפי המכשיר",{dark:"כהה",light:"בהיר"}[lsGet("ucl-theme")]||"לפי המכשיר")+moreRow('data-x="rulesOpen"',"חוקי המשחק","ניקוד, ג'וקר, שאלת השבוע ובונוס","לקרוא")+moreRow('data-x="snOpen" data-k="blk"',"משתתפים חסומים","מי שחסמת בצ'אט","לרשימה")+moreRow('data-x="doc" data-k="terms"',"תנאי שימוש","הכללים של המשחק ושל הצ'אט","לקרוא")+moreRow('data-x="doc" data-k="privacy"',"פרטיות","מה נשמר ומי רואה","לקרוא")+(d.me.admin?moreRow('data-adm="open"',"ניהול","תוצאות, שחקנים, משחקים והודעות","להיכנס"):"")+moreRow('data-act="logout"',"יציאה מהחשבון","הניחושים והנקודות נשארים שמורים","לצאת")+moreRow('data-x="snOpen" data-k="del"',"מחיקת החשבון","כל הנתונים שלך נמחקים לתמיד","למחוק")+'</div>';
 }
 const rivalSheet=()=>'<div>'+S.data.standings.filter(r=>!r.me).map(r=>'<button type="button" class="sn-row" data-x="prof" data-n="'+esc(r.name)+'"><span><b>'+esc(r.name)+'</b><small>מקום '+r.rank+', '+ptsTxt(r.pts)+'</small></span><em>להשוות</em></button>').join("")+'</div>';
 function renderSn(){
@@ -4342,7 +4367,7 @@ function renderSn(){
     d.innerHTML='<div class="mn-bar sn-bar"><b>'+t+'</b>'+x+'</div><div class="sn-scr"><div class="tstack">'+(b||'<p class="sn-note">הסטטיסטיקות יופיעו אחרי המשחקים הראשונים.</p>')+'</div></div>';
   }else{
     d.className="sn-sheet";d.setAttribute("aria-label",snTitle(N));
-    d.innerHTML='<div class="mn-veil" data-x="snX"></div><div class="mn-sheet sn-scr'+(s0?" still":"")+'"><div class="sn-bar"><h2>'+esc(snTitle(N))+'</h2>'+x+'</div>'+(N.k==="group"?groupSheet():N.k==="set"?setSheet():N.k==="lg"?lgSheet():N.k==="bn"?bnSheet(N.a):N.k==="bnAll"?bnAllSheet():rivalSheet())+'</div>';
+    d.innerHTML='<div class="mn-veil" data-x="snX"></div><div class="mn-sheet sn-scr'+(s0?" still":"")+'"><div class="sn-bar"><h2>'+esc(snTitle(N))+'</h2>'+x+'</div>'+(N.k==="group"?groupSheet():N.k==="set"?setSheet():N.k==="lg"?lgSheet():N.k==="bn"?bnSheet(N.a):N.k==="bnAll"?bnAllSheet():N.k==="blk"?blkSheet():N.k==="del"?delSheet():rivalSheet())+'</div>';
   }
   d.querySelector(".sn-scr").scrollTop=top;if(key){const n=d.querySelector(key)||d.querySelector(".mn-x");if(n)n.focus({preventScroll:true});}
 }
@@ -4351,7 +4376,7 @@ function renderSn(){
 
 const tintsAgain=()=>{if(!S.data)return;if(S.tab==="table")renderTable();else if(S.tab==="league")renderLeague();else if(S.tab==="chat")renderChatList("keep");else if(S.tab==="bonus")renderBonus();else if(S.tab==="admin")renderAdmin();else renderProfile();};
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",tintsAgain);document.getElementById("themeBtn").addEventListener("click",()=>{if(!S.sn)tintsAgain();});}catch(e){}
-const _rtS=renderTable;renderTable=function(){_rtS.apply(this,arguments);if(S.night)renderNight();armKick();if(S.sn&&S.sn.k!=="set")renderSn();};
+const _rtS=renderTable;renderTable=function(){_rtS.apply(this,arguments);if(S.night)renderNight();armKick();if(S.sn&&["set","blk","del"].indexOf(S.sn.k)<0)renderSn();};
 
 document.addEventListener("click",e=>{
   const t=S.sn&&e.target.closest("#season [data-x],#season [data-act],#season [data-adm]");
@@ -4622,6 +4647,60 @@ document.addEventListener("keydown",e=>{
 
 
 
+const TERMS_KEY="ucl-terms",TERMS_V="1",docUrl=k=>new URL(k+".html",APP_LINK).href;
+const termsOk=()=>lsGet(TERMS_KEY)===TERMS_V,termsYes=()=>lsSet(TERMS_KEY,TERMS_V);
+const legalHtml=w=>'<p class="legal">'+w+' למשחק מאשרים את <a href="'+docUrl("terms")+'" target="_blank" rel="noopener">תנאי השימוש</a> ואת <a href="'+docUrl("privacy")+'" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</p>';
+
+async function termsAsk(){
+  const v=await appDialog({title:"לפני ההודעה הראשונה",text:"בצ'אט כותבים בכבוד: בלי קללות, הטרדה או פרטים אישיים של אחרים. אפשר לדווח על הודעה ולחסום משתתף, ומנהלים יכולים למחוק הודעות.",
+    buttons:[{label:"לאשר את תנאי השימוש ולשלוח",val:"ok"},{label:"לקרוא את תנאי השימוש",val:"read",cls:"ghost"},{label:"ביטול",val:"",cls:"ghost"}]});
+  if(v==="read")window.open(docUrl("terms"),"_blank","noopener");
+  if(v==="ok")termsYes();
+  return v==="ok";
+}
+
+ 
+function blkSheet(){
+  const l=blkList();
+  return l.length?'<div>'+l.map(id=>{const n=(chatPlayer(id)||{}).name||"משתתף";return '<button type="button" class="sn-row" data-x="unblk" data-id="'+esc(id)+'"><span><b><bdi>'+esc(n)+'</bdi></b><small>ההודעות מוסתרות אצלך</small></span><em>ביטול החסימה</em></button>';}).join("")+'</div>'
+    :'<p>אין חסומים. כדי לחסום, נוגעים בהודעה בצ\'אט ובוחרים "חסימה".</p>';
+}
+
+ 
+function delSheet(){
+  return '<p>המחיקה מיידית, ואי אפשר לבטל אותה.</p><p><b>מה נמחק:</b> השם והחיבור ל-Google, הניחושים והנקודות, ההודעות בצ\'אט, התוצאות במשחקונים, ההתראות והחברות בליגות פרטיות.</p>'
+    +'<p><b>מה נשאר:</b> משחקי דו-קרב אצל היריב, בלי השם שלך, ורישום של פעולות מנהלים לצורכי אבטחה.</p>'
+    +'<form class="del-f" data-form="delMe"><div class="field"><label for="delN">לאישור, כתבו את השם שלכם במשחק: <bdi>'+esc(S.data.me.name)+'</bdi></label><input id="delN" maxlength="20" autocomplete="off" dir="auto"></div><div class="err" id="delErr" role="alert"></div><button type="submit" class="btn danger">למחוק את החשבון לתמיד</button></form>';
+}
+
+function delLocal(){try{Object.keys(localStorage).filter(k=>/^ucl-/.test(k)&&k!=="ucl-theme").forEach(k=>localStorage.removeItem(k));}catch(e){}}
+async function delMe(f){
+  const b=f.querySelector("button"),er=$("#delErr"),name=$("#delN").value.trim();er.textContent="";
+  if(name!==String(S.data.me.name).trim()){er.textContent="השם לא זהה לשם שלך במשחק";return;}
+  b.disabled=true;b.textContent="מוחק, עד חצי דקה…";
+  try{await call("api_delete_me",S.token,name);}
+  catch(e){b.disabled=false;b.textContent="למחוק את החשבון לתמיד";er.textContent=errMsg(e);return;}
+  S.token=null;delLocal();closeSn(true);
+  try{const reg=await navigator.serviceWorker.getRegistration("sw.js"),sub=reg&&await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe();}catch(e){}
+  await appDialog({title:"החשבון נמחק",text:"כל הנתונים שלך הוסרו מהמשחק. אפשר להירשם מחדש בכל רגע.",buttons:[{label:"סגירה",val:1}]});
+  delLocal();location.reload();
+}
+ 
+function delLater(){lsSet("ucl-del",String(Date.now()));toast("כדי למחוק את החשבון צריך קודם להיכנס אליו");}
+const _raAcc=renderAll;renderAll=function(){
+  _raAcc.apply(this,arguments);
+  if(!S.data||!S.data.me||S.stale)return;const at=+(lsGet("ucl-del")||0);if(!at)return;
+  lsSet("ucl-del",null);if(Date.now()-at<9e5&&!S.sn)openSn("del");
+};
+document.addEventListener("submit",e=>{if(e.target.dataset.form==="delMe"){e.preventDefault();delMe(e.target);}});
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-x]");if(!t)return;
+  if(t.dataset.x==="doc")window.open(docUrl(t.dataset.k),"_blank","noopener");
+  else if(t.dataset.x==="unblk"){t.disabled=true;if(await blkSend(t.dataset.id,false))toast("החסימה בוטלה");if(S.sn&&S.sn.k==="blk")renderSn();}
+});
+
+
+
 const navProf=()=>S.prevTab&&S.prevTab!=="profile"?S.prevTab:"table";
 function navTab(t){
   if(t==="games")return 0;
@@ -4678,14 +4757,16 @@ function goMissing(id){
   return open.find(m=>m.id===id)||open.find(m=>kick(m)-now()<8*864e5)||null;
 }
 function goLink(){
-  const m=/^(pick|q|table)(?:=(.*))?$/.exec(S.goto||"");if(!m||!S.data){if(!m)S.goto="";return;}
+  const m=/^(pick|q|table|delete)(?:=(.*))?$/.exec(S.goto||"");if(!m||!S.data){if(!m)S.goto="";return;}
   const s=history.state;
+  if(m[1]==="delete"&&!S.data.me){S.goto="";delLater();return;}
   if(!S.data.me||$("#onb")||(s&&(s.kick||s.pvp))){S.goto="";return;} 
   let k=m[2]||"";try{k=decodeURIComponent(k);}catch(e){}
   const x=m[1]==="pick"?goMissing(k):null,q=m[1]==="q"?qList().find(y=>y.round===k)||qList()[0]:null;
   
   if(S.stale&&((m[1]==="pick"&&(!x||(k&&x.id!==k)))||(m[1]==="q"&&(!q||(k&&q.round!==k)))))return;
   S.goto="";for(let l,i=0;i<9&&(l=NAV.find(y=>y[0]()));i++)l[1]();
+  if(m[1]==="delete"){openSn("del");return;}
   if(m[1]==="table"){setTab("table");window.scrollTo(0,0);return;}
   if(x){S.round=x.round;lsSet("ucl-round",x.round);S.gleague="all";setTab("games");renderGames();openDuel(x.id);return;}
   if(m[1]==="pick"&&k&&S.data.matches.some(y=>y.id===k)){gotoMatch(k);return;} 
@@ -4693,7 +4774,7 @@ function goLink(){
   if(q)qGo(q.round,true);
 }
 function openLink(u){const i=String(u||"").indexOf("#");S.goto=i<0?"":String(u).slice(i+1);goLink();}
-if(/^#(pick|q|table)(=|$)/.test(location.hash||"")){S.goto=location.hash.slice(1);try{history.replaceState(history.state,"",location.pathname+location.search);}catch(e){}}
+if(/^#(pick|q|table|delete)(=|$)/.test(location.hash||"")){S.goto=location.hash.slice(1);try{history.replaceState(history.state,"",location.pathname+location.search);}catch(e){}}
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.open)openLink(e.data.open);});
 const _renderAllNav=renderAll;renderAll=function(){_renderAllNav();if(S.goto)goLink();};
 
