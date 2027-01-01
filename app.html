@@ -776,7 +776,7 @@ const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(
 
 const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
 const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
-const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="86ca0ba",BUSY="השרת עמוס כרגע, מנסים שוב";
+const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="495fb60",BUSY="השרת עמוס כרגע, מנסים שוב";
 const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
 
