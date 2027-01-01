@@ -257,16 +257,9 @@ tr.me-row .av{background:var(--accent);color:var(--accent-ink)}
 
 .bq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:520px){.bq{grid-template-columns:1fr}}
-.blist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.blist li{display:grid;grid-template-columns:minmax(80px,1fr) 2fr;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.blist li:last-child{border-bottom:0}
-.blist .picks{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-.blist .picks span{display:inline-flex;gap:6px;align-items:center}
-.blist .picks em{font-style:normal;color:var(--muted);font-size:12px}
 .banner{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--gold-bg);color:var(--ink);border-radius:var(--r);padding:12px 14px;font-size:14px}
 .banner .btn{padding:7px 14px}
 .lcats{margin-top:0}
-.rulesbar{display:flex;justify-content:flex-start;margin:0 0 10px}.rulesbox{max-height:86vh;overflow:auto}.rulesbox .rules{margin-bottom:12px}
 .ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#E5484D;margin-inline-end:6px;vertical-align:middle;animation:lpulse 1.2s infinite}@keyframes lpulse{50%{opacity:.25}}
 .mv{font-size:11px;margin-inline-start:4px;font-weight:700}.mv.up{color:var(--hit)}.mv.dn{color:var(--danger)}.crown{font-size:13px}
 
@@ -280,7 +273,7 @@ tr.me-row .av{background:var(--accent);color:var(--accent-ink)}
 .anl{display:grid;gap:8px}.anr{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;font-size:14px}.anr small{color:var(--muted);min-width:72px;text-align:end}.tip{background:var(--accent-soft);padding:10px 12px;border-radius:10px;font-size:14px}
 .updbar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:560px;margin:0 auto}
 .npv{display:flex;align-items:center;gap:12px;background:var(--surface-2);border-radius:18px;padding:12px 14px;margin:10px 0 4px}.npi{width:38px;height:38px;flex:none;border-radius:9px;background:#14213D;color:#fff;display:grid;place-items:center;font-size:18px}.npt{flex:1;display:flex;flex-direction:column;gap:2px;font-size:14px;min-width:0}.npt span{color:var(--ink);white-space:pre-wrap;word-break:break-word}.npv small{color:var(--muted);align-self:flex-start}
-.atabs{position:sticky;top:60px;z-index:5;background:var(--bg);padding:6px 0 10px;margin-bottom:6px}.inv{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.inv img{border-radius:12px;background:#fff}.invu{font-size:14px;word-break:break-all;margin:0 0 8px}b.pos{color:var(--hit)}b.neg{color:var(--danger)}#admin input[type=datetime-local]{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.inv{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.inv img{border-radius:12px;background:#fff}.invu{font-size:14px;word-break:break-all;margin:0 0 8px}b.pos{color:var(--hit)}b.neg{color:var(--danger)}#admin input[type=datetime-local]{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
 .tabbar button .ic{position:relative}.tabbar button[data-dot] .ic::after{content:"";position:absolute;top:2px;inset-inline-end:10px;width:9px;height:9px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 2px var(--surface)}
 .cu{box-shadow:0 0 0 1.5px var(--accent) inset}.lgf{margin-top:-4px}.confetti{position:fixed;inset:0;pointer-events:none;z-index:300}
 .ptr{position:fixed;top:64px;left:50%;transform:translate(-50%,-40px);opacity:0;z-index:80;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 14px;border-radius:99px;transition:opacity .15s;pointer-events:none}
@@ -294,7 +287,6 @@ tr.me-row .av{background:var(--accent);color:var(--accent-ink)}
 .badge.hasl{background:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent;font-size:0!important;line-height:0;text-indent:-9999px;position:relative;box-shadow:none!important;border:0!important;outline:0}.badge.hasl img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
 .donehdr{margin:22px 0 6px;font-weight:700;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:10px}.donehdr::before,.donehdr::after{content:"";flex:1;height:1px;background:var(--line)}
 .gtools{display:flex;gap:8px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none}.gtools::-webkit-scrollbar{display:none}.tbtn{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 13px var(--f);padding:8px 14px;border-radius:99px;cursor:pointer}
-.stc{cursor:pointer;background:linear-gradient(135deg,#5B3DF5,#2E5BFF);color:#fff}.stc h2,.stc p{color:#fff}.stc .pill{background:rgba(255,255,255,.2);color:#fff}
 .noscroll{overflow:hidden}
 .sheet{position:fixed;inset:0;z-index:150;background:rgba(10,14,25,.45);display:flex;align-items:flex-end;justify-content:center}.sheet[hidden]{display:none}
 .sheetbox{background:var(--surface);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom));animation:shup .22s ease}
@@ -308,16 +300,8 @@ tr.me-row .av{background:var(--accent);color:var(--accent-ink)}
 .cal button{aspect-ratio:1;border:0;border-radius:12px;background:var(--surface-2);color:var(--ink);font:500 14px var(--f);position:relative;cursor:pointer}.cal button.has{background:var(--accent-soft);font-weight:700;color:var(--accent)}.cal button.sel{background:var(--accent);color:var(--accent-ink)}.cal button.today{box-shadow:inset 0 0 0 2px var(--accent)}
 .cal button i{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);display:flex;gap:2px}.cal button i b{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.75}
 .match.flash{animation:mflash 1.6s}@keyframes mflash{0%,45%{box-shadow:0 0 0 3px var(--accent)}}
-.story{position:fixed;inset:0;z-index:250;color:#fff;display:flex;flex-direction:column;transition:background .35s}
-.sbars{display:flex;gap:4px;padding:calc(12px + env(safe-area-inset-top)) 12px 0;direction:rtl}.sbars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}.sbars i b{display:block;height:100%;width:0;background:#fff}.sbars i.done b{width:100%}.sbars i.cur b{animation:sbar 6s linear forwards}@keyframes sbar{to{width:100%}}
-.sx{position:absolute;top:calc(24px + env(safe-area-inset-top));left:14px;background:rgba(0,0,0,.25);border:0;color:#fff;width:38px;height:38px;border-radius:50%;font-size:16px;z-index:3;cursor:pointer}
-.sbody{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 26px;gap:12px;animation:sin .35s ease}@keyframes sin{from{opacity:0;transform:scale(.96)}}
-.sbody .se{font-size:76px;line-height:1}.sbody .sl{font-size:15px;opacity:.85;font-weight:700}.sbody .sh{font-size:32px;font-weight:800;line-height:1.2}.sbody .sp{font-size:18px;opacity:.94;line-height:1.5}.sbody .sbig{font-size:58px;font-weight:800}
-.snav{position:absolute;inset:80px 0 110px;display:flex;z-index:2}.snav span{flex:1;cursor:pointer}
-.sfoot{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:3}.sfoot .btn{background:#fff;color:#111}.sfoot .btn.ghost{background:rgba(255,255,255,.18);color:#fff}
 .perms{display:flex;flex-wrap:wrap;gap:8px 4px;margin:6px 0 4px}.qform textarea,#admin .qform input,#admin .qform select{font:inherit}#qsOpts{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
 .eng{display:grid;gap:10px}.engr{display:grid;grid-template-columns:110px 1fr 46px;grid-template-rows:auto auto;gap:2px 10px;align-items:center;font-size:13px}.engl{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.engb{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}.engb i{display:block;height:100%;border-radius:99px}.engb i.hi{background:var(--hit)}.engb i.mid{background:var(--gold)}.engb i.lo{background:var(--danger)}.engr b{text-align:end}.engr small{grid-column:2/4;color:var(--muted);font-size:11px}
-.pq{margin-bottom:14px}.pqh{font-size:18px;margin:6px 2px 10px}
 .newsov{position:fixed;inset:0;background:rgba(11,18,32,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
 .newsbox{background:var(--surface);color:var(--ink);border-radius:18px;max-width:420px;width:100%;padding:22px 18px 18px;box-shadow:0 12px 40px rgba(0,0,0,.28);max-height:86vh;overflow:auto}
 .newsbox h2{margin:0 0 4px;font-size:20px}
@@ -338,41 +322,24 @@ tr.me-row .av{background:var(--accent);color:var(--accent-ink)}
 .kpis .tile{border:0;text-align:start;font:inherit;color:inherit;cursor:default}
 .kpis button.tile{cursor:pointer}.kpis .tile.bad b{color:var(--danger)}.kpis .tile.ok b{color:var(--hit)}
 .kpis .tile small{font-size:11px;color:var(--muted)}
-.alerts{display:flex;flex-direction:column;gap:8px}
-.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--gold-bg);font-size:14px;border:0;text-align:start;font:inherit;color:inherit;width:100%;cursor:pointer}
-.alert.err{background:var(--danger-bg)}
- 
-.atask{align-items:center;cursor:default}.atask span{flex:1}.atask .btn{flex:none}
 .acnt{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--danger);color:#fff;font-size:11px;line-height:18px;text-align:center;margin-inline-start:4px}
-.atabs{gap:6px}.atabs .chip{flex:1 0 auto;padding:7px 7px}.atabs .acnt{margin-inline-start:2px}.aout{text-align:center;margin:24px 0 8px}
-.astat{color:var(--muted);font-size:13px;margin:2px 4px 12px}
-.aqa{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
-.amore{margin-top:20px}.amore>h3.sub{margin:0 4px 6px;color:var(--muted);font-size:13px;font-weight:600}
-.amore-i{border-top:1px solid var(--line)}.amore-i:last-child{border-bottom:1px solid var(--line)}
-.amore-h{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;padding:12px 6px;min-height:46px;background:none;border:0;font:inherit;font-size:15px;color:inherit;text-align:start;cursor:pointer}
-.amore-h small{color:var(--muted);font-size:12px;font-weight:400}.amore-h i{font-style:normal;color:var(--muted);font-size:18px}
-.amore-i.on>.amore-h{font-weight:600}.amore-b{padding:0 0 12px}
 #bulkBox{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:6}
 .bulkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--ink);color:var(--surface);border-radius:14px;padding:10px 12px;margin:10px 0 0;box-shadow:var(--shadow)}
 .bulkbar>b{margin-inline-end:auto;font-size:14px}.bulkbar .btn{padding:7px 12px;font-size:13px}.bulkbar .btn.ghost{color:var(--surface);border-color:var(--muted)}
 .bulkform{background:var(--surface-2);border-radius:12px;padding:12px;margin-top:10px}
 .arow .sel{width:22px;height:22px;flex:0 0 22px;accent-color:var(--accent)}
-.arow.frz .names2 .nm{color:var(--muted);text-decoration:line-through}
 .tag.frz{background:var(--danger-bg);color:var(--danger)}
 .anote{display:block;font-size:12px;font-weight:400;background:var(--gold-bg);border-radius:8px;padding:5px 8px;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .anote.ed{background:none;padding:0}
 .rwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .medit{flex:1 1 100%;background:var(--surface-2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px}
-.medit h4{margin:0;font-size:13px;color:var(--muted);font-weight:700}
 .medit .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
 .medit select,.medit input:not([type=checkbox]){border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 10px;font:inherit;font-size:16px;color:var(--ink);min-width:0}
 .medit .field{flex:1 1 140px}
 .draftbox{border:1px solid var(--danger);border-radius:12px;padding:10px 12px;margin:8px 0}
-.addm{margin-top:12px}.addm summary{cursor:pointer;padding:6px 0}.addm form{display:flex;flex-direction:column;gap:8px;margin-top:8px}.addm .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.addm select,.addm input{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:9px 10px;font:inherit;font-size:16px;color:var(--ink)}.addm .field{flex:1 1 140px;display:flex;flex-direction:column;gap:4px}.medit .field{display:flex;flex-direction:column;gap:4px}
 .medit select:disabled{opacity:.55}
 .mhist{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .rtbl{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}.rtbl th,.rtbl td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center;font-weight:500}.rtbl th:first-child,.rtbl td:first-child{text-align:start;font-weight:700}.rtbl input{width:20px;height:20px;accent-color:var(--accent)}
-.alert i{font-style:normal}
 .afilt{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
 .afilt .field{flex:1 1 140px}
 .afilt .chkrow{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px 0}.afilt .chkrow .chk{white-space:nowrap}
@@ -475,18 +442,9 @@ tr[data-x],li[data-x]{cursor:pointer}
 .fm b{width:18px;height:18px;border-radius:5px;font-size:11px;line-height:18px;text-align:center;color:#fff;font-weight:600}
 .fm .W{background:#16A34A}.fm .D{background:#94A3B8}.fm .L{background:#DC2626}
 .qcard{margin:0 0 14px}
-.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.qlock{font-size:12px;color:var(--muted)}
-.qtext{font-size:17px;font-weight:600;margin:10px 0}
-.qopts{display:flex;gap:8px;flex-wrap:wrap}
 .qnum{display:flex;gap:8px;align-items:center}
 .qin{width:72px;height:44px;text-align:center;border:1.5px solid var(--line);background:var(--surface-2);border-radius:10px;font:inherit;font-size:20px;font-weight:700;color:var(--ink)}
 .qin:focus{border-color:var(--accent);background:var(--surface);outline:none}
-.qnote{margin:10px 0 0;font-size:13px;color:var(--muted)}
-.qnote b{color:var(--ink)}
-.bq .bh{grid-column:1/-1;margin:16px 0 0;font-size:16px}
-.bq .bh:first-child{margin-top:4px}
-.bq .bnote{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
 .pushline{margin:-6px 0 12px;font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pushline button{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
  
@@ -646,6 +604,52 @@ main .wrap>:empty{display:none}.wsw+.rounds{margin-top:0}
 .lg-w{border-top:1px solid var(--line)}.lg-w.on{background:var(--accent-soft);border-radius:14px;border-color:transparent}.lg-w.on+.lg-w{border-color:transparent}
 .lg-det{display:flex;align-items:flex-start;gap:12px;padding:2px 12px 14px;font-size:14px;line-height:1.5}.lg-det .badge{flex:none}.lg-det p{margin:0 0 2px;overflow-wrap:anywhere}.lg-det .linkbtn{min-height:32px;font-size:14px;text-align:start}.lg-n{padding:0 12px;font-size:13px}
 .lg-pl{list-style:none;margin:0;padding:2px 14px}.lg-pl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:62px}.lg-pl li+li{border-top:1px solid var(--line)}.lg-pl b{font-weight:600}.lg-pl small{display:block;font-size:14px;color:var(--muted)}.lg-pl .v{font-size:24px;font-variant-numeric:tabular-nums}
+ 
+.bn-top{justify-content:flex-start;gap:4px;margin-inline-start:-10px}.bn-top>span{margin-inline-start:auto;font-size:14px;color:var(--muted)}.bn-h{margin:10px 0 0;font-size:18px;font-weight:600}
+.bn-nat{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);transition:background-color .35s ease}.bn-nat>div{min-width:0}.bn-nat p{margin:0;font-size:14px;line-height:1.4}.bn-nat b{display:block;font-size:26px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.bn-soft{background:var(--surface);color:var(--ink)}.bn-nat:not(.on) .bn-soft{background:var(--accent-soft)}
+.q-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;margin:0 0 6px;font-size:14px;color:var(--muted)}.qcard h3{line-height:1.35}.q-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:8px;margin-top:12px}.q-o button{min-height:48px;border:0;border-radius:14px;padding:8px;background:var(--accent-soft);color:var(--ink);font-weight:600;line-height:1.25;overflow-wrap:anywhere}.q-o [aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}.sn-card .q-n{margin:10px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}.q-n b{color:var(--ink);font-weight:600}.qcard .qnum{margin-top:12px}.qcard details.all{margin-top:10px}
+.bn-pg>div{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.sn-card.bn-pg p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}.bn-pg p:last-child:not(:first-child){text-align:end}.bn-pg>p:last-child:last-child{text-align:start}.bn-pg b{display:block;font-weight:600;color:var(--ink)}.bn-pg>div>p:first-child b{display:inline;font-size:44px;line-height:1}.bn-pg>i{display:block;height:8px;margin:14px 0 10px;border-radius:4px;background:var(--accent-soft);overflow:hidden}.bn-pg>i>i{display:block;height:8px;border-radius:4px;background:#D99A1C;transition:width .35s ease}
+.bn-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bn-t{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px;min-height:124px;border:0;border-radius:22px;padding:14px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);text-align:start;transition:background-color .35s ease}.bn-t>span{font-size:14px;max-width:100%;overflow-wrap:anywhere}.bn-t b{display:block;font-size:21px;font-weight:600;line-height:1.1}.bn-t small{display:block;margin-top:4px;font-size:14px;line-height:1.35}.bn-t.no{background:none;box-shadow:inset 0 0 0 2px #98A5BE}
+.bn-l,.bn-w{display:flex;flex-direction:column}.bn-o{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 0;text-align:start}.bn-o i{flex:none;width:10px;height:30px;border-radius:3px;box-shadow:0 0 0 1px #98A5BE}.bn-o b{font-weight:600;min-width:0;overflow-wrap:anywhere}.bn-o span{flex:none;margin-inline-start:auto;font-size:14px;color:var(--muted)}.bn-o[aria-pressed="true"] span{font-weight:600;color:var(--accent)}
+.bn-w{gap:8px}.bn-w>div{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:16px;padding:12px 14px;background:var(--accent-soft)}.bn-w span{min-width:0;overflow-wrap:anywhere}.bn-w b{display:block;font-size:18px;font-weight:600}.bn-w small{display:block;font-size:14px;line-height:1.4}.bn-w em{flex:none;max-width:45%;font-style:normal;font-size:14px;font-weight:600}
+.bn-p{border-bottom:1px solid var(--line)}.bn-p summary{display:flex;justify-content:space-between;align-items:center;min-height:54px;cursor:pointer;list-style:none}.bn-p summary::-webkit-details-marker{display:none}.bn-p b{font-weight:600}.bn-p summary span,.bn-p dt{font-size:14px;color:var(--muted)}.bn-p dl{margin:0 0 12px}.bn-p dl>div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.bn-p dd{margin:0;text-align:end;font-size:15px}
+.rcard .linkbtn{min-height:44px}.rcard .rcp{margin:6px 0 0}
+
+.st{position:fixed;inset:0;z-index:250;background:#0C1B3D}.st-in{position:relative;height:100%;max-width:520px;margin:0 auto;background:var(--bg);color:var(--ink);overflow:hidden}.st-s{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(64px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));overflow:hidden}.st-s.last{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
+.st h2{position:relative;z-index:1;flex:none;margin:0;padding-inline-end:36px;font-size:18px;font-weight:600}.st-bg{position:absolute;inset:0;clip-path:polygon(0 30%,100% 14%,100% 100%,0 100%)}.st-bg.two{clip-path:polygon(0 46%,100% 26%,100% 100%,0 100%)}
+.st-bars{position:absolute;inset:calc(12px + env(safe-area-inset-top,0px)) 16px auto;display:flex;gap:5px}.st-bars i{position:relative;flex:1;height:4px;border-radius:2px;overflow:hidden}.st-bars i::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.24}.st-bars b{position:relative;display:block;height:100%;width:0;background:currentColor}.st-bars .done b{width:100%}.st-bars .cur b{animation:stbar 6s linear forwards}@keyframes stbar{to{width:100%}}
+.st-n{position:absolute;inset:calc(64px + env(safe-area-inset-top,0px)) 0 90px;border:0;background:none;width:34%;margin-inline-end:auto}.st-n.n{width:66%;margin-inline:auto 0}.st-n:focus-visible{outline-offset:-6px}.st-x{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:8px;z-index:2;color:inherit}.st-f{position:absolute;inset:auto 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:4px}.st-f[hidden],.st-n[hidden]{display:none}.st-f .mn-main{background:#fff;color:#26324D}.st-f .mn-back{color:inherit;min-height:44px}
+.st-open{margin-top:12px}.st-open b{display:block;font-size:clamp(34px,11vw,56px);font-weight:600;line-height:1.05;overflow-wrap:anywhere}.st-open p{margin:10px 0 0;font-size:17px;color:var(--muted)}.st-ms{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;list-style:none;margin:20px -24px 14px;padding:0}.st-ms li{position:relative;flex:1;min-height:0;max-height:110px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;overflow:hidden}.st-ms .mn-home,.st-art .mn-home{clip-path:polygon(53% 0,100% 0,100% 100%,47% 100%)}.st-ms .mn-seam{clip-path:polygon(52% 0,54% 0,48% 100%,46% 100%)}.st-ms span{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding-inline:24px 30px}.st-ms span:last-child{padding-inline:30px 24px}.st-ms b{font-size:16px;font-weight:600;line-height:1.1;min-width:0;overflow-wrap:anywhere}.st-ms em{font-style:normal;font-size:24px;font-weight:600}.st-hint{position:relative;flex:none;margin:auto 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.st-who{position:relative;margin-top:auto}.st-who b{display:block;font-size:clamp(30px,10vw,46px);font-weight:600;line-height:1.05;overflow-wrap:anywhere}.st-who strong{display:block;margin-top:8px;font-size:clamp(110px,24vh,190px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.st-who span{display:block;font-size:24px;font-weight:600}.st-who p{min-height:26px;margin:10px 0 0;font-size:17px;line-height:1.5;color:var(--ink)}
+.st-art{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;margin:calc(-90px - env(safe-area-inset-top,0px)) -24px 0;padding-top:80px;text-align:center}.st-art span{position:relative;min-width:0;padding:0 14px}.st-art .mn-home{clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%)}.st-art .mn-seam{clip-path:polygon(59% 0,61.5% 0,41.5% 100%,39% 100%)}.st-art b{display:block;font-weight:600;line-height:1.1;overflow-wrap:anywhere}.st-art em{display:block;font-style:normal;font-size:clamp(90px,19vh,148px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}.st-cap{flex:none;min-height:150px;padding-top:20px}.st-cap b{display:block;font-size:28px;font-weight:600;line-height:1.15;overflow-wrap:anywhere}.st-cap p{margin:8px 0 0;font-size:17px;line-height:1.5;color:var(--muted)}.st-cap .sc{white-space:nowrap}.st-cap .sc b{display:inline;font-size:inherit}
+.st-mv{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;margin:24px 0 16px}.st-mv>div{flex:1;max-height:270px;min-height:0;display:flex;flex-direction:column;justify-content:center;border-radius:28px;padding:16px 24px;overflow:hidden}.st-mv b{font-size:30px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}.st-mv p{margin:6px 0 0;font-size:17px}.st-mv>div>div{display:flex;align-items:center;gap:18px}.st-mv span{font-size:clamp(40px,8vh,64px);font-weight:600;opacity:.65}.st-mv strong{font-size:clamp(70px,14vh,116px);font-weight:600;line-height:1.1}
+.st-me{margin-top:20px}.st-me strong{display:block;font-size:clamp(90px,18vh,150px);font-weight:600;line-height:1;color:var(--c)}.st-me b{font-size:24px;font-weight:600}.st-pts{margin-top:24px;display:flex;flex-direction:column;gap:10px}.st-pts>div{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:20px;padding:12px 16px;background:var(--surface);box-shadow:var(--shadow)}.st-pts b{display:block;font-size:18px;font-weight:600}.st-pts small{font-size:14px;color:var(--muted)}.st-pts em{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:26px;font-weight:600}.st-pts .x,.rl-r.x{background:#F6D88F;color:#26324D}.st-pts .d,.rl-r.d{background:#CBD6EC;color:#26324D}.st-pts p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.st-end{position:relative;margin-top:24px}.st-end p,.st-top p{margin:0;font-size:18px}.st-top p{font-weight:600}.st-end b{display:block;font-size:clamp(40px,16vw,80px);font-weight:600;line-height:1.05;overflow-wrap:anywhere}.st-end span{font-size:26px;font-weight:600}.st-top{position:relative;margin-top:auto}.st-top ol{list-style:none;margin:6px 0 0;padding:0}.st-top li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;min-height:54px;border-top:2px solid color-mix(in srgb,currentColor 35%,transparent);font-size:23px;font-weight:600}.st-top li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-height:640px){.st-pts>div:nth-child(n+4){display:none}.st-cap{min-height:128px}.st-top li{min-height:42px;font-size:19px}}
+@media (prefers-reduced-motion:no-preference){.st-s{animation:stin .3s cubic-bezier(.2,.8,.2,1)}@keyframes stin{from{transform:translateX(-18px)}}}
+
+.rl-art{height:196px}.rl-art .sn-sd>b:last-child{max-width:none;font-weight:600;line-height:1.05}.rl-art .sn-sd>b:first-child{font-size:20px;font-weight:600}.rl-b{padding:16px}.rl-b>p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}.rl-b .sc{white-space:nowrap}.rl-r{display:flex;align-items:center;gap:14px;margin:12px 0 10px;border-radius:18px;padding:12px 14px;background:var(--accent-soft);transition:background-color .3s ease}.rl-r strong{min-width:34px;font-size:48px;font-weight:600;line-height:1;text-align:center}.rl-r b{display:block;font-size:18px;font-weight:600}.rl-r small{font-size:14px}.rl-b .mn-b2{width:100%;min-height:52px}
+.rl-l{padding:2px 16px}.rl-l>div+div{border-top:1px solid var(--line)}.rl-l button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:56px;border:0;background:none;padding:0;text-align:start}.rl-l b{font-weight:600}.rl-l svg{flex:none;transition:transform .2s ease}.rl-l [aria-expanded="true"] svg{transform:rotate(180deg)}.rl-l .rules{padding-bottom:16px;line-height:1.6;color:var(--muted)}.rl-l .rules p{margin:0}
+
+.ad-b{display:flex;flex-direction:column;gap:12px;margin-top:12px}.ad-seg button{position:relative;font-size:14px}.ad-seg .acnt{position:absolute;top:-8px;inset-inline-end:-2px;margin:0}
+.ad-hero{display:flex;flex-direction:column;gap:10px;border-radius:24px;padding:16px;background:#F6D88F;color:#26324D}.ad-hero.ok{background:#CFE9DA}.ad-hl{display:flex;align-items:center;gap:14px}.ad-hl strong{font-size:52px;font-weight:600;line-height:1}.ad-hl span{flex:1;min-width:0}.ad-hl b{display:block;font-size:18px;font-weight:600}.ad-hero small{font-size:14px}.ad-hero p{margin:0;font-size:14px;line-height:1.45}.ad-hero .ad-res{font-size:13px;overflow-wrap:anywhere}#admin .ad-hl .btn{background:#fff;color:#26324D}
+.ad-task{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:16px;padding:10px 14px;background:var(--surface);color:var(--ink);line-height:1.4}.ad-task>span{min-width:0;overflow-wrap:anywhere}.ad-task .btn{flex:none}.ad-task.err>span::before{content:"";display:inline-block;width:10px;height:10px;margin-inline-end:8px;border-radius:50%;background:var(--danger)}
+.ad-ms{padding-bottom:12px;border-bottom:1px solid var(--line)}#admin .ad-ms p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-size:15px;color:var(--ink)}#admin .ad-ms p+p{margin-top:4px}.ad-ms b{font-weight:600}.ad-ms span{font-size:14px;color:var(--muted)}#ax-miss .card{margin-top:10px}
+.ad-num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 0;text-align:center}.ad-num b{display:block;font-size:30px;font-weight:600;line-height:1.1}.ad-num span{font-size:13px;color:var(--muted)}
+.ad-more{margin-top:8px}.ad-tool+.ad-tool,.ad-more>.sn-row+.sn-row{border-top:1px solid var(--line)}.ad-in{display:flex;flex-direction:column;gap:10px;padding:2px 0 16px}
+.ad-find{display:flex;gap:8px}.ad-find input{flex:1;min-width:0}.ad-find select{flex:0 1 44%;min-width:0}.ad-list.sn-card{padding:2px 14px}.acount:empty{display:none}.acount{margin:0;padding:0 4px;font-size:13px}
+.ad-list .arow{padding:0;gap:0 10px}.ad-list .arow[hidden],.ad-sel[hidden],.afilt[hidden]{display:none}.ad-row{flex:1 1 200px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:64px;min-width:0;border:0;background:none;padding:8px 0;text-align:start}.ad-row>span:first-child{min-width:0;overflow-wrap:anywhere}.ad-row b{font-weight:600}.ad-row small{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:var(--muted)}.ad-row em{flex:none;font-style:normal;font-size:14px;font-weight:600}.ad-row em.bad{color:var(--danger)}.ad-row:focus-visible{outline-offset:-3px}
+.ad-sel{display:grid;place-items:center;width:44px;height:44px;margin-inline-start:-10px}.ad-pill{flex:none;border-radius:99px;padding:6px 12px;background:var(--accent-soft);font-size:14px;font-weight:600}.ad-pill.wait{background:#F6D88F;color:#26324D}.ad-pill .sc b,.ad-pill .sc i{font-weight:600;color:inherit}
+.ad-det{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:12px;padding:2px 0 16px}#admin .ad-det p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}.ad-sub{display:flex;flex-direction:column;align-items:stretch;gap:12px;border-radius:18px;padding:14px;background:var(--surface-2)}
+.ad-sc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ad-sc>div{min-width:0;border-radius:18px;padding:10px 4px;text-align:center}.ad-sc b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}.ad-sc>div>div{display:flex;align-items:center;justify-content:space-between}.ad-st{width:44px;height:44px;flex:none;border:0;background:none;color:inherit;padding:0;font-size:28px;line-height:1}#admin .ad-sc>div input{width:100%;min-width:0;min-height:52px;border:0;border-radius:12px;padding:0;background:none;color:inherit;text-align:center;font-size:38px;font-weight:600}#admin .ad-sc input::placeholder{color:inherit;opacity:.7}
+.ad-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ad-tg label{position:relative}.ad-tg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ad-tg span{display:grid;place-items:center;min-height:48px;border:2px solid #98A5BE;border-radius:14px;padding:4px;font-size:15px;font-weight:600;text-align:center}.ad-tg :checked+span{border-color:var(--accent);background:var(--accent-soft)}.ad-tg :checked+span::before{content:none}.ad-tg :focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.ad-dot{display:inline-block;width:10px;height:10px;margin-inline-end:8px;border-radius:50%;background:var(--hit)}.ad-dot.warn{background:#D99A1C}.ad-dot.bad{background:var(--danger)}
+ 
+#admin .card{border-radius:22px;padding:16px;gap:12px}#admin .card .card{padding:0;box-shadow:none}#admin .card h2{font-size:18px;font-weight:600;letter-spacing:0}#admin .card p{line-height:1.5}#admin h3.sub{margin:6px 0 0;font-size:16px;font-weight:600}#admin .summary{align-items:center}
+#admin .btn{min-height:44px;border-radius:14px;padding:6px 16px;font-size:15px;font-weight:600}#admin .btn.ghost{background:var(--accent-soft);color:var(--ink)}#admin .ad-sub .btn.ghost,#admin .bulkform .btn.ghost{background:var(--surface)}#admin .btn.ghost[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--accent)}#admin .btn.bad,#admin .btn.ghost.danger{background:none;color:var(--danger)}#admin .ad-w{width:100%;min-height:52px;border-radius:16px}#admin .row{gap:8px}#admin .ctl{flex-wrap:wrap}
+#admin form{display:flex;flex-direction:column;gap:12px}#admin input:not([type=checkbox]),#admin select,#admin textarea{min-height:48px;border:2px solid #98A5BE;border-radius:14px;background:var(--surface);color:var(--ink);padding:8px 12px;font-size:16px}#admin input::placeholder,#admin textarea::placeholder{color:var(--muted);opacity:1}#admin input.g{width:60px;padding:0}#admin .field{flex:1 1 140px}#admin form>.field,#admin .card>.field,#admin .ad-sub>.field{flex:none}#admin .field label{font-size:14px}#admin .meta2,#admin .muted2{font-size:13px;line-height:1.45}#admin .chk{min-height:44px;gap:10px;font-size:15px}#admin .chk input,#admin .sel{flex:none;width:22px;height:22px;accent-color:var(--accent)}#admin .chip{min-height:44px;border-radius:14px;font-weight:600}#admin .linkbtn{min-height:44px}
+#admin .arow.frz .nm{color:var(--muted)}#admin .anote{margin:0;padding:10px 12px;border-radius:12px;font-size:14px;color:var(--ink)}#admin .anote.ed{display:flex;flex-direction:column;gap:8px;padding:0}.card.draftbox{border:0;margin:0}#admin .std td,#admin .std th{font-size:14px}
+@media (max-width:374px){.ad-seg button{font-size:13px}.bn-t{min-height:112px;padding:12px}.bn-t b{font-size:18px}.ad-sc b{font-size:14px}.ad-st{width:38px}}
 </style>
 </head>
 <body>
@@ -1068,27 +1072,29 @@ async function togglePv(id){
   try{const d=await call("api_preview",id);S.pv[id]=d;if(d&&d.ok)pvSave(id,d);}catch(x){if(!S.pv[id])S.pv[id]={err:1};}
   renderGames();
 }
-function qHtml(qq,lbl){
+
+function qLabel(q){const m=/^m\d{4}-(\d\d)/.exec(q.round);return m?"שאלת "+HEB_M[+m[1]-1].slice(1):q.round.charAt(0)==="s"?"שאלת העונה":"שאלת השבוע";}
+function qHtml(qq){
   const q=qq&&qq.round?qq:(S.data.questions||[]).find(x=>x.round===S.round);if(!q)return "";
-  const me=S.data.me,lk=q.locked||(q.lockAt&&now()>=Date.parse(q.lockAt));
-  let h=`<div class="card qcard"><div class="qhead"><span class="tag">${lbl||"שאלת השבוע"} · ${q.pts} נק'</span>${q.lockAt&&!lk?`<span class="qlock">ננעלת ${fDay.format(new Date(q.lockAt))} ב-${fTime.format(new Date(q.lockAt))}</span>`:""}</div><p class="qtext">${esc(q.text)}</p>`;
+  const me=S.data.me,lk=q.locked||(q.lockAt&&now()>=Date.parse(q.lockAt)),n=q.count+" מתוך "+S.data.players.length+" כבר ענו",B='<b>'+esc(q.mine)+'</b>';
+  let h='<section class="sn-card sn-pad qcard"><p class="q-top"><span>'+qLabel(q)+", "+ptsTxt(q.pts)+'</span>'+(q.lockAt&&!lk?'<span>עד '+fDay.format(new Date(q.lockAt))+", "+fTime.format(new Date(q.lockAt))+'</span>':"")+'</p><h3>'+esc(q.text)+'</h3>';
   if(!lk&&me){
-    if(q.options.length)h+=`<div class="qopts">${q.options.map(o=>`<button type="button" class="chip" data-x="qans" data-q="${esc(q.round)}" data-v="${esc(o)}" aria-pressed="${String(q.mine)===o}">${esc(o)}</button>`).join("")}</div>`;
-    else h+=`<form class="qnum" data-form="qnum"><input id="qIn" class="qin" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="${esc(q.mine)}" aria-label="התשובה שלך" autocomplete="off"><button class="btn small" type="submit">שמירה</button></form>`;
-    h+=`<p class="qnote">${q.mine!==""?"התשובה שלך: <b>"+esc(q.mine)+"</b>":"עוד לא ענית"} · ${q.count} ענו</p>`;
-  }else if(!lk){h+=`<p class="qnote">${q.count} ענו</p>`;}
+    if(q.options.length)h+='<div class="q-o">'+q.options.map(o=>'<button type="button" data-x="qans" data-k="'+esc(q.round)+'" data-q="'+esc(q.round)+'" data-v="'+esc(o)+'" aria-pressed="'+(String(q.mine)===o)+'"><bdi'+(/[א-תa-z]/i.test(o)?'':' dir="ltr"')+'>'+esc(o)+'</bdi></button>').join("")+'</div>';
+    else h+='<form class="qnum" data-form="qnum"><input id="qIn" class="qin" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="'+esc(q.mine)+'" aria-label="התשובה שלך" autocomplete="off"><button class="btn small" type="submit">שמירה</button></form>';
+    h+='<p class="q-n" aria-live="polite">'+(q.mine!==""?"התשובה שלך: "+B+". ":"")+n+'</p>';
+  }else if(!lk)h+='<p class="q-n">'+n+'</p>';
   else{
-    h+=`<p class="qnote">${q.void?"<b>השאלה בוטלה</b>: המשחקים שלה לא שוחקו, ואף אחד לא מקבל עליה נקודות":q.answer!==""?"התשובה הנכונה: <b>"+esc(q.answer)+"</b>":"מחכים לתשובה הנכונה"}${me?" · "+(q.mine!==""?"ענית <b>"+esc(q.mine)+"</b>"+(q.minePts!=null?" "+ptsBadge(q.minePts):""):"לא ענית"):""}</p>`;
+    h+='<p class="q-n">'+(q.void?"<b>השאלה בוטלה</b>: המשחקים שלה לא שוחקו, ואף אחד לא מקבל עליה נקודות":q.answer!==""?"התשובה הנכונה: <b>"+esc(q.answer)+"</b>":"מחכים לתשובה הנכונה")+(me?". "+(q.mine!==""?"התשובה שלך: "+B+(q.minePts!=null?", "+(q.minePts?ptsTxt(q.minePts):"בלי נקודות"):""):"לא ענית"):"")+'</p>';
     const all=q.all||[];
-    if(all.length)h+=`<details class="all"><summary>התשובות של כולם (${all.length})</summary><ul>${all.slice().sort((a,b)=>((b.pts||0)-(a.pts||0))||a.name.localeCompare(b.name,"he")).map(x=>`<li class="${x.me?"me-row":""}"><span>${esc(x.name)}</span><span class="mine">${esc(x.answer)} ${x.pts!=null?ptsBadge(x.pts):""}</span></li>`).join("")}</ul></details>`;
+    if(all.length)h+='<details class="all"><summary>התשובות של כולם ('+all.length+')</summary><ul>'+all.slice().sort((a,b)=>((b.pts||0)-(a.pts||0))||a.name.localeCompare(b.name,"he")).map(x=>'<li class="'+(x.me?"me-row":"")+'"><span>'+esc(x.name)+'</span><span class="mine">'+esc(x.answer)+" "+(x.pts!=null?ptsBadge(x.pts):"")+'</span></li>').join("")+'</ul></details>';
   }
-  return h+"</div>";
+  return h+"</section>";
 }
 async function saveAns(v,qid){
   const q=(S.data.questions||[]).find(x=>x.round===(qid||S.round));if(!q||!S.token)return;
   const prev=q.mine;q.mine=v;renderGames();if(S.tab==="bonus")renderBonus();
   const r=await sendOptimistic("ans|"+q.round,()=>call("api_answer",S.token,q.round,v),()=>{q.mine=prev;renderGames();if(S.tab==="bonus")renderBonus();});
-  if(r==="latest"){toast("התשובה נשמרה ✓");await load();}
+  if(r==="latest"){toast("התשובה נשמרה");await load();}
 }
 document.addEventListener("submit",e=>{
   const f=e.target;if(f.dataset.form!=="qnum")return;
@@ -1284,6 +1290,10 @@ async function shareImg(kind,round){
   }else if(kind==="season"){
     try{await document.fonts.load("600 40px Rubik");}catch(e){}
     cv=inGroup(seasonCanvas);if(!cv)return;
+  }else if(kind==="story"){
+    const D=S.story&&S.story.D;if(!D)return;
+    try{await document.fonts.load("600 40px Rubik");}catch(e){}
+    cv=storyCanvas(D);sub=storyText(D);
   }else{
   title="הטבלה שלנו";sub=new Date().toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"});rows=d.standings.slice(0,14).map(r=>({t:r.rank+".  "+r.name+(S._kings&&S._kings[r.name]?" 👑":""),v:r.pts+" נק׳",me:r.me}));
   try{await document.fonts.load('700 40px Rubik');}catch(e){}
@@ -1299,7 +1309,7 @@ async function shareImg(kind,round){
   }
   const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob){toast("לא הצלחנו ליצור תמונה");return;}
   const file=new File([blob],"nichushim.png",{type:"image/png"});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:kind==="table"?"הטבלה שלנו בניחושי הצמרת":kind==="season"?"העונה שלי בניחושי הצמרת":"הניחושים שלי למחזור"});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:kind==="story"?sub:kind==="table"?"הטבלה שלנו בניחושי הצמרת":kind==="season"?"העונה שלי בניחושי הצמרת":"הניחושים שלי למחזור"});return;}}catch(e){if(e&&e.name==="AbortError")return;}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nichushim.png";document.body.appendChild(a);a.click();a.remove();toast("התמונה נשמרה, אפשר לשלוח אותה בוואטסאפ");
 }
 function renderAnn(){
@@ -1329,58 +1339,66 @@ function adminParts(){
   const T=s=>s?tf.format(new Date(s)):"";
   const age=D.sync.at?now()-Date.parse(D.sync.at):Infinity,bad=age>2.5*36e5||!!D.sync.isrError;
   const P={D:D};
-  P.status='<div class="card" id="ax-status"><div class="summary"><h2>'+(bad?'⚠️':'✅')+' סטטוס נתונים</h2>'+(can("results")?'<button type="button" class="btn ghost small" data-ax="syncnow">עדכן עכשיו</button>':'')+'</div><p>עדכון אחרון: '+(D.sync.at?ago(D.sync.at):'עוד לא נרשם')+'</p>'+(D.sync.res?'<p class="muted2">'+esc(D.sync.res)+'</p>':'')+(D.sync.isrError?'<p class="err2">ליגת העל: '+esc(D.sync.isrError)+'</p>':'')+'</div>';
+  P.status='<div class="ad-hero '+(bad?'':'ok')+'" id="ax-status"><div class="ad-hl"><span><b>'+(bad?'העדכון לא תקין':'הכול מעודכן')+'</b><small>תוצאות: '+(D.sync.at?ago(D.sync.at):'עוד לא רץ')+'</small></span>'+(can("results")?'<button type="button" class="btn" data-ax="syncnow">לעדכן עכשיו</button>':'')+'</div>'+(D.sync.isrError?'<p>ליגת העל: '+esc(D.sync.isrError)+'</p>':'')+(D.sync.res?'<p class="ad-res" dir="auto">'+esc(D.sync.res)+'</p>':'')+'</div>';
   const miss=D.upcoming.filter(m=>m.missing.length);P.upcoming="";
   if(miss.length){
     const names=[...new Set([].concat(...miss.map(m=>m.missing.map(p=>p.name))))];
     S.reminder='תזכורת: יש משחקים ב־72 השעות הקרובות שעוד לא ניחשתם.\nעוד לא סיימו לנחש: '+names.join(", ")+'.\nלניחושים: '+APP_LINK;
-    const anyPush=miss.some(m=>m.missing.some(p=>p.push));
-    P.upcoming='<div class="card" id="ax-miss"><div><h2>מי עוד לא ניחש</h2><p>משחקים ב־72 השעות הקרובות</p></div>'+miss.map(m=>'<div class="arow"><span class="names2"><b>'+esc(m.home)+' – '+esc(m.away)+'</b><small class="meta2">'+T(m.kickoff)+'</small></span><span class="miss2">'+m.missing.map(p=>esc(p.name)+(p.push?'':' 🔕')).join(", ")+'</span></div>').join("")+
-      '<div class="row">'+(can("messages")&&anyPush?'<button class="btn small" type="button" data-ax="nudge">📣 תזכורת בהתראה</button>':'')+'<button type="button" class="btn ghost small" data-adm="copyrem">העתקת תזכורת</button><a class="btn ghost small" href="'+WA+'?text='+encodeURIComponent(S.reminder)+'" target="_blank" rel="noopener">וואטסאפ</a></div><p class="muted2">🔕 = לא הפעיל תזכורות, צריך להזכיר לו בוואטסאפ</p></div>';
+    const anyPush=miss.some(m=>m.missing.some(p=>p.push)),noPush=[...new Set([].concat(...miss.map(m=>m.missing.filter(p=>!p.push).map(p=>p.name))))];
+    P.upcoming='<section id="ax-miss"><h3 class="bn-h">מי עוד לא ניחש</h3><div class="card">'+miss.map(m=>'<div class="ad-ms"><p><b>'+esc(m.home)+' נגד '+esc(m.away)+'</b><span>'+T(m.kickoff)+'</span></p><p>'+m.missing.map(p=>esc(p.name)).join(", ")+'</p></div>').join("")+
+      '<div class="row">'+(can("messages")&&anyPush?'<button class="btn" type="button" data-ax="nudge">תזכורת</button>':'')+'<a class="btn ghost" href="'+WA+'?text='+encodeURIComponent(S.reminder)+'" target="_blank" rel="noopener">וואטסאפ</a><button type="button" class="btn ghost" data-adm="copyrem">העתקה</button></div>'+(noPush.length?'<p class="muted2">בלי תזכורות בטלפון: '+noPush.map(esc).join(", ")+'. להם צריך לכתוב בוואטסאפ.</p>':'')+'</div></section>';
   }
-  P.bcast='<div class="card" id="ax-bcast"><div><h2>הודעה לכולם</h2><p>נשלחת כהתראה לטלפון של מי שהפעיל תזכורות, ואפשר גם להציג אותה כבאנר במסך המשחקים ל־3 ימים.</p></div>'+(D.banner?'<p class="banner-now">באנר פעיל: '+esc(D.banner.text)+' · <button type="button" class="linkbtn" data-ax="banneroff">הסרה</button></p>':'')+'<form data-af="bcast"><div class="field"><label for="bcTitle">כותרת (לא חובה)</label><input id="bcTitle" maxlength="60" placeholder="הודעה מהמנהל"></div><div class="field"><label for="bcText">ההודעה</label><textarea id="bcText" rows="3" maxlength="300" placeholder="למשל: השבוע אין משחקים בגלל פגרת הנבחרות"></textarea></div><div><label class="chk"><input type="checkbox" id="bcPush" checked> התראה לטלפון</label><label class="chk"><input type="checkbox" id="bcBan" checked> באנר באפליקציה</label></div><div class="npv" aria-hidden="true"><span class="npi">★</span><span class="npt"><b id="npT">📣 הודעה מהמנהל</b><span id="npB">כאן יופיע תוכן ההודעה</span></span><small>כעת</small></div><p class="muted2">כך זה ייראה בטלפון (השורה "from ניחושים" מתווספת על ידי האייפון ואי אפשר להסתיר אותה)</p><div class="field"><label for="bcWhen">מתי לשלוח</label><input type="datetime-local" id="bcWhen"><small class="muted2">ריק = עכשיו</small></div>'+(S.aex&&S.aex.shabbat?'<p class="err2">עכשיו שבת. התראות אפשר לשלוח אחרי צאת השבת ('+new Intl.DateTimeFormat("he-IL",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jerusalem"}).format(new Date(S.aex.shabbatEnd))+'), או לתזמן.</p>':'')+'<div class="row"><button class="btn" type="submit">שליחה</button></div></form></div>';
+  P.bcast='<div class="card" id="ax-bcast"><h2>הודעה לכולם</h2>'+(D.banner?'<p class="banner-now">באנר פעיל: '+esc(D.banner.text)+' · <button type="button" class="linkbtn" data-ax="banneroff">הסרה</button></p>':'')+'<form data-af="bcast"><div class="field"><label for="bcText">ההודעה</label><textarea id="bcText" data-keep rows="3" maxlength="300" placeholder="מה לכתוב לחבורה?"></textarea></div><div class="field"><label for="bcTitle">כותרת (לא חובה)</label><input id="bcTitle" data-keep maxlength="60" placeholder="הודעה מהמנהל"></div><div class="ad-tg"><label><input type="checkbox" id="bcPush" data-keep checked><span>התראה לטלפון</span></label><label><input type="checkbox" id="bcBan" data-keep checked><span>באנר במשחקים</span></label></div><p class="muted2">ההתראה מגיעה למי שהפעיל תזכורות. הבאנר נשאר במסך המשחקים 3 ימים.</p><p class="muted2">ככה זה ייראה</p><div class="npv" aria-hidden="true"><span class="npi">★</span><span class="npt"><b id="npT">📣 הודעה מהמנהל</b><span id="npB">כאן יופיע תוכן ההודעה</span></span><small>כעת</small></div><p class="muted2">האייפון מוסיף לבד את השורה "from ניחושים".</p><div class="field"><label for="bcWhen">מתי לשלוח (ריק: עכשיו)</label><input type="datetime-local" id="bcWhen" data-keep></div>'+(S.aex&&S.aex.shabbat?'<p class="err2">עכשיו שבת. התראות אפשר לשלוח אחרי צאת השבת ('+new Intl.DateTimeFormat("he-IL",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jerusalem"}).format(new Date(S.aex.shabbatEnd))+'), או לתזמן.</p>':'')+'<button class="btn ad-w" type="submit">לשלוח לכולם</button></form></div>';
   P.pickfor='<div class="card" id="ax-pickfor"><div><h2>ניחוש בשם חבר</h2><p>למי ששלח לך ניחוש לפני שריקת הפתיחה. כל הזנה נרשמת ביומן הפעולות.</p></div>'+(D.forPick.length?'<form data-af="pickfor"><div class="field"><label for="pfP">שחקן</label><select id="pfP">'+D.players.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("")+'</select></div><div class="field"><label for="pfM">משחק</label><select id="pfM">'+D.forPick.map(m=>'<option value="'+esc(m.id)+'">'+esc(m.home)+' – '+esc(m.away)+' · '+T(m.kickoff)+'</option>').join("")+'</select></div><div class="row"><input class="g" id="pfH" inputmode="numeric" maxlength="2" aria-label="שערי בית"><span class="colon">:</span><input class="g" id="pfA" inputmode="numeric" maxlength="2" aria-label="שערי חוץ"><button class="btn" type="submit">שמירה</button></div></form>':'<p>אין משחקים פתוחים.</p>')+'</div>';
-  P.nextq='<div class="card" id="ax-q"><div><h2>שאלת השבוע הבאה</h2><p>'+esc(ROUND_LABEL[D.nextRound]||D.nextRound)+' · עולה אוטומטית ביום חמישי בערב</p></div>'+(D.nextQ?'<p><b>'+esc(D.nextQ.text)+'</b></p><p class="muted2">'+esc(D.nextQ.options.split(/\||\n/).filter(Boolean).join(" / "))+' · '+D.nextQ.pts+' נק׳</p><div class="row"><button class="btn ghost" type="button" data-ax="qgen" data-regen="1">שאלה אחרת</button></div><p class="muted2">לעריכה ידנית: בטופס שאלת השבוע למטה.</p>':'<p>עוד לא נוצרה.</p><div class="row"><button class="btn ghost" type="button" data-ax="qgen">צור עכשיו כדי לראות</button></div>')+'</div>';
+  P.nextq='<div class="card" id="ax-q"><div><h2>שאלת השבוע הבאה</h2><p>'+esc(ROUND_LABEL[D.nextRound]||D.nextRound)+' · עולה אוטומטית ביום חמישי בערב</p></div>'+(D.nextQ?'<p><b>'+esc(D.nextQ.text)+'</b></p><p class="muted2">'+esc(D.nextQ.options.split(/\||\n/).filter(Boolean).join(" / "))+' · '+D.nextQ.pts+' נק׳</p><div class="row"><button class="btn ghost" type="button" data-ax="qgen" data-regen="1">שאלה אחרת</button></div><p class="muted2">לעריכה ידנית: בטופס שמתחת.</p>':'<p>עוד לא נוצרה.</p><div class="row"><button class="btn ghost" type="button" data-ax="qgen">צור עכשיו כדי לראות</button></div>')+'</div>';
   P.log=D.log.length?'<div class="card">'+D.log.slice(0,8).map(l=>'<div class="arow"><span class="names2">'+esc(l.what)+'<small class="meta2">'+esc(l.who)+' · '+ago(l.t)+'</small></span></div>').join("")+(isMain()?'<div class="row"><button type="button" class="btn ghost small" data-ax="go" data-s="sys" data-open="audit">היומן המלא</button></div>':'')+'</div>':"";
   return P;
 }
  
 
-const ATASK={sync:["results","syncnow","עדכון עכשיו"],syncfail:["results","syncnow","עדכון עכשיו"],isr:["main","go","לליגת העל",{s:"games",open:"isr"}],chat:["chat","go","לדיווחים",{s:"msgs",to:"ax-reports"}],drafts:["results","go","לאישור",{s:"games",f:"draft"}],stale:["results","go","להזנת תוצאות",{s:"games",f:"wait"}],qwait:["questions","go","לשאלות",{s:"games",open:"pq",to:"ax-q"}],soon:["messages","go","מי חסר",{s:"now",to:"ax-miss"}]};
+const ATASK={sync:["results","syncnow","עדכון עכשיו"],syncfail:["results","syncnow","עדכון עכשיו"],isr:["main","go","לליגת העל",{s:"games",open:"isr"}],chat:["chat","go","לדיווחים",{s:"msgs",to:"ax-reports"}],drafts:["results","go","לאישור",{s:"games",f:"draft"}],stale:["results","go","להזנת תוצאות",{s:"games",f:"wait"}],qwait:["questions","go","לשאלות",{s:"games",open:"pq"}],soon:["messages","go","מי חסר",{s:"now",to:"ax-miss"}]};
 function admTasks(P){return ((P.D.kpi&&P.D.kpi.alerts)||[]).filter(a=>{const d=ATASK[a.k];return !d||(d[0]==="main"?isMain():can(d[0]));});}
 function admGoBtn(o,label){return '<button type="button" class="btn small" data-ax="go" data-s="'+o.s+'"'+(o.f?' data-f="'+o.f+'"':'')+(o.open?' data-open="'+o.open+'"':'')+(o.to?' data-to="'+o.to+'"':'')+'>'+label+'</button>';}
 function admTaskRow(a){
   const d=ATASK[a.k];let btn='';
   if(d)btn=d[1]==="go"?admGoBtn(d[3],d[2]):'<button type="button" class="btn small" data-ax="'+d[1]+'">'+d[2]+'</button>';
   else{const s=ATAB_OLD[a.go]||a.go;if(s&&s!=="now"&&admSecOk(s))btn=admGoBtn({s:s},"פתיחה");}
-  return '<div class="alert atask'+(a.lvl==="err"?" err":"")+'"><i aria-hidden="true">'+(a.lvl==="err"?"🔴":"🟠")+'</i><span>'+esc(a.text)+'</span>'+btn+'</div>';
+  return '<div class="ad-task'+(a.lvl==="err"?" err":"")+'"><span>'+esc(a.text)+'</span>'+btn+'</div>';
 }
 function nowHtml(P,A){
-  const D=P.D,k=D.kpi||{},tasks=admTasks(P);
-  let h='<div class="card"><div><h2>'+(tasks.length?'דורש טיפול ('+tasks.length+')':'✅ הכל תקין')+'</h2>'+(tasks.length?'':'<p>אין כרגע משהו שדורש את תשומת לבך.</p>')+'</div>'+(tasks.length?'<div class="alerts">'+tasks.map(admTaskRow).join("")+'</div>':'')+'</div>';
+  const D=P.D,k=D.kpi||{},tasks=admTasks(P),n=tasks.length;
+  let h='<div class="ad-hero'+(n?'':' ok')+'"><div class="ad-hl"><strong>'+n+'</strong><span><b>'+(n===1?'דבר אחד לטפל בו':n?'דברים לטפל בהם':'הכול מטופל')+'</b><small>'+(n?'כל השאר תקין':'אין כרגע משהו שמחכה לך')+'</small></span></div>'+tasks.map(admTaskRow).join("")+'</div>';
   if(can("messages"))h+=P.upcoming;
+  const num=[[k.players,"משתתפים"],[k.active7,"פעילים השבוע"],[k.upcoming72,"משחקים ב־3 ימים"]].filter(x=>x[0]!=null);
+  if(num.length)h+='<div class="ad-num">'+num.map(x=>'<div><b>'+esc(x[0])+'</b><span>'+x[1]+'</span></div>').join("")+'</div>';
   const st=['עדכון תוצאות: '+(D.sync.at?ago(D.sync.at):'עוד לא רץ')];
-  if(k.players!=null)st.push(k.players+' משתתפים, '+k.active7+' פעילים השבוע');
-  if(k.upcoming72!=null)st.push(k.upcoming72+' משחקים ב־72 השעות הקרובות');
   if(A.openRound&&A.nextLock)st.push((ROUND_LABEL[A.openRound]||A.openRound)+' ננעל '+fFull.format(new Date(Date.parse(A.nextLock))));
-  if(S.aex&&S.aex.sched&&S.aex.sched.length)st.push(S.aex.sched.length+' הודעות מתוזמנות');
-  h+='<p class="astat">'+st.map(esc).join(' · ')+'</p>';
-  const qa=[can("messages")&&["msgs","ax-bcast","📣 הודעה לכולם"],can("results")&&["games","ax-pickfor","✍️ ניחוש בשם חבר"],can("players")&&["players","ax-invite","➕ הזמנת חבר"]].filter(Boolean);
-  if(qa.length)h+='<div class="aqa">'+qa.map(q=>'<button type="button" class="btn ghost small" data-ax="go" data-s="'+q[0]+'" data-to="'+q[1]+'">'+q[2]+'</button>').join("")+'</div>';
-  return h+admMore([isMain()&&P.log&&admTool("log","פעולות אחרונות",()=>P.log)]);
+  if(S.aex&&S.aex.sched&&S.aex.sched.length)st.push(S.aex.sched.length===1?'הודעה מתוזמנת אחת':S.aex.sched.length+' הודעות מתוזמנות');
+  h+='<p class="sn-note">'+st.map(esc).join('. ')+'</p>';
+  const go=(s,to,open,t,sub,b)=>moreRow('data-ax="go" data-s="'+s+'" data-to="'+to+'"'+(open?' data-open="'+open+'"':''),t,sub,b);
+  const qa=[can("messages")&&go("msgs","ax-bcast","","הודעה לכולם","התראה לטלפון או באנר במשחקים","לכתוב"),can("results")&&go("games","ax-pickfor","pickfor","ניחוש בשם חבר","למי ששלח לפני שריקת הפתיחה","להזין"),can("players")&&go("players","ax-invite","invite","הזמנת חבר","קישור או קוד לסריקה","להזמין")].filter(Boolean);
+  if(qa.length)h+='<section class="ad-more"><h3 class="bn-h">פעולות מהירות</h3>'+qa.join("")+'</section>';
+  return h+admMore([isMain()&&P.log&&admTool("log","פעולות אחרונות",()=>P.log,"מה השתנה בניהול")]);
 }
 
 function playersAdminHtml(A){
   const sorts=[["name","שם"],["seen","נכנס לאחרונה"],["picks","מספר ניחושים"],["missing","חסרים במחזור"],["joined","הצטרפות"]];
   const canP=can("players"),selOk=canP||can("messages");if(!S.asel)S.asel=new Set();
-  let h='<div class="card"><div><h2>משתתפים ('+A.players.length+')</h2><p>כל השחקנים נכנסים עם Google. חיפוש לפי שם'+(A.players.some(p=>p.email)?' או מייל':'')+'.</p></div>';
-  h+='<div class="afilt"><div class="field"><label for="apq">חיפוש</label><input id="apq" type="search" autocomplete="off" placeholder="שם'+(A.players.some(p=>p.email)?' או מייל':'')+'" value="'+esc(S.apq||"")+'"></div><div class="field"><label for="aps">מיון</label><select id="aps">'+sorts.map(s=>'<option value="'+s[0]+'"'+((S.aps||"name")===s[0]?' selected':'')+'>'+s[1]+'</option>').join("")+'</select></div><div class="chkrow"><label class="chk"><input type="checkbox" id="apm"'+(S.apm?' checked':'')+'> רק חסרים</label>'+(canP?'<label class="chk"><input type="checkbox" id="apf"'+(S.apf?' checked':'')+'> רק מוקפאים</label>':'')+(selOk?'<label class="chk"><input type="checkbox" id="apall"> בחירת כל המוצגים</label>':'')+'</div></div><p class="acount" id="apc"></p><div id="aplist">';
-  h+=A.players.length?A.players.map(p=>{let c;
-    if(S.adminDel===p.id)c='<span class="ctl"><span>למחוק את '+esc(p.name)+' וכל הניחושים, הג׳וקרים, הבונוס והתשובות שלו? אי אפשר לבטל.</span><button class="btn small danger" type="button" data-adm="del" data-pid="'+esc(p.id)+'">מחיקה</button><button class="btn ghost small" type="button" data-adm="cancel">ביטול</button></span>';
-    else c='<span class="ctl"><button class="btn ghost small" type="button" data-x="prof" data-n="'+esc(p.name)+'">פרופיל</button>'+(canP&&!p.main?'<button class="btn ghost small" type="button" data-ax="noteOpen" data-pid="'+esc(p.id)+'">'+(p.note?'עריכת הערה':'הערה')+'</button><button class="btn ghost small" type="button" data-ax="'+(p.frozen?'unfreeze':'freeze')+'" data-pid="'+esc(p.id)+'" data-n="'+esc(p.name)+'">'+(p.frozen?'ביטול הקפאה':'הקפאה')+'</button>':'')+(isMain()&&!p.main?'<button class="btn ghost small" type="button" data-adm="askdel" data-pid="'+esc(p.id)+'">הסרה</button>':'')+'</span>';
-    const ne=S.noteEdit===p.id?'<span class="anote ed"><textarea id="nt-'+esc(p.id)+'" rows="3" maxlength="500" placeholder="הערה פנימית. רק המנהלים רואים אותה">'+esc(p.note||"")+'</textarea><span class="row"><button class="btn small" type="button" data-ax="noteSave" data-pid="'+esc(p.id)+'">שמירת הערה</button><button class="btn ghost small" type="button" data-ax="noteCancel">ביטול</button></span></span>':(p.note?'<span class="anote">📝 '+esc(p.note)+(p.noteBy?' · '+esc(p.noteBy):'')+'</span>':'');
-    return '<div class="arow'+(p.frozen?' frz':'')+'" data-q="'+esc((p.name+" "+(p.email||"")+" "+(p.note||"")).toLowerCase())+'" data-n="'+esc(p.name)+'" data-seen="'+(p.lastSeen?Date.parse(p.lastSeen):0)+'" data-picks="'+p.picks+'" data-missing="'+Math.max(0,p.missing)+'" data-joined="'+(p.joined?Date.parse(p.joined)||0:0)+'" data-frz="'+(p.frozen?1:0)+'" data-push="'+(p.push?1:0)+'">'+(selOk&&!p.main?'<input type="checkbox" class="sel" data-sel="'+esc(p.id)+'" aria-label="בחירת '+esc(p.name)+'"'+(S.asel.has(p.id)?' checked':'')+'>':'')+'<span class="names2"><span class="nm">'+esc(p.name)+'</span>'+(p.main?' <span class="tag">מנהל ראשי</span>':'')+(p.frozen?' <span class="tag frz">מוקפא'+(p.frozenWhy?': '+esc(p.frozenWhy):'')+'</span>':'')+'<small class="meta2">'+(p.email?esc(p.email)+' · ':'')+'נכנס לאחרונה: '+ago(p.lastSeen)+' · '+p.picks+' ניחושים'+(p.google?' · Google ✓':' · עוד לא חיבר Google')+(p.push?' · תזכורות ✓':' · בלי תזכורות')+(p.missing>0?' · חסרים לו '+p.missing+' ניחושים במחזור':'')+''+(canP?' · <button type="button" class="linkbtn" data-ax="rename" data-pid="'+esc(p.id)+'" data-n="'+esc(p.name)+'">שינוי שם</button>':'')+'</small>'+ne+'</span>'+c+'</div>';}).join(""):'<p>עוד אין שחקנים.</p>';
-  return h+'</div>'+(selOk?'<div id="bulkBox"></div>':'')+'</div>';
+  const mail=A.players.some(p=>p.email),filt=!!(S.apFl||S.apm||S.apf||(S.aps&&S.aps!=="name")||S.asel.size);
+  let h='<div class="ad-find"><input id="apq" type="search" autocomplete="off" aria-label="חיפוש שחקן" placeholder="חיפוש שם'+(mail?' או מייל':'')+'" value="'+esc(S.apq||"")+'"><button type="button" class="btn ghost" data-ax="plFilt" aria-expanded="'+filt+'">סינון</button></div>';
+  
+  h+='<div class="afilt"'+(filt?'':' hidden')+'><div class="field"><label for="aps">מיון</label><select id="aps">'+sorts.map(s=>'<option value="'+s[0]+'"'+((S.aps||"name")===s[0]?' selected':'')+'>'+s[1]+'</option>').join("")+'</select></div><div class="chkrow"><label class="chk"><input type="checkbox" id="apm"'+(S.apm?' checked':'')+'> רק חסרים</label>'+(canP?'<label class="chk"><input type="checkbox" id="apf"'+(S.apf?' checked':'')+'> רק מוקפאים</label>':'')+(selOk?'<label class="chk"><input type="checkbox" id="apall"> בחירת כל המוצגים</label>':'')+'</div></div><p class="acount" id="apc"></p><div class="sn-card ad-list" id="aplist">';
+  h+=A.players.length?A.players.map(p=>{
+    const id=esc(p.id),on=S.apOpen===p.id||S.noteEdit===p.id||S.adminDel===p.id,miss=Math.max(0,p.missing);let d="";
+    if(on){
+      if(S.adminDel===p.id)d='<p>למחוק את '+esc(p.name)+' וכל הניחושים, הג׳וקרים, הבונוס והתשובות? אי אפשר לבטל.</p><div class="row"><button class="btn danger" type="button" data-adm="del" data-pid="'+id+'">מחיקה</button><button class="btn ghost" type="button" data-adm="cancel">ביטול</button></div>';
+      else d='<p>'+(p.email?'<bdi>'+esc(p.email)+'</bdi><br>':'')+p.picks+' ניחושים, '+(p.google?'מחובר עם Google':'עוד לא חיבר Google')+', '+(p.push?'תזכורות פועלות':'בלי תזכורות')+'</p>'+(S.noteEdit===p.id?'':(p.note?'<p class="anote">'+esc(p.note)+(p.noteBy?' ('+esc(p.noteBy)+')':'')+'</p>':''))
+        +(S.noteEdit===p.id?'<div class="anote ed"><textarea id="nt-'+id+'" rows="3" maxlength="500" aria-label="הערה פנימית" placeholder="הערה פנימית. רק המנהלים רואים אותה">'+esc(p.note||"")+'</textarea><div class="row"><button class="btn" type="button" data-ax="noteSave" data-pid="'+id+'">שמירת הערה</button><button class="btn ghost" type="button" data-ax="noteCancel">ביטול</button></div></div>'
+        :'<div class="row"><button class="btn ghost" type="button" data-x="prof" data-n="'+esc(p.name)+'">פרופיל</button>'+(canP?'<button class="btn ghost" type="button" data-ax="rename" data-pid="'+id+'" data-n="'+esc(p.name)+'">שינוי שם</button>':'')+(canP&&!p.main?'<button class="btn ghost" type="button" data-ax="noteOpen" data-pid="'+id+'">'+(p.note?'עריכת הערה':'הערה')+'</button><button class="btn ghost" type="button" data-ax="'+(p.frozen?'unfreeze':'freeze')+'" data-pid="'+id+'" data-n="'+esc(p.name)+'">'+(p.frozen?'ביטול הקפאה':'הקפאה')+'</button>':'')+(isMain()&&!p.main?'<button class="btn ghost bad" type="button" data-adm="askdel" data-pid="'+id+'">הסרה</button>':'')+'</div>');
+    }
+    return '<div class="arow'+(p.frozen?' frz':'')+(on?' on':'')+'" data-q="'+esc((p.name+" "+(p.email||"")+" "+(p.note||"")).toLowerCase())+'" data-n="'+esc(p.name)+'" data-seen="'+(p.lastSeen?Date.parse(p.lastSeen):0)+'" data-picks="'+p.picks+'" data-missing="'+miss+'" data-joined="'+(p.joined?Date.parse(p.joined)||0:0)+'" data-frz="'+(p.frozen?1:0)+'" data-push="'+(p.push?1:0)+'">'+(selOk&&!p.main?'<label class="ad-sel"'+(filt?'':' hidden')+'><input type="checkbox" class="sel" data-sel="'+id+'" aria-label="בחירת '+esc(p.name)+'"'+(S.asel.has(p.id)?' checked':'')+'></label>':'')
+      +'<button type="button" class="ad-row" data-ax="plOpen" data-pid="'+id+'" aria-expanded="'+on+'"><span><b class="nm">'+esc(p.name)+'</b><small>'+(p.main?'מנהל ראשי. ':'')+(p.frozen?'מוקפא'+(p.frozenWhy?': '+esc(p.frozenWhy):'')+'. ':'')+(p.lastSeen?ago(p.lastSeen):'עוד לא נכנס')+(p.note?'. יש הערה':'')+'</small></span><em'+(miss?' class="bad"':'')+'>'+(miss===1?'חסר ניחוש':miss?'חסרים '+miss:'')+'</em></button>'+(d?'<div class="ad-det">'+d+'</div>':'')+'</div>';}).join(""):'<p>עוד אין שחקנים.</p>';
+  return h+'</div>'+(selOk?'<div id="bulkBox"></div>':'');
 }
 function applyPlayerFilter(){
   const box=$("#aplist");if(!box)return;const q=(S.apq||"").trim().toLowerCase(),s=S.aps||"name";
@@ -1398,18 +1416,18 @@ function rulesHtml(){
   if(!S.rl)loadRules();
   const X=S.rl;if(!X)return '<div class="card"><p>'+(S.rlErr?esc(S.rlErr):'טוען…')+'</p></div>';
   const A=X.active,F=S.rlForm||A;
-  let h='<div class="card"><h2>📏 החוקים הפעילים</h2><p><b>'+rulesFmt(A)+'</b></p><p class="muted2">גרסה '+A.v+' · חלה על כל העונה. ניחוש שגוי: 0.</p></div>';
-  h+='<div class="card"><h2>🧪 סימולציה: מה היה קורה אילו</h2><p>משנים ערכים ורואים איך הטבלה הייתה נראית. הסימולציה לא משנה שום ניקוד, ואף שחקן לא רואה אותה.</p><div class="medit">';
+  let h='<div class="card"><h2>החוקים הפעילים</h2><p><b>'+rulesFmt(A)+'</b></p><p class="muted2">גרסה '+A.v+' · חלה על כל העונה. ניחוש שגוי: 0.</p></div>';
+  h+='<div class="card"><h2>סימולציה: מה היה קורה אילו</h2><p>משנים ערכים ורואים איך הטבלה הייתה נראית. הסימולציה לא משנה שום ניקוד, ואף שחקן לא רואה אותה.</p><div class="medit">';
   h+='<div class="row">'+RL_F.map(f=>'<div class="field"><label for="rl-'+f[0]+'">'+f[1]+'</label><input id="rl-'+f[0]+'" inputmode="numeric" maxlength="2" value="'+esc(F[f[0]])+'"></div>').join("")+'</div>';
   h+='<div class="row"><div class="field"><label for="rl-from">חל מ</label><select id="rl-from"><option value="">כל העונה</option>'+X.rounds.map(r=>'<option value="'+esc(r.id)+'"'+(F.from===r.id?' selected':'')+'>'+esc(ROUND_LABEL[r.id]||r.id)+(r.played?'':' (עוד לא שוחק)')+'</option>').join("")+'</select></div><button type="button" class="btn small" data-ax="rlSim">הרצת סימולציה</button></div></div>';
   const R=S.rlSim;
   if(R){
-    h+='<p style="margin-top:12px"><b>'+(R.leadCur===R.leadSim?'המוביל לא משתנה: '+esc(R.leadSim):'המוביל משתנה: '+esc(R.leadCur)+' ← '+esc(R.leadSim))+'</b> · '+(R.moved?R.moved+' שחקנים משנים מקום':'אף אחד לא משנה מקום')+'</p>';
-    h+='<div class="rwrap"><table class="std"><thead><tr><th>מקום</th><th>שחקן</th><th>עכשיו</th><th>בסימולציה</th><th>הפרש</th></tr></thead><tbody>'+R.rows.map(r=>'<tr><td>'+r.rs+(r.rs!==r.rc?' <small class="muted2">('+(r.rs<r.rc?'⬆️':'⬇️')+' היה '+r.rc+')</small>':'')+'</td><td>'+esc(r.name)+'</td><td><bdi>'+r.cur+'</bdi></td><td><bdi>'+r.sim+'</bdi></td><td><bdi>'+(r.d>0?'+':'')+r.d+'</bdi></td></tr>').join("")+'</tbody></table></div>';
+    h+='<p style="margin-top:12px"><b>'+(R.leadCur===R.leadSim?'המוביל לא משתנה: '+esc(R.leadSim):'המוביל משתנה: במקום '+esc(R.leadCur)+', '+esc(R.leadSim))+'</b> · '+(R.moved?R.moved+' שחקנים משנים מקום':'אף אחד לא משנה מקום')+'</p>';
+    h+='<div class="rwrap"><table class="std"><thead><tr><th>מקום</th><th>שחקן</th><th>עכשיו</th><th>בסימולציה</th><th>הפרש</th></tr></thead><tbody>'+R.rows.map(r=>'<tr><td>'+r.rs+(r.rs!==r.rc?' <small class="muted2">('+'היה '+r.rc+')</small>':'')+'</td><td>'+esc(r.name)+'</td><td><bdi>'+r.cur+'</bdi></td><td><bdi>'+r.sim+'</bdi></td><td><bdi>'+(r.d>0?'+':'')+r.d+'</bdi></td></tr>').join("")+'</tbody></table></div>';
     h+='<div class="row" style="margin-top:10px"><input id="rl-note" maxlength="120" placeholder="הערה להצעה (לא חובה)" style="flex:1 1 200px"><button type="button" class="btn ghost small" data-ax="rlSave">שמירה כהצעה</button></div>';
   }
   h+='</div>';
-  h+='<div class="card"><h2>📋 הצעות שמחכות לאישור</h2><p>הצעה לא נכנסת לתוקף מכאן. שינוי חוקים דורש עדכון של מנוע הניקוד והחלה רק ממחזור עתידי, כדי שתוצאות עבר לא ישתנו.</p>'+(X.drafts.length?X.drafts.map(x=>'<div class="arow"><span class="names2">'+rulesFmt(x)+'<small class="meta2">'+(x.from?'מ'+esc(ROUND_LABEL[x.from]||x.from):'כל העונה')+(x.note?' · '+esc(x.note):'')+' · '+esc(x.by)+' · '+ago(x.at)+'</small></span><span class="ctl"><button type="button" class="btn ghost small" data-ax="rlLoad" data-id="'+esc(x.id)+'">סימולציה</button><button type="button" class="btn ghost small" data-ax="rlDel" data-id="'+esc(x.id)+'">מחיקה</button></span></div>').join(""):'<p class="muted2">אין הצעות.</p>')+'</div>';
+  h+='<div class="card"><h2>הצעות שמחכות לאישור</h2><p>הצעה לא נכנסת לתוקף מכאן. שינוי חוקים דורש עדכון של מנוע הניקוד והחלה רק ממחזור עתידי, כדי שתוצאות עבר לא ישתנו.</p>'+(X.drafts.length?X.drafts.map(x=>'<div class="arow"><span class="names2">'+rulesFmt(x)+'<small class="meta2">'+(x.from?'מ'+esc(ROUND_LABEL[x.from]||x.from):'כל העונה')+(x.note?' · '+esc(x.note):'')+' · '+esc(x.by)+' · '+ago(x.at)+'</small></span><span class="ctl"><button type="button" class="btn ghost small" data-ax="rlLoad" data-id="'+esc(x.id)+'">סימולציה</button><button type="button" class="btn ghost small" data-ax="rlDel" data-id="'+esc(x.id)+'">מחיקה</button></span></div>').join(""):'<p class="muted2">אין הצעות.</p>')+'</div>';
   return h;
 }
 function rlRead(){const o={};RL_F.forEach(f=>o[f[0]]=$("#rl-"+f[0]).value.trim());o.from=$("#rl-from").value;return o;}
@@ -1431,19 +1449,19 @@ function sysCards(){
   const X=S.sys;if(!X)return '<div class="card"><p>'+(S.sysErr?esc(S.sysErr):'בודק את המערכת…')+'</p></div>';
   const tf=new Intl.DateTimeFormat("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jerusalem"});
   const errs=X.integrity.filter(i=>i.lvl==="err").length,trgMiss=X.triggers.list?X.triggers.list.filter(t=>!t.n).length:0,shMiss=X.sheets.filter(s=>s.exists&&s.missing.length).length;
-  const C={};C.top='<div class="card"><div class="summary"><h2>'+(errs||trgMiss||shMiss?'⚠️ מצב המערכת':'✅ המערכת תקינה')+'</h2><button type="button" class="btn ghost small" data-ax="sysReload">בדיקה מחדש</button></div><p>הבדיקה רק קוראת נתונים ולא משנה כלום. נמשכה '+X.ms+' מילישניות.</p></div>';
+  const C={};C.top='<div class="card"><div class="summary"><h2>'+(errs||trgMiss||shMiss?'יש מה לבדוק':'המערכת תקינה')+'</h2><button type="button" class="btn ghost small" data-ax="sysReload">בדיקה מחדש</button></div><p>הבדיקה רק קוראת נתונים ולא משנה כלום. נמשכה '+X.ms+' מילישניות.</p></div>';
   
   const M=X.maint;
-  C.top+='<div class="card"><h2>🛠️ מצב תחזוקה</h2><p>בזמן תחזוקה כולם ממשיכים לראות את הטבלה והמשחקים, אבל אי אפשר לשנות ניחושים, בונוס, ג׳וקר ותשובות או לכתוב בצ׳אט. אתה לא חסום. מתאים לתיקון נתונים בגיליון.</p>'+(M?'<p class="err2">מופעל מאז '+tf.format(new Date(M.at))+(M.msg?' · '+esc(M.msg):'')+'</p><button type="button" class="btn small" data-ax="sysMaint" data-on="0">סיום תחזוקה</button>':'<div class="row"><input id="sysMsg" maxlength="160" placeholder="הודעה לשחקנים (לא חובה)" style="flex:1 1 200px"><button type="button" class="btn ghost small" data-ax="sysMaint" data-on="1">הפעלת תחזוקה</button></div>')+'</div>';
+  C.maint='<div class="card"><h2>מצב תחזוקה</h2><p>בזמן תחזוקה כולם ממשיכים לראות את הטבלה והמשחקים, אבל אי אפשר לשנות ניחושים, בונוס, ג׳וקר ותשובות או לכתוב בצ׳אט. המנהל הראשי לא חסום. מתאים לתיקון נתונים בגיליון.</p>'+(M?'<p class="err2">מופעל מאז '+tf.format(new Date(M.at))+(M.msg?' · '+esc(M.msg):'')+'</p><button type="button" class="btn small" data-ax="sysMaint" data-on="0">סיום תחזוקה</button>':'<div class="row"><input id="sysMsg" maxlength="160" placeholder="הודעה לשחקנים (לא חובה)" style="flex:1 1 200px"><button type="button" class="btn ghost small" data-ax="sysMaint" data-on="1">הפעלת תחזוקה</button></div>')+'</div>';
   
-  C.integ='<div class="card"><h2>🔍 תקינות הנתונים</h2>'+(X.intErr?'<p class="err2">הבדיקה נכשלה: '+esc(X.intErr)+'</p>':X.integrity.length?X.integrity.map(i=>'<div class="arow'+(i.lvl==="err"?'':' nok')+'"><span class="names2">'+(i.lvl==="err"?'🔴 ':'🟠 ')+esc(i.text)+' <bdi>('+i.n+')</bdi>'+(i.ex.length?'<small class="meta2">'+i.ex.map(esc).join(" · ")+(i.n>i.ex.length?' …':'')+'</small>':'')+'</span></div>').join("")+'<p class="muted2">הבדיקה לא מתקנת לבד. את התיקון עושים בגיליון, רצוי במצב תחזוקה.</p>':'<p>לא נמצאו בעיות: אין כפילויות, אין ניחושים יתומים, כל המשחקים עם מועד ומחזור.</p>')+'</div>';
+  C.integ='<div class="card"><h2>תקינות הנתונים</h2>'+(X.intErr?'<p class="err2">הבדיקה נכשלה: '+esc(X.intErr)+'</p>':X.integrity.length?X.integrity.map(i=>'<div class="arow'+(i.lvl==="err"?'':' nok')+'"><span class="names2">'+'<i class="ad-dot '+(i.lvl==="err"?'bad':'warn')+'" role="img" aria-label="'+(i.lvl==="err"?'תקלה':'לבדיקה')+'"></i>'+esc(i.text)+' <bdi>('+i.n+')</bdi>'+(i.ex.length?'<small class="meta2">'+i.ex.map(esc).join(" · ")+(i.n>i.ex.length?' …':'')+'</small>':'')+'</span></div>').join("")+'<p class="muted2">הבדיקה לא מתקנת לבד. את התיקון עושים בגיליון, רצוי במצב תחזוקה.</p>':'<p>לא נמצאו בעיות: אין כפילויות, אין ניחושים יתומים, כל המשחקים עם מועד ומחזור.</p>')+'</div>';
   
   const T=X.triggers;
-  C.trig='<div class="card"><h2>⏱️ משימות אוטומטיות</h2>'+(T.error?'<p class="err2">'+esc(T.error)+'</p>':T.list.map(t=>'<div class="arow"><span class="names2">'+(t.n===1?'✅':t.n?'⚠️':'❌')+' '+esc(t.he)+'<small class="meta2">'+(t.n===1?'פעיל':t.n?'רשום '+t.n+' פעמים':'חסר')+'</small></span></div>').join(""))+'<p class="muted2">עדכון אחרון: '+(X.sync.at?tf.format(new Date(X.sync.at))+' ('+ago(X.sync.at)+')':'עוד לא')+(X.sync.fails?' · '+X.sync.fails+' כשלים ברצף':'')+'</p>'+(X.sync.res?'<p class="muted2" dir="auto">'+esc(X.sync.res)+'</p>':'')+'<div class="row"><button type="button" class="btn ghost small" data-ax="sysTrig">בדיקה ותיקון של המשימות</button><button type="button" class="btn ghost small" data-ax="sysCache">ניקוי מטמון</button></div></div>';
+  C.trig='<div class="card"><h2>משימות אוטומטיות</h2>'+(T.error?'<p class="err2">'+esc(T.error)+'</p>':T.list.map(t=>'<div class="arow"><span class="names2">'+'<i class="ad-dot '+(t.n===1?'':t.n?'warn':'bad')+'" aria-hidden="true"></i>'+esc(t.he)+'<small class="meta2">'+(t.n===1?'פעיל':t.n?'רשום '+t.n+' פעמים':'חסר')+'</small></span></div>').join(""))+'<p class="muted2">עדכון אחרון: '+(X.sync.at?tf.format(new Date(X.sync.at))+' ('+ago(X.sync.at)+')':'עוד לא')+(X.sync.fails?' · '+X.sync.fails+' כשלים ברצף':'')+'</p>'+(X.sync.res?'<p class="muted2" dir="auto">'+esc(X.sync.res)+'</p>':'')+'<div class="row"><button type="button" class="btn ghost small" data-ax="sysTrig">בדיקה ותיקון של המשימות</button><button type="button" class="btn ghost small" data-ax="sysCache">ניקוי מטמון</button></div></div>';
   
-  C.sheets='<div class="card"><h2>📄 הלשוניות בגיליון</h2>'+X.sheets.map(s=>'<div class="arow"><span class="names2">'+(s.exists?(s.missing.length?'⚠️ ':''):'⚪ ')+esc(s.name)+'<small class="meta2">'+(s.exists?s.rows+' שורות'+(s.missing.length?' · חסרות עמודות: '+s.missing.map(esc).join(", "):''):'עוד לא נוצרה (תיווצר כשתצטרך)')+'</small></span></div>').join("")+'</div>';
+  C.sheets='<div class="card"><h2>הלשוניות בגיליון</h2>'+X.sheets.map(s=>'<div class="arow"><span class="names2">'+(s.exists&&s.missing.length?'<i class="ad-dot warn" aria-hidden="true"></i>':'')+esc(s.name)+'<small class="meta2">'+(s.exists?s.rows+' שורות'+(s.missing.length?' · חסרות עמודות: '+s.missing.map(esc).join(", "):''):'עוד לא נוצרה (תיווצר כשתצטרך)')+'</small></span></div>').join("")+'</div>';
   
-  C.exp='<div class="card"><h2>💾 גיבוי ידני</h2><p>הורדה של לשונית כקובץ CSV. בלי קודים, אסימונים, מיילים והתראות.</p><div class="row"><select id="sysExp">'+SYS_EXPORT.map(e=>'<option value="'+e[0]+'">'+e[1]+'</option>').join("")+'</select><button type="button" class="btn ghost small" data-ax="sysExport">הורדה</button></div></div>';
+  C.exp='<div class="card"><h2>גיבוי ידני</h2><p>הורדה של לשונית כקובץ CSV. בלי קודים, אסימונים, מיילים והתראות.</p><div class="row"><select id="sysExp">'+SYS_EXPORT.map(e=>'<option value="'+e[0]+'">'+e[1]+'</option>').join("")+'</select><button type="button" class="btn ghost small" data-ax="sysExport">הורדה</button></div></div>';
   return C;
 }
 
@@ -1464,19 +1482,19 @@ function chatCards(){
   if(!S.ach||now()-(S.achAt||0)>120000)loadAchat();
   const X=S.ach;if(!X)return '<div class="card"><p>'+(S.achErr?esc(S.achErr):'טוען…')+'</p></div>';
   const tf=new Intl.DateTimeFormat("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jerusalem"});
-  const C={};let h='<div class="card" id="ax-reports"><div class="summary"><h2>🚩 דיווחים'+(X.reports.length?' ('+X.reports.length+')':'')+'</h2><button type="button" class="btn ghost small" data-ax="achReload">רענון</button></div>';
+  const C={};let h='<div class="card" id="ax-reports"><div class="summary"><h2>'+(X.reports.length===1?"דיווח אחד בצ'אט":"דיווחים בצ'אט"+(X.reports.length?' ('+X.reports.length+')':''))+'</h2><button type="button" class="btn ghost small" data-ax="achReload">רענון</button></div>';
   h+=X.reports.length?X.reports.map(r=>'<div class="arow"><span class="names2">'+esc(r.n)+'<small class="meta2" dir="auto">"'+esc(r.x)+'"</small><small class="meta2">דיווחו: '+r.by.map(esc).join(", ")+(r.why?' · '+esc(r.why):'')+' · '+ago(r.at)+'</small></span><span class="ctl"><button type="button" class="btn small" data-ax="achRep" data-act="delete" data-id="'+r.id+'">מחיקת ההודעה</button><button type="button" class="btn ghost small" data-ax="achRep" data-act="dismiss" data-id="'+r.id+'">להשאיר</button></span></div>').join(""):'<p class="muted2">אין דיווחים פתוחים. שחקנים יכולים לדווח על הודעה מהתפריט שלה בצ\'אט.</p>';
   h+='</div>';
   C.rep=h;
-  h='<div class="card"><h2>🔇 השתקה בצ\'אט</h2><p>שחקן מושתק לא יכול לכתוב בצ\'אט, אבל ממשיך לנחש ולראות הכל. כדי לחסום גם ניחושים יש "הקפאה" בלשונית השחקנים.</p>';
+  h='<div class="card"><h2>השתקה בצ\'אט</h2><p>שחקן מושתק לא יכול לכתוב בצ\'אט, אבל ממשיך לנחש ולראות הכל. כדי לחסום גם ניחושים יש "הקפאה" בלשונית השחקנים.</p>';
   h+=X.muted.length?X.muted.map(m=>'<div class="arow"><span class="names2">'+esc(m.name)+'<small class="meta2">'+(m.until?'עד '+tf.format(new Date(m.until)):'בלי הגבלת זמן')+(m.why?' · '+esc(m.why):'')+(m.by?' · על ידי '+esc(m.by):'')+'</small></span><button type="button" class="btn ghost small" data-ax="achMute" data-pid="'+esc(m.id)+'" data-h="0">ביטול השתקה</button></div>').join(""):'<p class="muted2">אף אחד לא מושתק.</p>';
   h+='<div class="medit" style="margin-top:10px"><div class="row"><div class="field"><label for="mu-p">שחקן</label><select id="mu-p"><option value="">בחירה…</option>'+X.players.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("")+'</select></div><div class="field"><label for="mu-h">משך</label><select id="mu-h"><option value="1">שעה</option><option value="24" selected>יום</option><option value="168">שבוע</option><option value="-1">עד שאבטל</option></select></div></div><div class="row"><div class="field"><label for="mu-w">סיבה (רק המנהלים רואים)</label><input id="mu-w" maxlength="80"></div><button type="button" class="btn small" data-ax="achMuteNew">השתקה</button></div></div></div>';
   C.mute=h;
-  h='<div class="card"><h2>🗑️ נמחקו לאחרונה</h2><p>אפשר להחזיר הודעה שנמחקה בטעות. היא תחזור למקום שלה בצ\'אט אצל כולם.</p>';
+  h='<div class="card"><h2>נמחקו לאחרונה</h2><p>אפשר להחזיר הודעה שנמחקה בטעות. היא תחזור למקום שלה בצ\'אט אצל כולם.</p>';
   h+=X.deleted.length?X.deleted.map(d=>'<div class="arow"><span class="names2">'+(d.sys?'הודעת מערכת':esc(d.n))+'<small class="meta2" dir="auto">"'+esc(d.x)+'"</small><small class="meta2">נמחקה'+(d.by?' על ידי '+esc(d.by):'')+(d.at&&!isNaN(Date.parse(d.at))?' · '+ago(d.at):'')+'</small></span><button type="button" class="btn ghost small" data-ax="achRestore" data-id="'+d.id+'">שחזור</button></div>').join(""):'<p class="muted2">אין הודעות שנמחקו.</p>';
   h+='</div>';
   C.del=h;
-  h='<div class="card"><h2>🚫 מילים חסומות</h2><p>הודעה שמכילה אחת מהמילים לא תישלח, והכותב יקבל הודעה שהמילה אסורה. מילה בכל שורה.</p><textarea id="chw" rows="4" maxlength="3200" placeholder="מילה בכל שורה">'+esc(X.words.join("\n"))+'</textarea><div class="row" style="margin-top:8px"><button type="button" class="btn small" data-ax="achWords">שמירה</button><span class="muted2">'+X.words.length+' מילים</span></div></div>';
+  h='<div class="card"><h2>מילים חסומות</h2><p>הודעה שמכילה אחת מהמילים לא תישלח, והכותב יקבל הודעה שהמילה אסורה. מילה בכל שורה.</p><textarea id="chw" rows="4" maxlength="3200" placeholder="מילה בכל שורה">'+esc(X.words.join("\n"))+'</textarea><div class="row" style="margin-top:8px"><button type="button" class="btn small" data-ax="achWords">שמירה</button><span class="muted2">'+X.words.length+' מילים</span></div></div>';
   C.words=h;
   return C;
 }
@@ -1498,54 +1516,67 @@ document.addEventListener("click",async e=>{
 
  
 async function loadAmx(){if(S.amxBusy)return;S.amxBusy=true;try{S.amx=await call("api_admin_matches",S.adminCode);S.amxErr="";}catch(e){S.amxErr=errMsg(e);}S.amxBusy=false;S.amxAt=now();if(S.tab==="admin"&&(S.atab||"")==="games")renderAdmin();}
-async function amRefresh(){S.amx=null;S.amxAt=0;if(document.activeElement)document.activeElement.blur();await loadAmx();load();S.adashAt=0;loadDash();}
+async function amRefresh(){S.admN++;S.amx=null;S.amxAt=0;if(document.activeElement)document.activeElement.blur();await loadAmx();load();S.adashAt=0;loadDash();}
 function amStatus(m){if(m.draft)return "מחכה לאישור";if(m.note)return m.note;if(m.status==="HIDDEN")return "מוסתר";if(m.final)return m.tech?"הוכרע טכנית":"הסתיים";return Date.parse(m.kickoff)<=now()?"ממתין לתוצאה":"מתוכנן";}
 function amFilterKey(m){const k=Date.parse(m.kickoff),n=now(),f=[];if(k>n-7*864e5&&k<n+14*864e5)f.push("near");if(k<=n&&!m.final&&!m.note&&m.status!=="HIDDEN")f.push("wait");if(m.manual)f.push("manual");if(m.note||m.status==="HIDDEN"||m.status==="POSTPONED")f.push("off");if(m.draft)f.push("draft","wait");return f.join(" ");}
 function matchMgrHtml(){
   if(!can("results"))return "";
   if(!S.amx||now()-(S.amxAt||0)>120000)loadAmx();
-  const X=S.amx;let h='<div class="card"><div class="summary"><h2>ניהול משחקים</h2><button type="button" class="btn ghost small" data-ax="amReload">רענון</button></div><p>עריכה, תוצאות, הכרעה טכנית, דחייה וביטול. כל שינוי נרשם בהיסטוריה של המשחק. משחק שנערך ידנית לא מתעדכן אוטומטית עד שמחזירים אותו.</p>';
-  if(!X)return h+'<p>'+(S.amxErr?esc(S.amxErr):'טוען…')+'</p></div>';
-  if(isMain())h+='<label class="chk"><input type="checkbox" id="apprMode"'+(X.approval?' checked':'')+'> אישור לפני פרסום: תוצאה ידנית נכנסת לניקוד רק אחרי אישור</label>';
+  const X=S.amx;let h='';
+  if(!X)return '<div class="card"><p>'+(S.amxErr?esc(S.amxErr)+' <button type="button" class="btn ghost" data-ax="amReload">נסו שוב</button>':'טוען…')+'</p></div>';
   const tf=new Intl.DateTimeFormat("he-IL",{weekday:"short",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jerusalem"});
   const drafts=X.matches.filter(m=>m.draft);
-  if(drafts.length)h+='<div class="draftbox"><b>⏳ מחכות לאישור ('+drafts.length+')</b>'+drafts.map(m=>{const d=m.draft;return '<div class="arow"><span class="names2">'+esc(m.home)+' – '+esc(m.away)+'<small class="meta2">'+(d.tech?'הכרעה טכנית':'תוצאה')+': <bdi>'+d.hg+'–'+d.ag+'</bdi>'+(m.final?' (עכשיו: <bdi>'+m.hg+'–'+m.ag+'</bdi>)':'')+(d.reason?' · '+esc(d.reason):'')+' · נשלח על ידי '+esc(d.by)+' · '+ago(d.at)+'</small></span><span class="ctl"><button type="button" class="btn small" data-ax="amApprove" data-mid="'+esc(m.id)+'">אישור ופרסום</button><button type="button" class="btn ghost small" data-ax="amReject" data-mid="'+esc(m.id)+'">דחייה</button></span></div>';}).join("")+'</div>';
+  if(drafts.length)h+='<div class="card draftbox"><h2>'+(drafts.length===1?'תוצאה אחת מחכה לאישור':drafts.length+' תוצאות מחכות לאישור')+'</h2>'+drafts.map(m=>{const d=m.draft;return '<div class="arow"><span class="names2">'+esc(m.home)+' – '+esc(m.away)+'<small class="meta2">'+(d.tech?'הכרעה טכנית':'תוצאה')+': <bdi>'+d.hg+'–'+d.ag+'</bdi>'+(m.final?' (עכשיו: <bdi>'+m.hg+'–'+m.ag+'</bdi>)':'')+(d.reason?' · '+esc(d.reason):'')+' · נשלח על ידי '+esc(d.by)+' · '+ago(d.at)+'</small></span><span class="ctl"><button type="button" class="btn small" data-ax="amApprove" data-mid="'+esc(m.id)+'">אישור ופרסום</button><button type="button" class="btn ghost small" data-ax="amReject" data-mid="'+esc(m.id)+'">דחייה</button></span></div>';}).join("")+'</div>';
   const fl=[["near","קרובים ואחרונים"],["wait","ממתינים לתוצאה"],["draft","מחכים לאישור"],["manual","נערכו ידנית"],["off","נדחו, בוטלו, הוסתרו"],["all","הכל"]];
-  h+='<div class="afilt"><div class="field"><label for="amq">חיפוש</label><input id="amq" type="search" autocomplete="off" placeholder="קבוצה" value="'+esc(S.amq||"")+'"></div><div class="field"><label for="amf">הצגה</label><select id="amf">'+fl.map(f=>'<option value="'+f[0]+'"'+((S.amf||"near")===f[0]?' selected':'')+'>'+f[1]+'</option>').join("")+'</select></div></div><p class="acount" id="amc"></p><div id="amlist">';
+  h+='<div class="ad-find"><input id="amq" type="search" autocomplete="off" aria-label="חיפוש משחק" placeholder="חיפוש קבוצה" value="'+esc(S.amq||"")+'"><select id="amf" aria-label="אילו משחקים להציג">'+fl.map(f=>'<option value="'+f[0]+'"'+((S.amf||"near")===f[0]?' selected':'')+'>'+f[1]+'</option>').join("")+'</select></div><p class="acount" id="amc"></p><div class="sn-card ad-list" id="amlist">';
   const rounds=[...new Set(X.matches.map(m=>m.round).filter(Boolean))].sort();
   const teamOpts=(cur)=>X.teams.map(t=>'<option value="'+esc(t.en)+'"'+(t.en===cur?' selected':'')+'>'+esc(t.heb)+'</option>').join("");
   h+=X.matches.map(m=>{
     const st=amStatus(m),started=Date.parse(m.kickoff)<=now(),ed=S.amEdit===m.id;
-    let r='<div class="arow" data-q="'+esc((m.home+" "+m.away+" "+m.homeEn+" "+m.awayEn).toLowerCase())+'" data-f="'+amFilterKey(m)+'"><span class="names2">'+esc(m.home)+' – '+esc(m.away)+(m.final?' <bdi>'+m.hg+'–'+m.ag+'</bdi>':'')+(m.manual?' <span class="tag">ידני</span>':'')+(m.draft?' <span class="tag frz">לאישור</span>':'')+'<small class="meta2">'+tf.format(new Date(m.kickoff))+' · '+esc(ROUND_LABEL[m.round]||m.round)+' · '+esc(LGN[m.league]||m.league)+' · '+esc(st)+' · '+m.picks+' ניחושים'+(m.jokers?' · '+m.jokers+' ג׳וקרים':'')+'</small></span><span class="ctl"><button type="button" class="btn ghost small" data-ax="amEdit" data-mid="'+esc(m.id)+'" aria-expanded="'+ed+'">'+(ed?'סגירה':'ניהול')+'</button></span>';
-    if(ed){
-      const id=esc(m.id);
-      r+='<div class="medit">';
-      if(started)r+='<div><h4>תוצאה'+(X.approval&&!m.final?' (תישלח לאישור)':'')+'</h4><div class="row"><input class="g" id="mr-h" inputmode="numeric" maxlength="2" aria-label="שערי '+esc(m.home)+'" value="'+(m.final?m.hg:"")+'"><span class="colon">:</span><input class="g" id="mr-a" inputmode="numeric" maxlength="2" aria-label="שערי '+esc(m.away)+'" value="'+(m.final?m.ag:"")+'"><button type="button" class="btn small" data-ax="amResult" data-mid="'+id+'">'+(m.final?'תיקון תוצאה':'שמירת תוצאה')+'</button>'+(m.manual?'<button type="button" class="btn ghost small" data-ax="amAuto" data-mid="'+id+'">חזרה לאוטומטי ועדכון מהמקור</button>':'')+'</div></div>';
-      r+='<div><h4>הכרעה טכנית</h4><p class="muted2">למשחק שנקבעה לו תוצאה מחוץ למגרש (למשל 3–0 טכני). הניקוד לפי החוקים הרגילים. כדי שהמשחק לא ייספר בכלל, משתמשים ב"ביטול משחק".</p><div class="row"><input class="g" id="mt-h" inputmode="numeric" maxlength="2" aria-label="שערי בית"><span class="colon">:</span><input class="g" id="mt-a" inputmode="numeric" maxlength="2" aria-label="שערי חוץ"><div class="field"><label for="mt-r">סיבה</label><input id="mt-r" maxlength="80" placeholder="למשל: שחקן לא כשיר"></div><button type="button" class="btn small" data-ax="amTech" data-mid="'+id+'">הכרעה טכנית</button></div></div>';
-      r+='<div><h4>פרטי המשחק</h4><div class="row"><div class="field"><label for="me-h">בית</label><select id="me-h"'+(started?' disabled':'')+'>'+teamOpts(m.homeEn)+'</select></div><div class="field"><label for="me-a">חוץ</label><select id="me-a"'+(started?' disabled':'')+'>'+teamOpts(m.awayEn)+'</select></div></div><div class="row"><div class="field"><label for="me-k">מועד</label><input type="datetime-local" id="me-k" value="'+localDT(m.kickoff)+'"></div><div class="field"><label for="me-r">מחזור</label><select id="me-r"><option value="">ללא שינוי</option><option value="auto">לפי התאריך</option>'+rounds.map(x=>'<option value="'+esc(x)+'"'+(x===m.round?' selected':'')+'>'+esc(ROUND_LABEL[x]||x)+'</option>').join("")+'</select></div></div>'+(started?'<p class="muted2">המשחק כבר התחיל, ולכן אי אפשר להחליף קבוצות.</p>':'')+(m.jokers?'<p class="muted2">יש '+m.jokers+' ג׳וקרים על המשחק, ולכן אי אפשר להעביר אותו למחזור אחר.</p>':'')+'<div class="row"><button type="button" class="btn small" data-ax="amSave" data-mid="'+id+'" data-round="'+esc(m.round)+'">שמירת פרטים</button></div></div>';
-      r+='<div><h4>סטטוס</h4><div class="row">'+(!m.final&&m.status!=="POSTPONED"?'<button type="button" class="btn ghost small" data-ax="amSt" data-act="postpone" data-mid="'+id+'">נדחה</button>':'')+(!m.final&&m.status!=="HIDDEN"?'<button type="button" class="btn ghost small" data-ax="amSt" data-act="cancel" data-mid="'+id+'">ביטול משחק</button>':'')+(m.status!=="HIDDEN"?'<button type="button" class="btn ghost small" data-ax="amSt" data-act="hide" data-mid="'+id+'">הסתרה</button>':'')+(m.manual&&!m.final?'<button type="button" class="btn ghost small" data-ax="amSt" data-act="auto" data-mid="'+id+'">חזרה לאוטומטי</button>':'')+'</div></div>';
-      const H=S.amHist&&S.amHist[m.id];
-      r+='<div><h4>היסטוריית שינויים</h4>'+(H?(H.length?'<div class="mhist">'+H.map(x=>{const pr=auditPair(x.before,x.after);return '<div><b>'+esc(x.what)+'</b> · '+esc(x.by)+' · '+ago(x.t)+(pr[0]||pr[1]?'<span class="adiff">'+(pr[0]?'<s>'+esc(pr[0])+'</s>':'')+(pr[0]&&pr[1]?' ← ':'')+(pr[1]?'<ins>'+esc(pr[1])+'</ins>':'')+'</span>':'')+'</div>';}).join("")+'</div>':'<p class="muted2">עוד אין שינויים ידניים במשחק הזה.</p>'):'<button type="button" class="btn ghost small" data-ax="amHist" data-mid="'+id+'">הצגת ההיסטוריה</button>')+'</div>';
-      r+='</div>';
-    }
+    const wait=st==="ממתין לתוצאה"||m.draft,id=esc(m.id);
+    let r='<div class="arow'+(ed?' on':'')+'" data-q="'+esc((m.home+" "+m.away+" "+m.homeEn+" "+m.awayEn).toLowerCase())+'" data-f="'+amFilterKey(m)+'"><button type="button" class="ad-row" data-ax="amEdit" data-mid="'+id+'" aria-expanded="'+ed+'"><span><b>'+esc(m.home)+' נגד '+esc(m.away)+'</b><small>'+tf.format(new Date(m.kickoff))+', '+esc(LGN[m.league]||m.league)+', '+(m.picks===1?'ניחוש אחד':m.picks+' ניחושים')+(m.jokers?', '+(m.jokers===1?"ג'וקר אחד":m.jokers+" ג'וקרים"):'')+(m.manual?', נערך ידנית':'')+(m.final&&m.tech?', הכרעה טכנית':'')+'</small></span><span class="ad-pill'+(wait?' wait':'')+'">'+(m.final&&!m.draft&&!m.note&&m.status!=="HIDDEN"?sc(m.hg,m.ag):esc(wait&&!m.draft?"מחכה לתוצאה":st==="מתוכנן"?"פתוח":st))+'</span></button>';
+    if(ed)r+='<div class="ad-det">'+matchEditHtml(m,X,started,rounds,teamOpts)+'</div>';
     return r+'</div>';
   }).join("");
   h+='</div>';
-  h+='<details class="addm"><summary><b>➕ הוספת משחק ידנית</b></summary><form data-af="amAdd"><div class="row"><div class="field"><label for="ad-l">מסגרת</label><select id="ad-l">'+X.leagues.map(l=>'<option value="'+esc(l.key)+'">'+esc(l.heb)+'</option>').join("")+'</select></div><div class="field"><label for="ad-k">מועד</label><input type="datetime-local" id="ad-k"></div></div><div class="row"><div class="field"><label for="ad-h">בית</label><select id="ad-h">'+teamOpts("")+'</select></div><div class="field"><label for="ad-a">חוץ</label><select id="ad-a">'+teamOpts("")+'</select></div></div><div class="row"><button class="btn" type="submit">הוספה</button></div></form></details>';
-  return h+'</div>';
+  return h+'<p class="sn-note">כל שינוי נרשם בהיסטוריה של המשחק. משחק שנערך ידנית לא מתעדכן לבד עד שמחזירים אותו לאוטומטי.</p>'+(isMain()?'<label class="chk ad-chk"><input type="checkbox" id="apprMode"'+(X.approval?' checked':'')+'> אישור לפני פרסום: תוצאה ידנית נכנסת לניקוד רק אחרי אישור</label>':'')+'<div class="row"><button type="button" class="btn ghost" data-ax="amReload">רענון הרשימה</button></div>';
+}
+
+function admScore(m,ih,ia,h,a){
+  const k=matchCols(m,isDark()),sd=(n,id,v,c)=>'<div style="background:'+c.tint+';color:'+c.text+'"><b>'+esc(n)+'</b><div><button type="button" class="ad-st" data-st="-1" data-for="'+id+'" aria-label="שער פחות ל'+esc(n)+'">−</button><input id="'+id+'" data-keep inputmode="numeric" maxlength="2" placeholder="–" aria-label="שערי '+esc(n)+'" value="'+v+'"><button type="button" class="ad-st" data-st="1" data-for="'+id+'" aria-label="עוד שער ל'+esc(n)+'">+</button></div></div>';
+  return '<div class="ad-sc">'+sd(m.home,ih,h,k.h)+sd(m.away,ia,a,k.a)+'</div>';
+}
+function matchEditHtml(m,X,started,rounds,teamOpts){
+  const id=esc(m.id),sub=S.amSub||"",tab=(k,t)=>'<button type="button" class="btn ghost" data-ax="amSub" data-sub="'+k+'" aria-expanded="'+(sub===k)+'">'+t+'</button>',st=(act,t)=>'<button type="button" class="btn ghost" data-ax="amSt" data-act="'+act+'" data-mid="'+id+'">'+t+'</button>';
+  let r='';
+  if(started)r+=admScore(m,"mr-h","mr-a",m.final?m.hg:"",m.final?m.ag:"");
+  r+='<div class="row">'+(started?'<button type="button" class="btn" data-ax="amResult" data-mid="'+id+'">'+(X.approval&&!m.final?'לשלוח לאישור':m.final?'לתקן תוצאה':'לשמור תוצאה')+'</button>':'')+tab("tech","הכרעה טכנית")+tab("info","פרטים")+(!m.final&&m.status!=="POSTPONED"?st("postpone","נדחה"):'')+(!m.final&&m.status!=="HIDDEN"?st("cancel","ביטול משחק"):'')+(m.status!=="HIDDEN"?st("hide","הסתרה"):'')+(started&&m.manual?'<button type="button" class="btn ghost" data-ax="amAuto" data-mid="'+id+'">חזרה לאוטומטי ועדכון מהמקור</button>':m.manual&&!m.final?st("auto","חזרה לאוטומטי"):'')+tab("hist","היסטוריה")+'</div>';
+  if(sub==="tech")r+='<div class="ad-sub"><p>למשחק שנקבעה לו תוצאה מחוץ למגרש, למשל 3:0 טכני. הניקוד לפי החוקים הרגילים. כדי שהמשחק לא ייספר בכלל, בוחרים "ביטול משחק".</p>'+admScore(m,"mt-h","mt-a","","")+'<div class="field"><label for="mt-r">סיבה</label><input id="mt-r" data-keep maxlength="80" placeholder="למשל: שחקן לא כשיר"></div><button type="button" class="btn" data-ax="amTech" data-mid="'+id+'">לקבוע הכרעה טכנית</button></div>';
+  if(sub==="info")r+='<div class="ad-sub"><div class="row"><div class="field"><label for="me-h">בית</label><select id="me-h" data-keep'+(started?' disabled':'')+'>'+teamOpts(m.homeEn)+'</select></div><div class="field"><label for="me-a">חוץ</label><select id="me-a" data-keep'+(started?' disabled':'')+'>'+teamOpts(m.awayEn)+'</select></div></div><div class="row"><div class="field"><label for="me-k">מועד</label><input type="datetime-local" id="me-k" data-keep value="'+localDT(m.kickoff)+'"></div><div class="field"><label for="me-r">מחזור</label><select id="me-r" data-keep><option value="">ללא שינוי</option><option value="auto">לפי התאריך</option>'+rounds.map(x=>'<option value="'+esc(x)+'"'+(x===m.round?' selected':'')+'>'+esc(ROUND_LABEL[x]||x)+'</option>').join("")+'</select></div></div>'+(started?'<p>המשחק כבר התחיל, ולכן אי אפשר להחליף קבוצות.</p>':'')+(m.jokers?'<p>יש '+(m.jokers===1?"ג'וקר אחד":m.jokers+" ג'וקרים")+' על המשחק, ולכן אי אפשר להעביר אותו למחזור אחר.</p>':'')+'<button type="button" class="btn" data-ax="amSave" data-mid="'+id+'" data-round="'+esc(m.round)+'">לשמור פרטים</button></div>';
+  if(sub==="hist"){const H=S.amHist&&S.amHist[m.id];
+    r+='<div class="ad-sub">'+(H?(H.length?'<div class="mhist">'+H.map(x=>{const pr=auditPair(x.before,x.after);return '<div><b>'+esc(x.what)+'</b>, '+esc(x.by)+', '+ago(x.t)+(pr[0]||pr[1]?'<span class="adiff">'+(pr[0]?'<s>'+esc(pr[0])+'</s>':'')+(pr[0]&&pr[1]?' ← ':'')+(pr[1]?'<ins>'+esc(pr[1])+'</ins>':'')+'</span>':'')+'</div>';}).join("")+'</div>':'<p>עוד אין שינויים ידניים במשחק הזה.</p>'):'<p>טוען…</p>')+'</div>';}
+  return r;
+}
+function addMatchHtml(){
+  const X=S.amx;if(!X)return '<div class="card"><p>טוען…</p></div>';
+  const o=X.teams.map(t=>'<option value="'+esc(t.en)+'">'+esc(t.heb)+'</option>').join("");
+  return '<div class="card"><form data-af="amAdd"><div class="row"><div class="field"><label for="ad-l">מסגרת</label><select id="ad-l">'+X.leagues.map(l=>'<option value="'+esc(l.key)+'">'+esc(l.heb)+'</option>').join("")+'</select></div><div class="field"><label for="ad-k">מועד</label><input type="datetime-local" id="ad-k"></div></div><div class="row"><div class="field"><label for="ad-h">בית</label><select id="ad-h">'+o+'</select></div><div class="field"><label for="ad-a">חוץ</label><select id="ad-a">'+o+'</select></div></div><div class="row"><button class="btn" type="submit">הוספה</button></div></form></div>';
 }
 function applyMatchFilter(){
   const box=$("#amlist");if(!box)return;const q=(S.amq||"").trim().toLowerCase(),f=S.amf||"near";
   const rows=[...box.querySelectorAll(":scope>.arow")];let n=0;
-  rows.forEach(r=>{const ok=(r.querySelector(".medit")!=null)||((!q||r.dataset.q.indexOf(q)>=0)&&(f==="all"||(" "+r.dataset.f+" ").indexOf(" "+f+" ")>=0));r.hidden=!ok;if(ok)n++;});
+  rows.forEach(r=>{const ok=r.classList.contains("on")||((!q||r.dataset.q.indexOf(q)>=0)&&(f==="all"||(" "+r.dataset.f+" ").indexOf(" "+f+" ")>=0));r.hidden=!ok;if(ok)n++;});
   const c=$("#amc");if(c)c.textContent="מוצגים "+n+" מתוך "+rows.length+" משחקים";
 }
 async function amCall(t,fn,args,okMsg){t.disabled=true;try{const r=await call(fn,S.adminCode,...args);if(r&&r.needConfirm){t.disabled=false;return r;}toast(typeof okMsg==="function"?okMsg(r):okMsg);if(S.amHist)delete S.amHist[args[0]];await amRefresh();return r;}catch(x){toast(errMsg(x));t.disabled=false;return null;}}
 document.addEventListener("click",async e=>{
   const t=e.target.closest("[data-ax]");if(!t)return;const a=t.dataset.ax,mid=t.dataset.mid,v=id=>{const n=document.getElementById(id);return n?n.value.trim():"";};
   if(a==="amReload"){amRefresh();}
-  else if(a==="amEdit"){S.amEdit=S.amEdit===mid?null:mid;if(document.activeElement)document.activeElement.blur();renderAdmin();}
-  else if(a==="amHist"){t.disabled=true;try{const r=await call("api_admin_match_history",S.adminCode,mid);S.amHist=S.amHist||{};S.amHist[mid]=r.rows;renderAdmin();}catch(x){toast(errMsg(x));t.disabled=false;}}
+  else if(a==="amSub"){
+    const k=t.dataset.sub;S.amSub=S.amSub===k?"":k;if(document.activeElement&&document.activeElement.matches("#admin input,#admin select"))document.activeElement.blur();renderAdmin();
+    const m=S.amEdit;if(S.amSub==="hist"&&!(S.amHist&&S.amHist[m])){try{const r=await call("api_admin_match_history",S.adminCode,m);S.amHist=S.amHist||{};S.amHist[m]=r.rows;}catch(x){S.amSub="";toast(errMsg(x));}renderAdmin();}
+  }
+  else if(a==="amEdit"){S.amEdit=S.amEdit===mid?null:mid;S.amSub="";if(document.activeElement)document.activeElement.blur();renderAdmin();}
   else if(a==="amResult"){const hg=v("mr-h"),ag=v("mr-a");if(!/^\d{1,2}$/.test(hg)||!/^\d{1,2}$/.test(ag)){toast("צריך להזין שני מספרים");return;}amCall(t,"api_admin_result",[mid,hg,ag],r=>r&&r.draft?"התוצאה נשלחה לאישור":"התוצאה נשמרה");}
   else if(a==="amAuto"){if(!confirm("להחזיר את המשחק לעדכון אוטומטי? התוצאה הידנית תימחק ותתעדכן מהמקור."))return;amCall(t,"api_admin_result",[mid,"",""],"המשחק חזר לעדכון אוטומטי");}
   else if(a==="amTech"){const hg=v("mt-h"),ag=v("mt-a"),rs=v("mt-r");if(!/^\d{1,2}$/.test(hg)||!/^\d{1,2}$/.test(ag)){toast("צריך להזין שני מספרים");return;}if(!rs){toast("צריך לכתוב סיבה");return;}if(!confirm("לקבוע הכרעה טכנית "+hg+"–"+ag+"?\nהניחושים יקבלו נקודות לפי התוצאה הזו."))return;amCall(t,"api_admin_tech",[mid,hg,ag,rs],r=>r&&r.draft?"ההכרעה נשלחה לאישור":"ההכרעה נשמרה");}
@@ -1572,8 +1603,8 @@ function renderBulk(){
   const rows=ids.map(id=>document.querySelector('[data-sel="'+CSS.escape(id)+'"]').closest(".arow"));
   const push=rows.filter(r=>r.dataset.push==="1").length,frz=rows.filter(r=>r.dataset.frz==="1").length;
   let h='<div class="bulkbar" role="region" aria-label="פעולות על השחקנים שנבחרו"><b>נבחרו '+ids.length+'</b>';
-  if(can("messages"))h+='<button type="button" class="btn small" data-ax="bulkMsgOpen">📣 הודעה</button><button type="button" class="btn small ghost" data-ax="bulkNudge">⏰ תזכורת לחסרים</button>';
-  if(can("players")){if(frz<ids.length)h+='<button type="button" class="btn small ghost" data-ax="bulkFreeze">🧊 הקפאה</button>';if(frz)h+='<button type="button" class="btn small ghost" data-ax="bulkUnfreeze">ביטול הקפאה</button>';}
+  if(can("messages"))h+='<button type="button" class="btn small" data-ax="bulkMsgOpen">הודעה</button><button type="button" class="btn small ghost" data-ax="bulkNudge">תזכורת לחסרים</button>';
+  if(can("players")){if(frz<ids.length)h+='<button type="button" class="btn small ghost" data-ax="bulkFreeze">הקפאה</button>';if(frz)h+='<button type="button" class="btn small ghost" data-ax="bulkUnfreeze">ביטול הקפאה</button>';}
   h+='<button type="button" class="btn small ghost" data-ax="bulkClear">ניקוי</button></div>';
   if(S.bulkMode==="msg")h+='<div class="bulkform"><div class="field"><label for="bkTitle">כותרת (לא חובה)</label><input id="bkTitle" maxlength="60" placeholder="הודעה מהמנהל"></div><div class="field"><label for="bkText">ההודעה</label><textarea id="bkText" rows="3" maxlength="300"></textarea></div><p class="muted2">תישלח כהתראה ל־'+push+' מתוך '+ids.length+' השחקנים שבחרת (רק למי שהפעיל תזכורות): '+rows.map(r=>esc(r.dataset.n)).slice(0,8).join(", ")+(ids.length>8?"…":"")+'</p><div class="row"><button type="button" class="btn" data-ax="bulkMsgSend"'+(push?'':' disabled')+'>שליחה</button><button type="button" class="btn ghost" data-ax="bulkMsgCancel">ביטול</button></div></div>';
   box.innerHTML=h;
@@ -1640,6 +1671,8 @@ document.addEventListener("click",async e=>{
   if(a==="qcancel"){S.qEdit=null;S.qNew=null;renderAdmin();return;}
   if(a==="qdel"){if(!confirm("למחוק את השאלה?"))return;S.qEdit=null;run("api_admin_qsave",[{id:t.dataset.id,text:""}],"השאלה נמחקה",true).then(()=>{S.admin=null;adminLoad();});return;}
   if(a==="roleDel"){if(!confirm("להסיר את כל הרשאות הניהול של "+(t.dataset.n||"השחקן")+"?"))return;run("api_admin_role_set",[t.dataset.id,"",[]],"ההרשאות הוסרו");return;}
+  if(a==="plOpen"){const p=t.dataset.pid;S.apOpen=S.apOpen===p&&S.noteEdit!==p&&S.adminDel!==p?null:p;S.noteEdit=null;S.adminDel=null;if(document.activeElement&&document.activeElement.matches("#admin input,#admin textarea"))document.activeElement.blur();renderAdmin();return;}
+  if(a==="plFilt"){const on=t.getAttribute("aria-expanded")==="true";S.apFl=!on;if(on){S.apm=S.apf=false;S.aps="name";S.asel=new Set();}if(document.activeElement&&document.activeElement.matches("#admin input,#admin select"))document.activeElement.blur();renderAdmin();return;}
   if(a==="atab"){S.atab=t.dataset.t;renderAdmin();window.scrollTo(0,0);return;}
   if(a==="tool"){const id=t.dataset.id;if(S.aopen[id])delete S.aopen[id];else S.aopen[id]=1;renderAdmin();return;}
   if(a==="go"){const d=t.dataset;S.atab=d.s;if(d.f)S.amf=d.f;if(d.open)S.aopen[d.open]=1;S.ascroll=d.to||null;renderAdmin();if(!d.to)window.scrollTo(0,0);return;}
@@ -1687,7 +1720,7 @@ document.addEventListener("submit",async e=>{
   if(b)b.disabled=false;
 });
 function stepWrap(inp,id){return '<span class="stp"><button type="button" class="stb" data-st="1" data-for="'+id+'" aria-label="עוד שער">+</button>'+inp+'<button type="button" class="stb" data-st="-1" data-for="'+id+'" aria-label="שער פחות">−</button></span>';}
-document.addEventListener("click",e=>{const b=e.target.closest(".stb");if(!b)return;e.preventDefault();const n=document.getElementById(b.dataset.for);if(!n)return;const st=+b.dataset.st;const x=n.value===""?(st>0?1:0):Math.max(0,Math.min(20,+n.value+st));n.value=String(x);n.dispatchEvent(new Event("input",{bubbles:true}));});
+document.addEventListener("click",e=>{const b=e.target.closest(".stb,.ad-st");if(!b)return;e.preventDefault();const n=document.getElementById(b.dataset.for);if(!n)return;const st=+b.dataset.st;const x=n.value===""?(st>0?1:0):Math.max(0,Math.min(20,+n.value+st));n.value=String(x);n.dispatchEvent(new Event("input",{bubbles:true}));});
 function cdText(k){
   let s=Math.max(0,Math.floor((k-now())/1000));if(!s)return "ננעל עכשיו";
   const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60,p=x=>String(x).padStart(2,"0");
@@ -1833,7 +1866,7 @@ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",e=
 function inactiveHtml(){
   const X=S.aex;if(!X)return "";
   const inv=X.invite;
-  return '<div class="card"><div><h2>מי נעלם</h2><p>לא נכנסו יותר מ־10 ימים</p></div>'+(X.inactive.length?X.inactive.map(p=>{const msg="היי "+p.name+"! מתגעגעים אליך בניחושי הצמרת ⚽ יש משחקים שמחכים לניחוש שלך: "+inv;return '<div class="arow"><span class="names2">'+esc(p.name)+'<small class="meta2">'+(p.last?"נכנס לאחרונה "+ago(p.last):"עוד לא נכנס")+'</small></span><a class="btn ghost small" target="_blank" rel="noopener" href="https:'+'/'+'/wa.me/?text='+encodeURIComponent(msg)+'">וואטסאפ</a></div>';}).join(""):'<p>כולם פעילים ✓</p>')+'</div>';
+  return '<div class="card"><div><h2>מי נעלם</h2><p>לא נכנסו יותר מ־10 ימים</p></div>'+(X.inactive.length?X.inactive.map(p=>{const msg="היי "+p.name+"! מתגעגעים אליך בניחושי הצמרת ⚽ יש משחקים שמחכים לניחוש שלך: "+inv;return '<div class="arow"><span class="names2">'+esc(p.name)+'<small class="meta2">'+(p.last?"נכנס לאחרונה "+ago(p.last):"עוד לא נכנס")+'</small></span><a class="btn ghost small" target="_blank" rel="noopener" href="https:'+'/'+'/wa.me/?text='+encodeURIComponent(msg)+'">וואטסאפ</a></div>';}).join(""):'<p>כולם פעילים</p>')+'</div>';
 }
 function inviteHtml(){
   const X=S.aex;if(!X)return "";
@@ -1842,7 +1875,7 @@ function inviteHtml(){
 }
 function adjustHtml(A){
   const X=S.aex;if(!X)return "";
-  return '<div class="card"><div><h2>תיקון נקודות</h2><p>הוספה או הורדה של נקודות לשחקן, עם סיבה. השחקן רואה את התיקון בפרופיל שלו.</p></div><form data-af="adjust"><div class="field"><label for="adjP">שחקן</label><select id="adjP">'+A.players.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("")+'</select></div><div class="row"><div class="field" style="flex:0 0 110px"><label for="adjN">נקודות</label><input id="adjN" inputmode="numeric" placeholder="למשל 3 או -2"></div><div class="field" style="flex:1 1 180px"><label for="adjR">סיבה</label><input id="adjR" maxlength="80" placeholder="למשל: פיצוי על תקלה באתר"></div></div><div class="row"><button class="btn" type="submit">שמירה</button></div></form>'+(X.adjust.length?'<h3 class="sub">תיקונים קיימים</h3>'+X.adjust.map(a=>'<div class="arow"><span class="names2">'+esc(a.name)+' · '+esc(a.reason)+'<small class="meta2">'+(a.time?ago(a.time):"")+'</small></span><span class="ctl"><b><bdi dir="ltr">'+(a.pts>0?"+":"")+a.pts+'</bdi></b><button class="btn ghost small" type="button" data-ax="adjdel" data-id="'+esc(a.id)+'">ביטול</button></span></div>').join(""):'')+'</div>';
+  return '<div class="card"><div><h2>תיקון נקודות</h2><p>הוספה או הורדה של נקודות לשחקן, עם סיבה. השחקן רואה את התיקון בפרופיל שלו.</p></div><form data-af="adjust"><div class="field"><label for="adjP">שחקן</label><select id="adjP">'+A.players.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("")+'</select></div><div class="row"><div class="field" style="flex:0 0 110px"><label for="adjN">נקודות</label><input id="adjN" inputmode="numeric" placeholder="3 או -2"></div><div class="field" style="flex:1 1 180px"><label for="adjR">סיבה</label><input id="adjR" maxlength="80" placeholder="למשל: פיצוי על תקלה באתר"></div></div><div class="row"><button class="btn" type="submit">שמירה</button></div></form>'+(X.adjust.length?'<h3 class="sub">תיקונים קיימים</h3>'+X.adjust.map(a=>'<div class="arow"><span class="names2">'+esc(a.name)+' · '+esc(a.reason)+'<small class="meta2">'+(a.time?ago(a.time):"")+'</small></span><span class="ctl"><b><bdi dir="ltr">'+(a.pts>0?"+":"")+a.pts+'</bdi></b><button class="btn ghost small" type="button" data-ax="adjdel" data-id="'+esc(a.id)+'">ביטול</button></span></div>').join(""):'')+'</div>';
 }
 function schedHtml(){
   const X=S.aex;if(!X||!X.sched.length)return "";
@@ -1851,7 +1884,7 @@ function schedHtml(){
 }
 function pushLogHtml(){
   const X=S.aex;if(!X)return "";
-  return '<div class="card"><div><h2>היסטוריית התראות</h2><p>כל ההתראות שיצאו, ולכמה מכשירים הן הגיעו</p></div>'+(X.pushLog.length?X.pushLog.map(l=>'<div class="arow"><span class="names2"><b>'+esc(l.title)+'</b>'+(l.text?' · '+esc(l.text):'')+'<small class="meta2">'+ago(l.t)+'</small></span><span class="pill">'+l.n+' 📱</span></div>').join(""):'<p>עוד לא נרשמו התראות.</p>')+'</div>';
+  return '<div class="card"><div><h2>היסטוריית התראות</h2><p>כל ההתראות שיצאו, ולכמה מכשירים הן הגיעו</p></div>'+(X.pushLog.length?X.pushLog.map(l=>'<div class="arow"><span class="names2"><b>'+esc(l.title)+'</b>'+(l.text?' · '+esc(l.text):'')+'<small class="meta2">'+ago(l.t)+'</small></span><span class="pill">'+l.n+'</span></div>').join(""):'<p>עוד לא נרשמו התראות.</p>')+'</div>';
 }
 function locksHtml(){
   const X=S.aex;if(!X)return "";
@@ -1868,21 +1901,21 @@ function pvpAdminHtml(){
   if(!isMain())return "";
   const P=S.apvp;
   if(!P){if(!S.apvpL){S.apvpL=1;call("api_admin_pvp",S.adminCode).then(r=>{S.apvp=r;S.apvpL=0;S.apvpErr="";if(S.tab==="admin")renderAdmin();},e=>{S.apvpL=0;S.apvpErr=errMsg(e);});}
-    return '<div class="card"><h2>⚔️ דו-קרב פנדלים</h2><p>'+(S.apvpErr?esc(S.apvpErr)+' <button class="btn ghost small" type="button" data-ax="pvpreload">נסו שוב</button>':'טוען…')+'</p></div>';}
+    return '<div class="card"><h2>דו-קרב פנדלים</h2><p>'+(S.apvpErr?esc(S.apvpErr)+' <button class="btn ghost small" type="button" data-ax="pvpreload">נסו שוב</button>':'טוען…')+'</p></div>';}
   const C=P.cfg,ST={INVITED:"הזמנה",READY:"בחדר",ACTIVE:"במשחק",COMPLETED:"הסתיים",FORFEITED:"הפסד טכני",CANCELLED:"בוטל",EXPIRED:"פג",VOID:"נפסל"};
   const tm=s=>s?new Date(s).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"}):"";
   const num=(id,l,v,min,max)=>'<div class="field"><label for="'+id+'">'+l+'</label><input id="'+id+'" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" value="'+v+'" style="width:90px"></div>';
   const open=P.open.filter(x=>x.open),done=P.open.filter(x=>!x.open);
-  return '<div class="card"><div class="summary"><h2>⚔️ דו-קרב פנדלים</h2><button type="button" class="btn ghost small" data-ax="pvpreload">רענון</button></div><p>דו-קרב חי בין שני משתתפים. לא משפיע על ניקוד הניחושים. במצב בדיקה רק מנהלים משחקים, והמשחקים לא נספרים לדירוג.</p>'+
+  return '<div class="card"><div class="summary"><h2>דו-קרב פנדלים</h2><button type="button" class="btn ghost small" data-ax="pvpreload">רענון</button></div><p>דו-קרב חי בין שני משתתפים. לא משפיע על ניקוד הניחושים. במצב בדיקה רק מנהלים משחקים, והמשחקים לא נספרים לדירוג.</p>'+
     '<div class="row"><select id="apvpMode">'+[["off","כבוי"],["admins","רק מנהלים (בדיקה)"],["on","פתוח לכל המשתתפים"]].map(o=>'<option value="'+o[0]+'"'+(P.mode===o[0]?" selected":"")+'>'+o[1]+'</option>').join("")+'</select><button class="btn" type="button" data-ax="pvpmode">שמירה</button></div>'+
     '<p class="muted2">כיבוי = השבתת חירום: כל הדו-קרבות הפתוחים מתבטלים מיד, בלי השפעה על הדירוג.</p>'+
     '<div class="row" style="flex-wrap:wrap;gap:8px">'+num("apvC","שניות לבחירה",C.choiceMs/1000,10,60)+num("apvI","שניות להזמנה",C.inviteMs/1000,30,300)+num("apvS","חריגות מותרות",C.strikes,0,5)+num("apvM","משחקים במקביל",C.maxActive,1,30)+'<button class="btn" type="button" data-ax="pvpcfg" style="align-self:flex-end">שמירת הגדרות</button></div>'+
-    '<p class="muted2">בדיקה עצמית של המנוע: '+(P.selfTest&&P.selfTest.ok?'✅ תקין':'❌ '+esc(JSON.stringify(P.selfTest)))+' · נפח אחסון זמני: '+P.propsKB+'KB מתוך 500KB · אינדקס: '+(P.idxB||0)+' בייט מתוך 9KB</p></div>'+
-    ((P.metrics||[]).length?'<div class="card"><h2>⏱️ מדדי שרת (שעה אחרונה)</h2><p class="muted2">זמני תגובה אמיתיים מ-Apps Script לכל פעולת דו-קרב. בדיקות מצב ותיבת דואר נדגמות 1 מ-4, ולכן המספרים שלהן הערכה.</p><div style="overflow-x:auto"><table style="width:100%;font-size:13px;border-collapse:collapse"><tr><th style="text-align:right">פעולה</th><th>קריאות</th><th>ממוצע ms</th><th>מקס ms</th><th>מעל 2ש׳</th><th>שגיאות</th><th>עמוס</th></tr>'+P.metrics.map(x=>'<tr><td>'+esc(x.fn)+'</td><td style="text-align:center">'+x.n+'</td><td style="text-align:center">'+x.avg+'</td><td style="text-align:center">'+x.max+'</td><td style="text-align:center">'+x.slow+'</td><td style="text-align:center">'+x.err+'</td><td style="text-align:center">'+x.busy+'</td></tr>').join("")+'</table></div></div>':'')+
-    '<div class="card"><h2>משחקים פתוחים ('+open.length+')</h2>'+(open.length?open.map(x=>'<div class="arow"><span class="names2"><b>'+esc(x.a)+' – '+esc(x.b)+'</b> · '+ST[x.st]+(x.st==="ACTIVE"?' · <bdi>'+x.sa+':'+x.sb+'</bdi> · בעיטה '+x.n:'')+(x.test?' · 🧪':'')+'<br><small>נוצר '+tm(x.t)+(x.dl?' · דדליין '+tm(x.dl):'')+'</small></span><button class="btn ghost small" type="button" data-ax="pvpcancel" data-id="'+esc(x.id)+'">ביטול</button></div>').join(""):'<p>אין כרגע.</p>')+
-    (done.length?'<p class="muted2">הסתיימו לאחרונה: '+done.slice(0,8).map(x=>esc(x.a)+'–'+esc(x.b)+' ('+ST[x.st]+(x.fin?'':' · ⏳ שמירה')+')').join(" · ")+'</p>':'')+'</div>'+
-    '<div class="card"><h2>היסטוריה אחרונה</h2>'+(P.hist.length?P.hist.map(x=>'<div class="arow"><span class="names2"><b>'+esc(x.a)+' <bdi>'+x.sa+':'+x.sb+'</bdi> '+esc(x.b)+'</b> · '+(ST[x.st]||x.st)+(x.w?' · ניצח: '+esc(x.w):'')+(x.test?' · 🧪':x.rated?'':' · לא מדורג')+'<br><small>'+(x.at?new Date(x.at).toLocaleString("he-IL"):"")+(x.why&&x.st==="VOID"?' · '+esc(x.why):'')+'</small></span>'+(x.st!=="VOID"&&!x.test?'<button class="btn ghost small" type="button" data-ax="pvpcancel" data-id="'+esc(x.id)+'">פסילה</button>':'')+'</div>').join(""):'<p>עוד אין משחקים.</p>')+'<p class="muted2">פסילה מבטלת את ההשפעה של המשחק על הדירוג ונרשמת ביומן הניהול. התוצאה עצמה לא נמחקת.</p></div>'+
-    (P.errs.length?'<div class="card"><h2>⚠️ תקלות אחרונות</h2>'+P.errs.slice(0,10).map(e=>'<p class="muted2">'+new Date(e.t).toLocaleString("he-IL")+' · '+esc(e.w)+': '+esc(e.e)+'</p>').join("")+'</div>':'');
+    '<p class="muted2">בדיקה עצמית של המנוע: '+(P.selfTest&&P.selfTest.ok?'תקין':'תקלה: '+esc(JSON.stringify(P.selfTest)))+' · נפח אחסון זמני: '+P.propsKB+'KB מתוך 500KB · אינדקס: '+(P.idxB||0)+' בייט מתוך 9KB</p></div>'+
+    ((P.metrics||[]).length?'<div class="card"><h2>מדדי שרת (שעה אחרונה)</h2><p class="muted2">זמני תגובה אמיתיים מ-Apps Script לכל פעולת דו-קרב. בדיקות מצב ותיבת דואר נדגמות 1 מ-4, ולכן המספרים שלהן הערכה.</p><div style="overflow-x:auto"><table style="width:100%;font-size:13px;border-collapse:collapse"><tr><th style="text-align:right">פעולה</th><th>קריאות</th><th>ממוצע ms</th><th>מקס ms</th><th>מעל 2ש׳</th><th>שגיאות</th><th>עמוס</th></tr>'+P.metrics.map(x=>'<tr><td>'+esc(x.fn)+'</td><td style="text-align:center">'+x.n+'</td><td style="text-align:center">'+x.avg+'</td><td style="text-align:center">'+x.max+'</td><td style="text-align:center">'+x.slow+'</td><td style="text-align:center">'+x.err+'</td><td style="text-align:center">'+x.busy+'</td></tr>').join("")+'</table></div></div>':'')+
+    '<div class="card"><h2>משחקים פתוחים ('+open.length+')</h2>'+(open.length?open.map(x=>'<div class="arow"><span class="names2"><b>'+esc(x.a)+' – '+esc(x.b)+'</b> · '+ST[x.st]+(x.st==="ACTIVE"?' · <bdi>'+x.sa+':'+x.sb+'</bdi> · בעיטה '+x.n:'')+(x.test?' · בדיקה':'')+'<br><small>נוצר '+tm(x.t)+(x.dl?' · דדליין '+tm(x.dl):'')+'</small></span><button class="btn ghost small" type="button" data-ax="pvpcancel" data-id="'+esc(x.id)+'">ביטול</button></div>').join(""):'<p>אין כרגע.</p>')+
+    (done.length?'<p class="muted2">הסתיימו לאחרונה: '+done.slice(0,8).map(x=>esc(x.a)+'–'+esc(x.b)+' ('+ST[x.st]+(x.fin?'':' · נשמר עכשיו')+')').join(" · ")+'</p>':'')+'</div>'+
+    '<div class="card"><h2>היסטוריה אחרונה</h2>'+(P.hist.length?P.hist.map(x=>'<div class="arow"><span class="names2"><b>'+esc(x.a)+' <bdi>'+x.sa+':'+x.sb+'</bdi> '+esc(x.b)+'</b> · '+(ST[x.st]||x.st)+(x.w?' · ניצח: '+esc(x.w):'')+(x.test?' · בדיקה':x.rated?'':' · לא מדורג')+'<br><small>'+(x.at?new Date(x.at).toLocaleString("he-IL"):"")+(x.why&&x.st==="VOID"?' · '+esc(x.why):'')+'</small></span>'+(x.st!=="VOID"&&!x.test?'<button class="btn ghost small" type="button" data-ax="pvpcancel" data-id="'+esc(x.id)+'">פסילה</button>':'')+'</div>').join(""):'<p>עוד אין משחקים.</p>')+'<p class="muted2">פסילה מבטלת את ההשפעה של המשחק על הדירוג ונרשמת ביומן הניהול. התוצאה עצמה לא נמחקת.</p></div>'+
+    (P.errs.length?'<div class="card"><h2>תקלות אחרונות</h2>'+P.errs.slice(0,10).map(e=>'<p class="muted2">'+new Date(e.t).toLocaleString("he-IL")+' · '+esc(e.w)+': '+esc(e.e)+'</p>').join("")+'</div>':'');
 }
 
 function myStand(){const d=S.data;return (d&&d.me&&d.standings.find(x=>x.me))||null;}
@@ -2065,7 +2098,6 @@ function renderSearchRes(q){
   el.innerHTML=h||'<p class="muted2">לא נמצא כלום.</p>';
 }
  
-function storyCardHtml(){const lr=lastDoneRound();if(!lr||!S.data.me||lsGet("ucl-story")===lr)return "";return '<div class="card stc" data-x="story"><div class="summary"><h2>📖 סיפור המחזור מוכן</h2><span class="pill">'+esc(ROUND_LABEL[lr]||lr)+'</span></div><p>מי ניצח, הניחוש הכי טוב, ההפתעה והפספוס של המחזור. לחצו לצפייה.</p></div>';}
 function storyData(r){
   const d=S.data,ms=d.matches.filter(m=>m.round===r&&m.final&&m.all&&m.all.length),rows=roundRows(r);
   const sg=v=>v>0?1:v<0?-1:0,ex=(x,m)=>+x.h===+m.hg&&+x.a===+m.ag,dir=(x,m)=>sg(x.h-x.a)===sg(m.hg-m.ag);
@@ -2086,41 +2118,6 @@ function moves(r){
   const up=l.filter(x=>x.dv>0).sort((a,b)=>b.dv-a.dv)[0]||null,down=l.filter(x=>x.dv<0).sort((a,b)=>a.dv-b.dv)[0]||null;
   return up||down?{up:up,down:down}:null;
 }
-function scoreTxt(m,h,a){return esc(m.home)+' '+h+' – '+a+' '+esc(m.away);}
-function storySlides(D){
-  const L=esc(ROUND_LABEL[D.r]||D.r),S1=[];const nP=D.ms.reduce((s,m)=>s+m.all.length,0);
-  S1.push({bg:"linear-gradient(160deg,#5B3DF5,#2E5BFF)",html:'<div class="se">📖</div><div class="sl">סיפור המחזור</div><div class="sh">'+L+'</div><div class="sp">'+D.ms.length+' משחקים · '+nP+' ניחושים</div>'});
-  if(D.win.length)S1.push({bg:"linear-gradient(160deg,#F7B500,#FF7A00)",html:'<div class="se">👑</div><div class="sl">'+(D.win.length>1?'מלכי המחזור':'מלך המחזור')+'</div><div class="sh">'+D.win.map(x=>esc(x.name)).join(" ו")+'</div><div class="sbig">'+D.win[0].pts+' נק׳</div><div class="sp">'+(D.win[0].ex?(D.win[0].ex===1?'בול אחד':D.win[0].ex+' בולים'):'')+'</div>'});
-  if(D.best)S1.push({bg:"linear-gradient(160deg,#0E9F6E,#0B6E4F)",html:'<div class="se">🎯</div><div class="sl">הניחוש של המחזור</div><div class="sh">'+D.best.who.map(esc).join(", ")+'</div><div class="sp"><bdi>'+scoreTxt(D.best.m,D.best.m.hg,D.best.m.ag)+'</bdi></div><div class="sp">'+(D.best.n===1?'היחיד שקלע לתוצאה המדויקת':'רק '+D.best.n+' מתוך '+D.best.tot+' קלעו לתוצאה המדויקת')+'</div>'});
-  if(D.sur&&D.sur.sh<0.5)S1.push({bg:"linear-gradient(160deg,#FF3B5C,#B0174A)",html:'<div class="se">😱</div><div class="sl">ההפתעה של המחזור</div><div class="sh"><bdi>'+scoreTxt(D.sur.m,D.sur.m.hg,D.sur.m.ag)+'</bdi></div><div class="sp">'+(D.sur.sh===0?'אף אחד לא ניחש את הכיוון':'רק '+Math.round(D.sur.sh*100)+'% ניחשו נכון את הכיוון')+(D.sur.who.length?'<br>נגד הזרם וצדקו: '+D.sur.who.map(esc).join(", "):'')+'</div>'});
-  if(D.miss)S1.push({bg:"linear-gradient(160deg,#1D2B64,#0B1230)",html:'<div class="se">🙈</div><div class="sl">הפספוס הכי כואב</div><div class="sh">'+esc(D.miss.x.name)+'</div><div class="sp">ניחש <bdi>'+scoreTxt(D.miss.m,D.miss.x.h,D.miss.x.a)+'</bdi></div><div class="sp">בפועל: <bdi>'+D.miss.m.hg+' – '+D.miss.m.ag+'</bdi></div>'});
-  if(D.mv)S1.push({bg:"linear-gradient(160deg,#7C3AED,#C026D3)",html:'<div class="se">📈</div><div class="sl">תזוזות בטבלה</div>'+(D.mv.up?'<div class="sh">'+esc(D.mv.up.name)+'</div><div class="sp">⬆️ טיפס '+D.mv.up.dv+' '+(D.mv.up.dv===1?'מקום':'מקומות')+': מ-'+D.mv.up.from+' ל-'+D.mv.up.to+'</div>':'')+(D.mv.down?'<div class="sp" style="margin-top:18px"><b>'+esc(D.mv.down.name)+'</b></div><div class="sp">⬇️ ירד '+(-D.mv.down.dv)+' '+(D.mv.down.dv===-1?'מקום':'מקומות')+': מ-'+D.mv.down.from+' ל-'+D.mv.down.to+'</div>':'')+'<div class="sp" style="opacity:.75;font-size:13px">לפי נקודות הניחושים</div>'});
-  if(D.me)S1.push({bg:"linear-gradient(160deg,#00B3FF,#2E5BFF)",html:'<div class="se">🙋</div><div class="sl">ואתה?</div><div class="sbig">'+D.me.pts+' נק׳</div><div class="sp">מקום '+D.me.rank+' במחזור'+(D.me.ex?' · '+(D.me.ex===1?'בול אחד':D.me.ex+' בולים'):'')+'</div>'});
-  const top=S.data.standings.slice(0,3);
-  if(top.length)S1.push({bg:"linear-gradient(160deg,#111827,#374151)",html:'<div class="se">🏆</div><div class="sl">הטבלה הכללית עכשיו</div>'+top.map((x,i)=>'<div class="sp" style="font-size:22px"><b>'+["🥇","🥈","🥉"][i]+' '+esc(x.name)+'</b> · '+x.pts+' נק׳</div>').join("")});
-  return S1;
-}
-function openStory(r){r=r||lastDoneRound();if(!r)return;closeSheet();const D=storyData(r);S.story={D:D,i:0,slides:storySlides(D)};lsSet("ucl-story",r);let d=$("#story");if(!d){d=document.createElement("div");d.className="story";d.id="story";d.setAttribute("role","dialog");d.setAttribute("aria-label","סיפור המחזור");document.body.appendChild(d);}document.body.classList.add("noscroll");renderStory();}
-function renderStory(){
-  const d=$("#story");if(!d||!S.story)return;const st=S.story,s=st.slides[st.i],last=st.i===st.slides.length-1;
-  d.style.background=s.bg;
-  d.innerHTML='<div class="sbars">'+st.slides.map((x,j)=>'<i class="'+(j<st.i?"done":j===st.i?"cur":"")+'"><b></b></i>').join("")+'</div><button type="button" class="sx" data-x="storyX" aria-label="סגירה">✕</button><div class="sbody">'+s.html+'</div><div class="snav"><span data-x="storyPrev"></span><span data-x="storyNext"></span></div>'+(last?'<div class="sfoot"><button type="button" class="btn" data-x="storyShare">שיתוף בוואטסאפ</button><button type="button" class="btn ghost" data-x="storyX">סגירה</button></div>':'');
-  clearTimeout(S.storyT);if(!last)S.storyT=setTimeout(()=>storyGo(1),6000);
-}
-function storyGo(k){const st=S.story;if(!st)return;const j=st.i+k;if(j<0||j>=st.slides.length)return;st.i=j;renderStory();}
-function closeStory(){clearTimeout(S.storyT);const d=$("#story");if(d)d.remove();if(S.story){S.story=null;document.body.classList.remove("noscroll");if(S.tab==="games")renderGames();}}
-function shareStory(){
-  const D=S.story&&S.story.D;if(!D)return;const L=ROUND_LABEL[D.r]||D.r;const t=[];
-  t.push("📖 סיפור המחזור – "+L+" | ניחושי הצמרת");
-  if(D.win.length)t.push("👑 "+(D.win.length>1?"מלכי המחזור":"מלך המחזור")+": "+D.win.map(x=>x.name).join(" ו")+" ("+D.win[0].pts+" נק׳)");
-  if(D.mv&&D.mv.up)t.push("📈 המטפס של המחזור: "+D.mv.up.name+" (מקום "+D.mv.up.from+" ← "+D.mv.up.to+")");
-  if(D.best)t.push("🎯 הניחוש של המחזור: "+D.best.who.join(", ")+" – "+D.best.m.home+" "+D.best.m.hg+"–"+D.best.m.ag+" "+D.best.m.away);
-  if(D.sur&&D.sur.sh<0.5)t.push("😱 ההפתעה: "+D.sur.m.home+" "+D.sur.m.hg+"–"+D.sur.m.ag+" "+D.sur.m.away+" (רק "+Math.round(D.sur.sh*100)+"% צדקו בכיוון)");
-  if(D.miss)t.push("🙈 הפספוס: "+D.miss.x.name+" ניחש "+D.miss.x.h+"–"+D.miss.x.a+" ב"+D.miss.m.home+" – "+D.miss.m.away);
-  t.push("https:"+"/"+"/michael41002-art.github.io/ucl/");
-  const txt=t.join("\n");
-  if(navigator.share){navigator.share({text:txt}).catch(()=>{});}else{window.open("https:"+"/"+"/wa.me/?text="+encodeURIComponent(txt),"_blank");}
-}
  
 function isMain(){const me=S.data&&S.data.me;return !!(me&&me.role==="main");}
 function can(p){const me=S.data&&S.data.me;return !!(me&&(me.role==="main"||(me.perms||[]).indexOf(p)>=0));}
@@ -2130,7 +2127,7 @@ function coAdminHtml(A){
   const X=S.aex;if(!X||!isMain())return "";
   const pn=p=>(PERMS.find(x=>x[0]===p)||[p,p])[1],D=X.roleDefs||{};
   const rl=c=>c.role&&D[c.role]?D[c.role].he:"הרשאות מותאמות";
-  let h='<div class="card"><div><h2>הרשאות ותפקידים</h2><p>אתה המנהל הראשי ויש לך שליטה מלאה. לחברים אפשר לתת תפקיד, וכל תפקיד כולל רק את הפעולות שמוגדרות לו. ההרשאות נבדקות בשרת בכל פעולה. הסרת שחקנים, תיקוני נקודות והגדרות התחרות נשארים רק אצלך.</p></div>';
+  let h='<div class="card"><div><h2>הרשאות ותפקידים</h2><p>המנהל הראשי שולט בהכול. לחברים אפשר לתת תפקיד, וכל תפקיד כולל רק את הפעולות שמוגדרות לו. ההרשאות נבדקות בשרת בכל פעולה. הסרת שחקנים, תיקוני נקודות והגדרות התחרות נשארים רק אצלך.</p></div>';
   h+=X.coAdmins.length?X.coAdmins.map(c=>'<div class="arow"><span class="names2"><b>'+esc(c.name)+'</b> <span class="tag">'+esc(rl(c))+'</span><small class="meta2">'+c.perms.map(pn).join(" · ")+'</small></span><button class="btn ghost small" type="button" data-ax="roleDel" data-id="'+esc(c.id)+'" data-n="'+esc(c.name)+'">הסרה</button></div>').join(""):'<p class="muted2">עוד אין עוזרים.</p>';
   const role=S.rlRole||"score";
   h+='<form data-af="role"><h3 class="sub">נתינת תפקיד</h3><div class="row"><div class="field" style="flex:1 1 150px"><label for="rlId">שחקן</label><select id="rlId">'+A.players.filter(p=>!p.main&&!(S.data.me&&p.id===S.data.me.id)).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("")+'</select></div><div class="field" style="flex:1 1 150px"><label for="rlRole">תפקיד</label><select id="rlRole">'+ROLE_ORDER.filter(k=>D[k]).map(k=>'<option value="'+k+'"'+(role===k?' selected':'')+'>'+esc(D[k].he)+'</option>').join("")+'<option value="custom"'+(role==="custom"?' selected':'')+'>הרשאות מותאמות</option></select></div></div><div class="perms" id="rlPerms"'+(role==="custom"?'':' hidden')+'>'+PERMS.map(p=>'<label class="chk"><input type="checkbox" name="rlP" value="'+p[0]+'"> '+p[1]+'</label>').join("")+'</div><p class="muted2" id="rlDesc">'+(role!=="custom"&&D[role]?'כולל: '+D[role].perms.map(pn).join(" · "):'בחרו בדיוק אילו פעולות מותרות')+'</p><div class="row"><button class="btn" type="submit">שמירה</button></div></form>';
@@ -2141,7 +2138,7 @@ function coAdminHtml(A){
 function engagementHtml(){
   const X=S.aex;if(!X||!X.engagement||!X.engagement.length)return "";
   const k0=X.engagement.findIndex(e=>e.pct>0),E=k0<0?[]:X.engagement.slice(k0);if(!E.length)return "";
-  return '<div class="card"><div><h2>📈 מעורבות</h2><p>לכל מחזור: כמה מהמשחקים נוחשו, כמה שחקנים השתתפו וכמה תזכורות יצאו</p></div><div class="eng">'+E.map(e=>'<div class="engr"><span class="engl">'+esc(ROUND_LABEL[e.r]||e.r)+'</span><span class="engb"><i style="width:'+Math.max(2,Math.min(100,e.pct))+'%" class="'+(e.pct>=80?"hi":e.pct>=50?"mid":"lo")+'"></i></span><b>'+e.pct+'%</b><small>'+e.active+'/'+e.players+' שחקנים'+(e.push?' · '+e.push+' 📱':'')+'</small></div>').join("")+'</div></div>';
+  return '<div class="card"><div><h2>מעורבות</h2><p>לכל מחזור: כמה מהמשחקים נוחשו, כמה שחקנים השתתפו וכמה תזכורות יצאו</p></div><div class="eng">'+E.map(e=>'<div class="engr"><span class="engl">'+esc(ROUND_LABEL[e.r]||e.r)+'</span><span class="engb"><i style="width:'+Math.max(2,Math.min(100,e.pct))+'%" class="'+(e.pct>=80?"hi":e.pct>=50?"mid":"lo")+'"></i></span><b>'+e.pct+'%</b><small>'+e.active+'/'+e.players+' שחקנים'+(e.push?' · '+e.push+' תזכורות':'')+'</small></div>').join("")+'</div></div>';
 }
 
  
@@ -2149,8 +2146,8 @@ function ilNow(){return localDT(new Date(now()).toISOString());}
 function periodAdminHtml(A){
   const qs=(A.questions||[]).filter(q=>/^[ms]/.test(q.round));
   const tf=s=>s?new Intl.DateTimeFormat("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jerusalem"}).format(new Date(s)):"";
-  const sec=(k,title,sub)=>{const l=qs.filter(q=>q.round.charAt(0)===k);return '<div class="card"><div class="summary"><h2>'+title+'</h2><button class="btn small" type="button" data-ax="qnew" data-k="'+k+'">+ שאלה חדשה</button></div><p>'+sub+'</p>'+(l.length?l.map(q=>{const st=q.answer?'✓ נפתרה: '+esc(q.answer.split("|").join(" או ")):(q.lock&&Date.parse(q.lock)<now()?'<span class="neg">ננעלה, מחכה לתשובה</span>':(q.from&&Date.parse(q.from)>now()?'תיפתח '+tf(q.from):'פתוחה עד '+tf(q.lock)));return '<div class="arow"><span class="names2"><b>'+esc(q.text)+'</b><small class="meta2">'+st+' · '+q.count+' ענו · '+q.pts+' נק׳</small></span><button class="btn ghost small" type="button" data-ax="qedit" data-id="'+esc(q.round)+'">'+(q.lock&&Date.parse(q.lock)<now()&&!q.answer?'קביעת תשובה':'עריכה')+'</button></div>';}).join(""):'<p class="muted2">עוד אין שאלות.</p>')+'</div>';};
-  let h=sec("m","🗓️ שאלות חודשיות","עולות בתחילת כל חודש ונוגעות לחודש הקרוב. אפשר לכתוב כמה שאלות לכל חודש, ומראש.")+sec("s","🏆 שאלות עונתיות","שאלות על כל העונה, כמו מי יירד ליגה או כמה שערים יבקיע הולאנד.");
+  const sec=(k,title,sub)=>{const l=qs.filter(q=>q.round.charAt(0)===k);return '<div class="card"><div class="summary"><h2>'+title+'</h2><button class="btn small" type="button" data-ax="qnew" data-k="'+k+'">+ שאלה חדשה</button></div><p>'+sub+'</p>'+(l.length?l.map(q=>{const st=q.answer?'נפתרה: '+esc(q.answer.split("|").join(" או ")):(q.lock&&Date.parse(q.lock)<now()?'<span class="neg">ננעלה, מחכה לתשובה</span>':(q.from&&Date.parse(q.from)>now()?'תיפתח '+tf(q.from):'פתוחה עד '+tf(q.lock)));return '<div class="arow"><span class="names2"><b>'+esc(q.text)+'</b><small class="meta2">'+st+' · '+q.count+' ענו · '+q.pts+' נק׳</small></span><button class="btn ghost small" type="button" data-ax="qedit" data-id="'+esc(q.round)+'">'+(q.lock&&Date.parse(q.lock)<now()&&!q.answer?'קביעת תשובה':'עריכה')+'</button></div>';}).join(""):'<p class="muted2">עוד אין שאלות.</p>')+'</div>';};
+  let h=sec("m","שאלות חודשיות","עולות בתחילת כל חודש ונוגעות לחודש הקרוב. אפשר לכתוב כמה שאלות לכל חודש, ומראש.")+sec("s","שאלות עונתיות","שאלות על כל העונה, כמו מי יירד ליגה או כמה שערים יבקיע הולאנד.");
   const ed=S.qEdit?qs.find(q=>q.round===S.qEdit):null;
   if(ed||S.qNew){
     const k=ed?ed.round.charAt(0):S.qNew,d=new Date(now()),nm=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+(d.getUTCDate()>3?1:0),1));
@@ -2167,33 +2164,14 @@ function periodAdminHtml(A){
   }
   return h;
 }
-function periodQHtml(){
-  const qs=(S.data.questions||[]).filter(q=>/^[ms]/.test(q.round));if(!qs.length)return "";
-  const open=q=>!q.locked;const sort=l=>l.slice().sort((a,b)=>(open(b)-open(a))||String(a.lockAt).localeCompare(String(b.lockAt)));
-  const m=sort(qs.filter(q=>q.kind==="m"||q.round.charAt(0)==="m")),s=sort(qs.filter(q=>q.kind==="s"||q.round.charAt(0)==="s"));
-  let h='<div class="pq">';
-  if(m.length)h+='<h2 class="pqh">🗓️ שאלות החודש</h2>'+m.map(q=>qHtml(q,"שאלת החודש")).join("");
-  if(s.length)h+='<h2 class="pqh">🏆 שאלות העונה</h2>'+s.map(q=>qHtml(q,"שאלת העונה")).join("");
-  return h+'</div>';
-}
-const _rbQ=renderBonus;renderBonus=function(){_rbQ.apply(this,arguments);const el=$("#bonus");if(!el||!S.data||el.querySelector(".pq"))return;const h=periodQHtml();if(h)el.insertAdjacentHTML("afterbegin",h);};
-function openRules(){
-  if(document.querySelector(".rulesov"))return;
-  const src=document.querySelector("#rules .card");
-  const d=document.createElement("div");d.className="newsov rulesov";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","חוקי המשחק");
-  d.innerHTML='<div class="newsbox rulesbox"><div class="rules">'+(src?src.innerHTML:"")+'</div><button class="btn" type="button" data-x="rulesX">סגירה</button></div>';
-  d.addEventListener("click",e=>{if(e.target===d)closeRules();});
-  document.body.appendChild(d);
-}
-function closeRules(){const d=document.querySelector(".rulesov");if(d)d.remove();}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeRules();closeSheet();closeStory();}});
 function closeNews(){const s=newsSeen();NEWS.items.forEach(x=>{if(s.indexOf(x[1])<0)s.push(x[1]);});lsSet("ucl-news-seen",JSON.stringify(s));lsSet("ucl-news",NEWS.v);const d=document.querySelector(".newsov");if(d)d.remove();if(S.newsStrip){S.newsStrip=null;if(S.data)renderGames();}}
 function bonusPending(){const d=S.data;if(!d||!d.me)return false;const b=d.bonus;return !!((d.questions||[]).some(q=>/^[ms]/.test(q.round)&&!q.locked&&q.mine==="")||(b&&now()<Date.parse(b.lockAt)&&!(b.mine&&bonusCats(b).every(l=>b.mine[l.key])))||natPending());}
 function natPending(){const d=S.data,b=d&&d.bonus,N=b&&b.nat;return !!(d&&d.me&&N&&N.tops.length&&now()<Date.parse(N.lockAt)&&!(b.mine&&b.mine.nat));}
 function bonusBanner(){
-  const d=S.data,b=d.bonus;
-  if(!d.me||now()>=Date.parse(b.lockAt)||(b.mine&&bonusCats(b).every(l=>b.mine[l.key])))return natPending()?'<div class="banner"><span>חדש: מי תזכה בליגת האומות? ניחוש נכון שווה '+b.pts+' נקודות</span><button class="btn" type="button" data-tab="bonus">לניחוש</button></div>':"";
-  return '<div class="banner"><span>עוד לא השלמת את ניחושי הבונוס של העונה (עד '+(b.pts*bonusCats(b).length)+' נקודות)</span><button class="btn" type="button" data-tab="bonus">לניחוש</button></div>';
+  const d=S.data,b=d.bonus,row=(t,s)=>'<div class="sn-card sn-due">'+moreRow('data-tab="bonus"',t,s,"לבחור")+'</div>';
+  if(!d.me||now()>=Date.parse(b.lockAt)||(b.mine&&bonusCats(b).every(l=>b.mine[l.key])))return natPending()?row("מי תזכה בליגת האומות?",ptsTxt(b.pts)+" לניחוש נכון"):"";
+  return row("בונוס העונה עוד לא מלא","עד "+ptsTxt(b.pts*bonusCats(b).length)+", אלופות ומלכי שערים");
 }
 function weekSwitchHtml(ms){
   const rs=rounds(),i=rs.indexOf(S.round),pv=rs[i-1],nx=rs[i+1];
@@ -2301,48 +2279,10 @@ function animateTable(){
   });
 }
 function bonusCats(b){return b.leagues.concat((b.scorers||[]).map(s=>({key:s.key,heb:"מלך השערים · "+s.heb})));}
-function bonusScorersHtml(b,mine){
-  const sc=b.scorers||[];if(!sc.length)return "";
-  return '<h3 class="bh">מלכי השערים</h3><p class="bnote">מי יסיים את העונה עם הכי הרבה שערים בכל מסגרת? בוחרים מתוך מלכי השערים הנוכחיים. כל ניחוש נכון שווה '+(b.spts||b.pts)+' נקודות.</p>'+sc.map(s=>{const cur=mine[s.key]||"",has=s.list.some(p=>p.name===cur);return '<div class="field"><label for="bs-'+s.key+'">'+esc(s.heb)+'</label><select id="bs-'+s.key+'"><option value="">בחרו שחקן</option>'+(cur&&!has?'<option value="'+esc(cur)+'" selected>'+esc((b.mineHe&&b.mineHe[s.key])||cur)+'</option>':'')+s.list.map(p=>'<option value="'+esc(p.name)+'"'+(p.name===cur?" selected":"")+'>'+esc((p.heb||p.name)+" · "+p.goals+" שערים")+'</option>').join("")+'</select></div>';}).join("");
-}
 function bonusTeams(k){
   const lg=S.league&&S.league.leagues&&S.league.leagues.find(x=>x.key===k);
   if(lg&&lg.table&&lg.table.length)return lg.table.map(t=>({en:t.en,heb:t.team}));
   return (S.data&&S.data.bonus.tops&&S.data.bonus.tops[k])||[];
-}
-function renderBonus(){
-  const el=$("#bonus");if(!S.data)return;
-  const ae=document.activeElement;if(ae&&el.contains(ae)&&ae.matches("input,select"))return;
-  const d=S.data,b=d.bonus,lk=now()>=Date.parse(b.lockAt),mine=b.mine||{};
-  if(!lk&&d.me&&!S.league&&typeof loadLeagueData==="function")loadLeagueData();
-  let h='<div class="card"><div><h2>בונוס העונה</h2><p>'+(lk?"הבונוס ננעל. הנקודות ייכנסו לטבלה כשהליגות יסתיימו.":"מי תהיה האלופה בכל ליגה, מי תזכה בליגת האלופות ומי יהיה מלך השערים. כל ניחוש נכון שווה "+b.pts+" נקודות. אפשר לשנות עד "+fFull.format(new Date(Date.parse(b.lockAt)))+".")+'</p></div>';
-  if(!lk&&d.me){
-    h+='<form data-form="bonus2" class="bq"><h3 class="bh">אלופות</h3>'+b.leagues.map(l=>{const list=bonusTeams(l.key),cur=mine[l.key]||"",has=list.some(t=>t.en===cur);return '<div class="field"><label for="bl-'+l.key+'">'+esc(l.heb)+'</label><select id="bl-'+l.key+'"><option value="">בחרו קבוצה</option>'+(cur&&!has?'<option value="'+esc(cur)+'" selected>'+esc(cur)+'</option>':'')+list.map(t=>'<option value="'+esc(t.en)+'"'+(t.en===cur?" selected":"")+'>'+esc(t.heb)+'</option>').join("")+'</select></div>';}).join("")+bonusScorersHtml(b,mine)+'<div class="row"><button class="btn" type="submit">שמירה</button><span class="save ok" id="bonusSt">'+(b.mine?"נשמר ✓":"")+'</span></div></form>';
-  }else if(!lk)h+='<p>היכנסו בלשונית "משחקים" כדי לנחש את האלופות.</p>';
-  if(!lk)h+='<p>'+b.count+' מתוך '+d.players.length+' ניחשו.</p>';
-  else{
-    const ans=bonusCats(b).filter(l=>b.answers[l.key]);
-    if(ans.length)h+='<p>'+ans.map(l=>esc(l.heb)+': <b>'+esc(b.answers[l.key])+'</b>').join(" · ")+'</p>';
-    const list=(b.all||[]).slice().sort((x,y)=>x.name.localeCompare(y.name,"he"));
-    h+='<ul class="blist">'+list.map(x=>'<li class="'+(x.me?"me-row":"")+'" data-x="prof" data-n="'+esc(x.name)+'"><span>'+esc(x.name)+'</span><span class="picks">'+bonusCats(b).map(l=>'<span><em>'+esc(l.heb)+'</em>'+(x.picks[l.key]?esc(x.picks[l.key]):"—")+' '+ptsBadge(x.per&&x.per[l.key]!=null?x.per[l.key]:null)+'</span>').join("")+'</span></li>').join("")+'</ul>';
-  }
-  el.innerHTML=natBonusHtml()+h+'</div>';
-}
-
-function natBonusHtml(){
-  const d=S.data,b=d.bonus,N=b.nat;if(!N)return "";
-  const nl=now()>=Date.parse(N.lockAt),cur=(b.mine||{}).nat||"";
-  let h='<div class="card"><div><h2>בונוס נבחרות</h2><p>'+(nl?"הבונוס של הנבחרות ננעל.":"מי תזכה בליגת האומות? ניחוש נכון שווה "+b.pts+" נקודות. אפשר לשנות עד "+fFull.format(new Date(Date.parse(N.lockAt)))+".")+'</p></div>';
-  if(!nl&&d.me){
-    const has=N.tops.some(t=>t.en===cur);
-    h+='<form data-form="bonusNat" class="bq"><div class="field"><label for="bl-nat">'+esc(N.heb)+'</label><select id="bl-nat"><option value="">בחרו נבחרת</option>'+(cur&&!has?'<option value="'+esc(cur)+'" selected>'+esc(cur)+'</option>':'')+N.tops.map(t=>'<option value="'+esc(t.en)+'"'+(t.en===cur?" selected":"")+'>'+esc(t.heb)+'</option>').join("")+'</select></div><div class="row"><button class="btn" type="submit">שמירה</button><span class="save ok" id="natSt">'+(cur?"נשמר ✓":"")+'</span></div></form>';
-  }else if(!nl)h+='<p>היכנסו בלשונית "משחקים" כדי לנחש.</p>';
-  else{
-    if(N.answer)h+='<p>'+esc(N.heb)+': <b>'+esc(N.answer)+'</b></p>';
-    const list=(b.all||[]).filter(x=>x.picks&&x.picks.nat).sort((x,y)=>x.name.localeCompare(y.name,"he"));
-    if(list.length)h+='<ul class="blist">'+list.map(x=>'<li class="'+(x.me?"me-row":"")+'" data-x="prof" data-n="'+esc(x.name)+'"><span>'+esc(x.name)+'</span><span class="picks"><span>'+esc(x.picks.nat)+' '+ptsBadge(x.per&&x.per.nat!=null?x.per.nat:null)+'</span></span></li>').join("")+'</ul>';
-  }
-  return h+'</div>';
 }
 function renderAll(){
   
@@ -2548,9 +2488,30 @@ function admSecOk(s){return ({now:true,games:can("results")||can("questions"),pl
 S.aopen={};
 function admTool(id,title,fn,sub){
   const o=!!S.aopen[id];
-  return '<div class="amore-i'+(o?' on':'')+'"><button type="button" class="amore-h" data-ax="tool" data-id="'+id+'" aria-expanded="'+o+'"><span>'+title+(sub?' <small>'+sub+'</small>':'')+'</span><i aria-hidden="true">'+(o?'▾':'‹')+'</i></button>'+(o?'<div class="amore-b">'+(fn()||'<div class="card"><p>אין כאן כרגע מה להציג.</p></div>')+'</div>':'')+'</div>';
+  return '<div class="ad-tool'+(o?' on':'')+'"><button type="button" class="sn-row" data-ax="tool" data-id="'+id+'" aria-expanded="'+o+'"><span><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><em>'+(o?'לסגור':'לפתוח')+'</em></button>'+(o?'<div class="ad-in">'+(fn()||'<div class="card"><p>אין כאן כרגע מה להציג.</p></div>')+'</div>':'')+'</div>';
 }
-function admMore(items){items=items.filter(Boolean);return items.length?'<div class="amore"><h3 class="sub">עוד כלים</h3>'+items.join("")+'</div>':'';}
+function admMore(items,title){items=items.filter(Boolean);return items.length?'<section class="ad-more"><h3 class="bn-h">'+(title||'עוד כלים')+'</h3>'+items.join("")+'</section>':'';}
+
+S.admN=0;
+const admCtx=()=>[S.atab,S.amEdit||"",S.admN].join("|");
+function admKeep(el){
+  const o={};
+  el.querySelectorAll("[data-keep]").forEach(n=>{const ck=n.type==="checkbox",v=ck?n.checked:n.value,d=ck?n.defaultChecked:n.tagName==="SELECT"?([...n.options].find(x=>x.defaultSelected)||n.options[0]||{}).value:n.defaultValue;if(v!==d)o[n.id]=v;});
+  return {ctx:el.dataset.ctx,o:o};
+}
+function admRestore(el,K){
+  if(K.ctx!==admCtx())return;
+  Object.keys(K.o).forEach(id=>{const n=document.getElementById(id);if(n&&!n.disabled){if(n.type==="checkbox")n.checked=K.o[id];else n.value=K.o[id];}});
+  const t=$("#bcText");if(t)t.dispatchEvent(new Event("input",{bubbles:true})); 
+}
+const maintOn=()=>!!((S.sys&&S.sys.maint)||(S.data&&S.data.maint));
+
+document.addEventListener("click",e=>{const b=e.target.closest("#admin button[data-ax]"),a=document.activeElement;if(b&&a&&a!==b&&a.matches("#admin input,#admin select,#admin textarea"))a.blur();},true);
+
+function admKey(el){
+  const b=document.activeElement&&document.activeElement.closest("button");if(!b||!el.contains(b))return "";
+  return "button"+["ax","adm","t","id","mid","pid","act","sub","for","st","rc","r"].filter(k=>b.dataset[k]!=null).map(k=>"[data-"+k+'="'+CSS.escape(b.dataset[k])+'"]').join("");
+}
 function champsHtml(A){
   const sel=(id,label,list,cur)=>'<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'"><option value="">עוד לא ידוע</option>'+(cur&&!list.some(t=>t.en===cur)?'<option value="'+esc(cur)+'" selected>'+esc(cur)+'</option>':'')+list.map(t=>'<option value="'+esc(t.en)+'"'+(t.en===cur?" selected":"")+'>'+esc(t.heb)+'</option>').join("")+'</select></div>';
   const L=["eng","esp","ger","ita","isr","ucl"];
@@ -2561,41 +2522,48 @@ function renderAdmin(){
   const ae=document.activeElement;if(ae&&el.contains(ae)&&ae.matches("input,select,textarea"))return;
   if(!S.admin){el.innerHTML='<div class="empty"><strong>טוען…</strong></div>';return;}
   if(!S.data){el.innerHTML="";return;}
-  const A=S.admin,P=adminParts(),main=isMain();
+  const A=S.admin,P=adminParts(),main=isMain(),keep=admKeep(el),fkey=admKey(el);
   const secs=ASEC.filter(x=>admSecOk(x[0]));
   let at=ATAB_OLD[S.atab]||S.atab;if(!secs.some(x=>x[0]===at))at=secs[0][0];S.atab=at;
   const nTask=P?admTasks(P).length:0;
   let body;
   if(!P)body=adminLoadingHtml();
   else if(at==="now")body=nowHtml(P,A);
-  else if(at==="games")body=(can("results")?matchMgrHtml()+P.pickfor:"")+(can("questions")?P.nextq+qAdminHtml(A):"")+admMore([
-    can("questions")&&admTool("pq","שאלות חודשיות ועונתיות",()=>periodAdminHtml(A)),
-    main&&admTool("champs","אלופות ומלכי שערים",()=>champsHtml(A),"בסוף העונה"),
-    main&&admTool("locks","נעילת הבונוס",locksHtml),
-    main&&admTool("tops","קבוצות הצמרת",()=>topsHtml(A)),
-    main&&admTool("isr","ליגת העל",()=>isrHtml(A))]);
-  else if(at==="players")body=playersAdminHtml(A)+inviteHtml()+admMore([
-    admTool("gone","מי נעלם",inactiveHtml,S.aex&&S.aex.inactive?S.aex.inactive.length+" לא נכנסו 10 ימים":""),
-    main&&admTool("adjust","תיקון נקודות",()=>adjustHtml(A)),
-    main&&admTool("roles","הרשאות ותפקידים",()=>coAdminHtml(A)),
-    main&&admTool("eng","מעורבות לפי מחזור",engagementHtml)]);
-  else if(at==="msgs")body=(can("messages")?P.bcast+schedHtml():"")+(can("chat")?chatReportsHtml():"")+admMore([
-    can("messages")&&admTool("recap","סיכומי מחזור",recapAdminHtml),
-    can("messages")&&admTool("pushlog","היסטוריית התראות",pushLogHtml),
-    can("messages")&&admTool("ideas","רעיונות מהחברים",()=>feedbackHtml(A),(A.feedback||[]).length?String(A.feedback.length):""),
-    can("chat")&&admTool("mute","השתקה בצ'אט",chatMuteHtml),
-    can("chat")&&admTool("deleted","הודעות שנמחקו",chatDeletedHtml),
-    can("chat")&&admTool("words","מילים חסומות",chatWordsHtml)]);
-  else body=P.status+sysPart("top")+admMore([
-    admTool("integ","תקינות הנתונים",()=>sysPart("integ")),
-    admTool("trig","משימות אוטומטיות ומטמון",()=>sysPart("trig")),
-    admTool("sheets","הלשוניות בגיליון",()=>sysPart("sheets")),
-    admTool("exp","גיבוי ידני",()=>sysPart("exp")),
-    admTool("audit","יומן פעולות מלא",auditHtml),
-    admTool("rules","חוקי ניקוד וסימולציה",rulesHtml),
-    admTool("side","משחקי צד: בעיטה, מנג'ר, דו-קרב",()=>sideGamesHtml()+pvpAdminHtml())]);
-  if(!main)body='<div class="card"><p>אתה עוזר מנהל. ההרשאות שלך: '+(S.data.me.perms||[]).map(p=>(PERMS.find(x=>x[0]===p)||[p,p])[1]).join(", ")+'</p></div>'+body;
-  el.innerHTML='<div class="rounds atabs">'+secs.map(t=>'<button type="button" class="chip" data-ax="atab" data-t="'+t[0]+'" aria-pressed="'+(t[0]===at)+'">'+t[1]+(t[0]==="now"&&nTask?' <span class="acnt">'+nTask+'</span>':'')+'</button>').join("")+'</div>'+body+'<div class="aout"><button type="button" class="btn ghost small" data-adm="logout">יציאה מניהול</button></div>';
+  else if(at==="games")body=(can("results")?matchMgrHtml():"")+admMore([
+    can("results")&&admTool("pickfor","ניחוש בשם חבר",()=>P.pickfor,"למי ששלח לפני שריקת הפתיחה"),
+    can("results")&&admTool("addm","הוספת משחק",addMatchHtml,"משחק שלא הגיע לבד"),
+    can("questions")&&admTool("q","שאלת השבוע",()=>P.nextq+qAdminHtml(A),P.D.nextQ?"השאלה הבאה מוכנה":"השאלה הבאה עוד לא נוצרה"),
+    can("questions")&&admTool("pq","שאלות חודש ועונה",()=>periodAdminHtml(A),"כתיבה, עריכה וקביעת תשובה"),
+    main&&admTool("champs","אלופות ומלכי שערים",()=>champsHtml(A),"ממלאים בסוף העונה"),
+    main&&admTool("locks","נעילת הבונוס",locksHtml,"עד מתי אפשר לבחור"),
+    main&&admTool("tops","קבוצות הצמרת",()=>topsHtml(A),"אילו משחקים נכנסים"),
+    main&&admTool("isr","ליגת העל",()=>isrHtml(A),"מקור התוצאות")]);
+  else if(at==="players")body=playersAdminHtml(A)+admMore([
+    admTool("invite","הזמנת חבר",inviteHtml,"קישור או קוד לסריקה"),
+    admTool("gone","מי נעלם",inactiveHtml,S.aex&&S.aex.inactive?(S.aex.inactive.length?(S.aex.inactive.length===1?"אחד לא נכנס":S.aex.inactive.length+" לא נכנסו")+" יותר מ־10 ימים":"כולם פעילים"):""),
+    main&&admTool("adjust","תיקון נקודות",()=>adjustHtml(A),"עם סיבה שהשחקן רואה"),
+    main&&admTool("roles","הרשאות",()=>coAdminHtml(A),"מי עוזר בניהול"),
+    main&&admTool("eng","מעורבות לפי מחזור",engagementHtml,"כמה ניחשו בכל שבוע")]);
+  else if(at==="msgs")body=(can("messages")?P.bcast:"")+(can("chat")?chatReportsHtml():"")+admMore([
+    can("messages")&&admTool("sched","הודעות מתוזמנות",schedHtml,S.aex&&S.aex.sched?(S.aex.sched.length?(S.aex.sched.length===1?"הודעה אחת מחכה":S.aex.sched.length+" הודעות מחכות"):"אין כרגע"):""),
+    can("messages")&&admTool("recap","סיכומי מחזור",recapAdminHtml,"פרסום, עריכה וניסוח אחר"),
+    can("messages")&&admTool("pushlog","היסטוריית התראות",pushLogHtml,"מה נשלח ולכמה"),
+    can("messages")&&admTool("ideas","רעיונות מהחברים",()=>feedbackHtml(A),(A.feedback||[]).length===1?"רעיון אחד":(A.feedback||[]).length?A.feedback.length+" רעיונות":"עוד אין"),
+    can("chat")&&admTool("mute","השתקה בצ'אט",chatMuteHtml,"מי לא יכול לכתוב כרגע"),
+    can("chat")&&admTool("deleted","הודעות שנמחקו",chatDeletedHtml,"אפשר להחזיר"),
+    can("chat")&&admTool("words","מילים חסומות",chatWordsHtml,"הודעה עם מילה כזאת לא נשלחת")]);
+  else body=P.status+(maintOn()?sysPart("maint"):"")+admMore([
+    admTool("rules","חוקי ניקוד וסימולציה",rulesHtml,"מה היה קורה עם חוקים אחרים"),
+    admTool("integ","תקינות הנתונים",()=>S.sys?sysPart("top")+sysPart("integ"):sysPart("top"),"בדיקה של הגיליון"),
+    admTool("trig","משימות אוטומטיות ומטמון",()=>sysPart("trig"),"מה רץ ומתי"),
+    admTool("sheets","הלשוניות בגיליון",()=>sysPart("sheets"),"כמה שורות בכל אחת"),
+    !maintOn()&&admTool("maint","מצב תחזוקה",()=>sysPart("maint"),"עצירת ניחושים בזמן תיקון"),
+    admTool("exp","גיבוי ידני",()=>sysPart("exp"),"הורדת הנתונים"),
+    admTool("audit","יומן פעולות",auditHtml,"מי שינה מה ומתי"),
+    admTool("side","משחקי צד",()=>sideGamesHtml()+pvpAdminHtml(),"בעיטה, דו-קרב והמנג'ר")],"כלים");
+  el.innerHTML='<div class="sn-top bn-top"><button type="button" class="mn-x" data-adm="logout" aria-label="יציאה מהניהול">'+ICO("M9 5l7 7-7 7")+'</button><h2>ניהול</h2><span>רק למנהלים</span></div><div class="sn-seg ad-seg" role="group" aria-label="אזור בניהול">'+secs.map(t=>'<button type="button" data-ax="atab" data-t="'+t[0]+'" aria-pressed="'+(t[0]===at)+'">'+t[1]+(t[0]==="now"&&nTask?'<span class="acnt" aria-label="'+nTask+' לטיפול">'+nTask+'</span>':'')+'</button>').join("")+'</div><div class="ad-b">'+body+(main?'':'<p class="sn-note">ההרשאות שלך בניהול: '+(S.data.me.perms||[]).map(p=>(PERMS.find(x=>x[0]===p)||[p,p])[1]).join(", ")+'</p>')+'</div>';
+  el.dataset.ctx=admCtx();admRestore(el,keep);
+  if(fkey){const n=el.querySelector(fkey);if(n)n.focus({preventScroll:true});}
   applyPlayerFilter();applyAuditFilter();applyMatchFilter();
   if(S.ascroll){const t=document.getElementById(S.ascroll);S.ascroll=null;if(t)setTimeout(()=>t.scrollIntoView({behavior:"smooth",block:"start"}),30);}
 }
@@ -2828,7 +2796,7 @@ function lstatsGet(k){
 }
 function loadLstats(k){
   if(S.lstatsBusy[k])return;S.lstatsBusy[k]=true;
-  call("api_leaguestats",k).then(d=>{if(d&&d.cats&&d.cats.length){S.lstats[k]=d;devPut("ls-"+k,d);}else if(!S.lstats[k])S.lstats[k]={cats:[]};}).catch(()=>{if(!S.lstats[k])S.lstats[k]={cats:[]};}).then(()=>{S.lstatsAt[k]=Date.now();S.lstatsBusy[k]=false;if(S.tab==="league")renderLeague();});
+  call("api_leaguestats",k).then(d=>{if(d&&d.cats&&d.cats.length){S.lstats[k]=d;devPut("ls-"+k,d);}else if(!S.lstats[k])S.lstats[k]={cats:[]};}).catch(()=>{if(!S.lstats[k])S.lstats[k]={cats:[]};}).then(()=>{S.lstatsAt[k]=Date.now();S.lstatsBusy[k]=false;if(S.tab==="league")renderLeague();else if(S.tab==="bonus")renderBonus();});
 }
 function lstatsHtml(cur){
   if(!cur)return "";
@@ -2844,24 +2812,6 @@ function lstatsHtml(cur){
 const _setTab=setTab;setTab=function(t){_setTab(t);if(t==="league")loadLeague();if(t==="bonus"&&!S.league)loadLeagueData();};
 
  
-document.addEventListener("submit",async e=>{
-  const f=e.target;if(f.dataset.form!=="bonusNat")return;e.preventDefault();
-  const btn=f.querySelector("button[type=submit]"),st=$("#natSt"),s=$("#bl-nat"),v=s?s.value:"";
-  st.className="save";st.textContent="שומר…";btn.disabled=true;
-  try{await call("api_bonus_nat",S.token,v);S.data.bonus.mine=Object.assign({},S.data.bonus.mine||{},{nat:v});st.className="save ok";st.textContent="נשמר ✓";toast("הניחוש נשמר");if(document.activeElement)document.activeElement.blur();}
-  catch(x){st.className="save bad";st.textContent="לא נשמר";toast(errMsg(x));}
-  btn.disabled=false;
-});
-document.addEventListener("submit",async e=>{
-  const f=e.target;if(f.dataset.form!=="bonus2")return;e.preventDefault();
-  const btn=f.querySelector("button[type=submit]"),st=$("#bonusSt"),picks={};
-  S.data.bonus.leagues.forEach(l=>{const s=document.getElementById("bl-"+l.key);picks[l.key]=s?s.value:"";});
-  (S.data.bonus.scorers||[]).forEach(x=>{const i=document.getElementById("bs-"+x.key);picks[x.key]=i?i.value.trim():"";});
-  st.className="save";st.textContent="שומר…";btn.disabled=true;
-  try{await call("api_bonus",S.token,picks);S.data.bonus.mine=picks;st.className="save ok";st.textContent="נשמר ✓";toast("הניחושים נשמרו");if(document.activeElement)document.activeElement.blur();renderGames();}
-  catch(x){st.className="save bad";st.textContent="לא נשמר";toast(errMsg(x));}
-  btn.disabled=false;
-});
 S.topEdit=null;
 function topsHtml(A){
   const L=(S.league&&S.league.leagues)||[];
@@ -3001,7 +2951,7 @@ document.addEventListener("click",async e=>{
   else if(a==="storyX"){closeStory();}
   else if(a==="storyNext"){storyGo(1);}
   else if(a==="storyPrev"){storyGo(-1);}
-  else if(a==="storyShare"){shareStory();}
+  else if(a==="storyShare"){shareImg("story");}
   else if(a==="cal"){openCal();}
   else if(a==="calM"){calShift(+t.dataset.d);}
   else if(a==="calD"){S.calDay=t.dataset.k;renderCal();}
@@ -3012,7 +2962,6 @@ document.addEventListener("click",async e=>{
   else if(a==="goT"){const q=$("#sq");if(q){q.value=t.dataset.n;renderSearchRes(t.dataset.n);}}
   else if(a==="annX"){const b=S.data&&S.data.banner;if(b)lsSet("ucl-ann",b.id);renderAnn();}
   else if(a==="rulesOpen"){openRules();}
-  else if(a==="rulesX"){closeRules();}
   else if(a==="profBack"){if(S.prCame&&!S.prVs&&S.data&&S.data.me&&S.profile!==S.data.me.name){S.prVs=true;renderProfile();window.scrollTo(0,0);return;}setTab(S.prevTab&&S.prevTab!=="profile"?S.prevTab:"table");window.scrollTo(0,0);}
 });
 const _setTab2=setTab;setTab=function(t){_setTab2(t);if(t==="profile")renderProfile();};
@@ -3067,9 +3016,9 @@ const RC_ST_HE={none:"אין סיכום",draft:"לא מפורסם",published:"פ
 function recapCardHtml(){
   const r=S.data&&S.data.recap;if(!r||!r.body||!r.body.length)return "";
   const open=S.recapOpen===r.round,body=open?r.body:r.body.slice(0,1);
-  return '<div class="card rcard" id="recapCard"><div class="summary"><h2>📰 '+esc(r.title)+'</h2><span class="pill">'+esc(ROUND_LABEL[r.round]||r.round)+'</span></div>'+
+  return '<section class="sn-card sn-pad rcard" id="recapCard"><p class="q-top"><span>סיכום '+esc(ROUND_LABEL[r.round]||r.round)+'</span></p><h3>'+esc(r.title)+'</h3>'+
     body.map(p=>'<p class="rcp">'+esc(p)+'</p>').join("")+
-    (r.body.length>1?'<button type="button" class="linkbtn" data-rc="more" aria-expanded="'+open+'">'+(open?'פחות':'להמשך הסיכום')+'</button>':'')+'</div>';
+    (r.body.length>1?'<button type="button" class="linkbtn" data-rc="more" aria-expanded="'+open+'">'+(open?'פחות':'להמשך הסיכום')+'</button>':'')+'</section>';
 }
 function recapInject(){
   const el=$("#table");if(!el)return;
@@ -3089,8 +3038,8 @@ async function recapAdminLoad(){
 function recapAdminHtml(){
   if(!can("messages"))return "";
   const A=S.arc;
-  if(!A){if(!S.arcBusy)setTimeout(recapAdminLoad,0);return '<div class="card"><h2>📰 סיכומי מחזור</h2><p>טוען…</p></div>';}
-  let h='<div class="card rcad"><div><h2>📰 סיכומי מחזור</h2><p>כשכל משחקי המחזור מסתיימים, נכתב לבד סיכום קצר מהנתונים (מנצחים, בולים, ג׳וקרים, הפתעות ותזוזות בטבלה) ומופיע בראש הטבלה. בלי AI ובלי עלות. אפשר לערוך, לבקש ניסוח אחר או להסיר.</p></div>';
+  if(!A){if(!S.arcBusy)setTimeout(recapAdminLoad,0);return '<div class="card"><h2>סיכומי מחזור</h2><p>טוען…</p></div>';}
+  let h='<div class="card rcad"><div><h2>סיכומי מחזור</h2><p>כשכל משחקי המחזור מסתיימים, נכתב לבד סיכום קצר מהנתונים (מנצחים, בולים, ג׳וקרים, הפתעות ותזוזות בטבלה) ומופיע בראש הטבלה. בלי AI ובלי עלות. אפשר לערוך, לבקש ניסוח אחר או להסיר.</p></div>';
   if(isMain())h+='<div class="rcset"><div class="field"><label for="rcMode">מצב</label><select id="rcMode">'+Object.keys(RC_MODE_HE).map(k=>'<option value="'+k+'"'+(A.mode===k?' selected':'')+'>'+RC_MODE_HE[k]+'</option>').join("")+'</select></div></div>';
   else if(A.mode==="off")h+='<p class="muted2">הסיכומים כבויים. המנהל הראשי מפעיל אותם.</p>';
   if(!A.rounds.length)h+='<p class="muted2">עוד אין מחזור שכל המשחקים שלו הסתיימו.</p>';
@@ -3957,7 +3906,7 @@ function renderTableInner(){
   if(S.tab==="table"&&!el.hidden)animateTable(); 
 }
 
-function snKey(a){const b=a.closest("[data-x]");return b?["x","k","n","r","i","g"].filter(k=>b.dataset[k]!=null).map(k=>"[data-"+k+'="'+CSS.escape(b.dataset[k])+'"]').join("")+(a!==b?" button":""):"";}
+function snKey(a){const b=a.closest("[data-x]");return b?["x","k","n","r","i","g","v"].filter(k=>b.dataset[k]!=null).map(k=>"[data-"+k+'="'+CSS.escape(b.dataset[k])+'"]').join("")+(a!==b?" button":""):"";}
 
 function stepper(x,list,i,title,sub){
   const b=(j,l,p)=>'<button type="button" class="mn-x" data-x="'+x+'" data-r="'+esc(list[j]||"")+'" data-i="'+(j<i?"p":"n")+'" aria-label="'+l+'"'+(list[j]?"":" disabled")+'>'+ICO(p,20)+'</button>';
@@ -4087,9 +4036,10 @@ function seasonCanvas(){
 }
 
  
-const SN_T={group:"איזו טבלה?",set:"הקבוצה והחשבון",rival:"מול מי?",lg:"איזו ליגה?"};
-function openSn(k){
-  const a=document.activeElement;S.sn={k:k,back:a&&a.dataset&&a.dataset.x?snKey(a):""};
+const SN_T={group:"איזו טבלה?",set:"הקבוצה והחשבון",rival:"מול מי?",lg:"איזו ליגה?",bnAll:"הבחירות של כולם",bn:a=>bnTitle(a)},SN_PUB=["stats","lg","rules","bn","bnAll"];
+const snTitle=N=>typeof SN_T[N.k]==="function"?SN_T[N.k](N.a):SN_T[N.k];
+function openSn(k,arg){
+  const a=document.activeElement;S.sn={k:k,a:arg,back:a&&a.dataset&&a.dataset.x?snKey(a):""};
   let d=$("#season");if(!d){d=document.createElement("div");d.id="season";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");document.body.appendChild(d);}
   document.body.classList.add("noscroll","mn-open");renderSn();const b=d.querySelector(".mn-x");if(b)b.focus({preventScroll:true});
 }
@@ -4108,7 +4058,7 @@ function setSheet(){
 }
 const rivalSheet=()=>'<div>'+S.data.standings.filter(r=>!r.me).map(r=>'<button type="button" class="sn-row" data-x="prof" data-n="'+esc(r.name)+'"><span><b>'+esc(r.name)+'</b><small>מקום '+r.rank+', '+ptsTxt(r.pts)+'</small></span><em>להשוות</em></button>').join("")+'</div>';
 function renderSn(){
-  const N=S.sn,d=$("#season");if(!N||!d||!S.data)return;if(!S.data.me&&N.k!=="stats"&&N.k!=="lg"){closeSn(true);return;}
+  const N=S.sn,d=$("#season");if(!N||!d||!S.data)return;if(!S.data.me&&SN_PUB.indexOf(N.k)<0){closeSn(true);return;}
   const x='<button type="button" class="mn-x" data-x="snX" aria-label="סגירה">'+ICO("M6 6l12 12M18 6L6 18")+'</button>';
   if(N.k==="card"){
     if(N.drawn)return;N.drawn=true;d.className="mn-ov";
@@ -4118,20 +4068,20 @@ function renderSn(){
     return;
   }
   const s0=d.querySelector(".sn-scr"),top=s0?s0.scrollTop:0,a=document.activeElement,key=a&&d.contains(a)?snKey(a):"";
-  if(N.k==="stats"){
-    d.className="mn-ov";d.setAttribute("aria-label","שיאים וסטטיסטיקות");
-    let b="";try{b=inGroup(()=>statsHtml()+groupStatsHtml());}catch(e){logErr("groupStatsHtml",e);}
-    d.innerHTML='<div class="mn-bar sn-bar"><b>שיאים וסטטיסטיקות</b>'+x+'</div><div class="sn-scr"><div class="tstack">'+(b||'<p class="sn-note">הסטטיסטיקות יופיעו אחרי המשחקים הראשונים.</p>')+'</div></div>';
+  if(N.k==="stats"||N.k==="rules"){
+    const t=N.k==="rules"?"איך זה עובד":"שיאים וסטטיסטיקות";d.className="mn-ov";d.setAttribute("aria-label",t);
+    let b="";if(N.k==="rules")b=rulesSheet();else try{b=inGroup(()=>statsHtml()+groupStatsHtml());}catch(e){logErr("groupStatsHtml",e);}
+    d.innerHTML='<div class="mn-bar sn-bar"><b>'+t+'</b>'+x+'</div><div class="sn-scr"><div class="tstack">'+(b||'<p class="sn-note">הסטטיסטיקות יופיעו אחרי המשחקים הראשונים.</p>')+'</div></div>';
   }else{
-    d.className="sn-sheet";d.setAttribute("aria-label",SN_T[N.k]);
-    d.innerHTML='<div class="mn-veil" data-x="snX"></div><div class="mn-sheet sn-scr'+(s0?" still":"")+'"><div class="sn-bar"><h2>'+SN_T[N.k]+'</h2>'+x+'</div>'+(N.k==="group"?groupSheet():N.k==="set"?setSheet():N.k==="lg"?lgSheet():rivalSheet())+'</div>';
+    d.className="sn-sheet";d.setAttribute("aria-label",snTitle(N));
+    d.innerHTML='<div class="mn-veil" data-x="snX"></div><div class="mn-sheet sn-scr'+(s0?" still":"")+'"><div class="sn-bar"><h2>'+esc(snTitle(N))+'</h2>'+x+'</div>'+(N.k==="group"?groupSheet():N.k==="set"?setSheet():N.k==="lg"?lgSheet():N.k==="bn"?bnSheet(N.a):N.k==="bnAll"?bnAllSheet():rivalSheet())+'</div>';
   }
   d.querySelector(".sn-scr").scrollTop=top;if(key){const n=d.querySelector(key)||d.querySelector(".mn-x");if(n)n.focus({preventScroll:true});}
 }
 
  
 
-const tintsAgain=()=>{if(!S.data)return;if(S.tab==="table")renderTable();else if(S.tab==="league")renderLeague();else if(S.tab==="chat")renderChatList("keep");else renderProfile();};
+const tintsAgain=()=>{if(!S.data)return;if(S.tab==="table")renderTable();else if(S.tab==="league")renderLeague();else if(S.tab==="chat")renderChatList("keep");else if(S.tab==="bonus")renderBonus();else if(S.tab==="admin")renderAdmin();else renderProfile();};
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",tintsAgain);document.getElementById("themeBtn").addEventListener("click",()=>{if(!S.sn)tintsAgain();});}catch(e){}
 const _rtS=renderTable;renderTable=function(){_rtS.apply(this,arguments);if(S.night)renderNight();armKick();if(S.sn&&S.sn.k!=="set")renderSn();};
 
@@ -4159,6 +4109,254 @@ document.addEventListener("keydown",e=>{
   if(!S.sn)return;
   if(e.key==="Escape"){closeSn();return;}
   if(e.key==="Tab"){const l=[...document.querySelectorAll("#season button")],f=l[0],z=l[l.length-1],a=document.activeElement;if(!f)return;if(!$("#season").contains(a)){e.preventDefault();f.focus();}else if(e.shiftKey&&a===f){e.preventDefault();z.focus();}else if(!e.shiftKey&&a===z){e.preventDefault();f.focus();}}
+});
+
+ 
+S.bnSeg=0;
+const bnSc=k=>k.indexOf("s_")===0,bnLg=k=>{const l=k.replace(/^s_/,"");return LGN[l]||l;};
+const bnKeys=(b,seg)=>seg?(b.scorers||[]).map(x=>x.key):b.leagues.map(l=>l.key);
+const bnOpen=()=>now()<Date.parse(S.data.bonus.lockAt);
+const bnNatOpen=()=>{const N=S.data.bonus.nat;return !!N&&now()<Date.parse(N.lockAt);};
+const BN_ORD=["","ראשון","שני","שלישי","רביעי","חמישי","שישי","שביעי","שמיני","תשיעי","עשירי"];
+const goalsTxt=n=>n===1?"שער אחד":n+" שערים";
+
+function bnLeft(ms){
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5);
+  return d>2?"נשארו "+d+" ימים":d===2?"נשארו יומיים":d===1?"נשאר יום אחד":h>1?"נשארו "+(h===2?"שעתיים":h+" שעות"):h===1?"נשארה שעה":"פחות משעה";
+}
+
+function bnTeamNow(k,heb){
+  const lg=((S.league&&S.league.leagues)||[]).find(x=>x.key===k),t=(lg&&lg.table)||[],r=t.find(x=>x.team===heb);
+  if(!r||!t.some(x=>x.p>0))return {t:"",top:false};
+  const cup=k==="ucl"?" בשלב הליגה":"",gap=t[0].pts-r.pts;
+  return {top:r.rank===1,t:r.rank===1?(cup?"ראשונה"+cup:"במקום הראשון עכשיו"):"מקום "+r.rank+cup+", "+(gap>0?ptsTxt(gap)+" מהפסגה":"שוויון בפסגה")};
+}
+function bnScorerNow(k,heb){
+  const d=lstatsGet(k.slice(2)),c=d&&d.cats&&d.cats.find(x=>x.key==="goals"),l=(c&&c.list)||[],r=l.find(x=>x.name===heb);
+  if(!l.length)return {t:"",top:false,club:""};
+  if(!r)return {t:"מוביל עכשיו: "+l[0].name+", "+goalsTxt(+l[0].val),top:false,club:""};
+  const n=1+l.filter(x=>+x.val>+r.val).length;
+  return {t:goalsTxt(+r.val)+", "+(BN_ORD[n]||"מקום "+n),top:n===1,club:r.team};
+}
+const bnNow=(k,heb)=>!heb?{t:"",top:false}:bnSc(k)?bnScorerNow(k,heb):k==="nat"?{t:"",top:false}:bnTeamNow(k,heb);
+
+function bnTint(k,heb,st){
+  const t=bnSc(k)?st&&st.club:heb;if(!heb||!t)return "";
+  const c=mnKit(t),s=mnSide(c[0],c[1],isDark());return "background:"+s.tint+";color:"+s.text;
+}
+
+function bnMine(k){
+  const b=S.data.bonus,v=(b.mine||{})[k]||"";if(!v)return "";
+  if(bnSc(k)){const s=(b.scorers||[]).find(x=>x.key===k),p=s&&s.list.find(x=>x.name===v);return (p&&p.heb)||(b.mineHe&&b.mineHe[k])||v;}
+  const l=k==="nat"?b.nat.tops:bonusTeams(k).concat((b.tops&&b.tops[k])||[]),t=l.find(x=>x.en===v);return t?t.heb:v;
+}
+
+function bnGroups(k){
+  const o={},no=[];
+  (S.data.bonus.all||[]).forEach(x=>{const v=x.picks&&x.picks[k];if(!v){no.push(x.name);return;}(o[v]=o[v]||{v:v,who:[],per:null}).who.push(x.name);if(x.per&&x.per[k]!=null)o[v].per=x.per[k];});
+  return {list:Object.values(o).sort((a,b)=>b.who.length-a.who.length||a.v.localeCompare(b.v,"he")),no:no};
+}
+function bnTile(k){
+  const d=S.data,b=d.bonus,open=bnOpen(),sc=bnSc(k),row=(b.all||[]).find(x=>x.me),top=!open&&!d.me?bnGroups(k).list[0]:null;
+  const v=open?bnMine(k):row?row.picks[k]||"":top?top.v:"",st=bnNow(k,v),ans=b.answers&&b.answers[k],per=row&&row.per?row.per[k]:null,tint=bnTint(k,v,st);
+  const sub=open?(v?"נגיעה לשינוי":sc?"מי יבקיע הכי הרבה?":"מי תהיה האלופה?"):ans?(per>0?"נכון, "+ptsTxt(per):(sc?"מלך השערים: ":"האלופה: ")+ans):top?"הבחירה הנפוצה":v?st.t:"";
+  return '<button type="button" class="bn-t'+(v?"":" no")+(tint?" on":"")+'" data-x="bnT" data-k="'+esc(k)+'" aria-haspopup="dialog"'+(tint?' style="'+tint+'"':"")+'><span>'+esc(bnLg(k))+'</span><span><b>'+(v?esc(v):open?"לבחור":"לא נבחר")+'</b>'+(sub?'<small>'+esc(sub)+'</small>':"")+'</span></button>';
+}
+function bnNatHtml(){
+  const d=S.data,b=d.bonus,N=b.nat;if(!N)return "";
+  const open=bnNatOpen(),v=bnMine("nat"),row=(b.all||[]).find(x=>x.me),per=row&&row.per?row.per.nat:null,tint=bnTint("nat",v);
+  const sub=open?(d.me?"אפשר לשנות עד "+fFull.format(new Date(N.lockAt)):"כדי לבחור צריך להיכנס"):N.answer?"זכתה: "+N.answer+(per>0?". "+ptsTxt(per):""):"הבחירות ננעלו. הנקודות ייכנסו כשהטורניר ייגמר";
+  const btn=open?(d.me?(v?"לשנות":"לבחור"):""):"מה בחרו";
+  return '<div class="bn-nat'+(tint?" on":"")+'"'+(tint?' style="'+tint+'"':"")+'><div><p>מי תזכה בליגת האומות?</p><b>'+(v?esc(v):d.me?(open?"עוד לא בחרת":"לא נבחרה נבחרת"):"ליגת האומות")+'</b><p>'+esc(sub)+'</p></div>'+(btn?'<button type="button" class="mn-go'+(v||!open?" bn-soft":"")+'" data-x="bnT" data-k="nat" aria-haspopup="dialog">'+btn+'</button>':"")+'</div>';
+}
+function periodQHtml(open){
+  const qs=(S.data.questions||[]).filter(q=>/^[ms]/.test(q.round)&&!!(q.locked||(q.lockAt&&now()>=Date.parse(q.lockAt)))!==open);
+  return qs.sort((a,b)=>open?String(a.lockAt).localeCompare(String(b.lockAt)):String(b.lockAt).localeCompare(String(a.lockAt))).map(q=>qHtml(q)).join("");
+}
+function renderBonus(){
+  const el=$("#bonus");if(!S.data)return;
+  const d=S.data,b=d.bonus,open=bnOpen(),seg=S.bnSeg&&(b.scorers||[]).length?1:0,keys=bnKeys(b,seg),all=bnKeys(b,0).concat(bnKeys(b,1)),n=b.mine?all.filter(k=>b.mine[k]).length:0;
+  if(!S.league&&!S.leagueErr)loadLeagueData();
+  if(seg&&!open)bnLoadScorers();
+  const a=document.activeElement,key=a&&el.contains(a)?snKey(a):"";
+  let h='<div class="tstack"><div class="sn-top bn-top"><button type="button" class="mn-x" data-tab="me" aria-label="חזרה לפרופיל">'+ICO("M9 5l7 7-7 7")+'</button><h2>בונוס</h2><span>'+ptsTxt(b.pts)+' לכל ניחוש נכון</span></div>';
+  const qo=periodQHtml(true),nat=bnNatHtml();
+  const now1=(bnNatOpen()?nat:"")+qo;
+  if(now1)h+='<h3 class="bn-h">פתוח עכשיו</h3>'+now1;
+  h+='<h3 class="bn-h">'+(d.me?"הבחירות שלך לעונה":"הבחירות לעונה")+'</h3>';
+  if(open&&!d.me)h+='<div class="sn-card sn-pad"><h3>האלופות ומלכי השערים</h3><p>כדי לבחור צריך להיכנס. אפשר לבחור עד '+esc(fFull.format(new Date(b.lockAt)))+'.</p><button type="button" class="mn-go" data-tab="games">למסך הכניסה</button></div>';
+  else{
+    if(open)h+='<div class="sn-card sn-pad bn-pg"><div><p><b>'+n+'</b> מתוך '+all.length+'</p><p><b>'+bnLeft(Date.parse(b.lockAt)-now())+'</b>'+esc(fFull.format(new Date(b.lockAt)))+'</p></div><i role="img" aria-label="'+n+' מתוך '+all.length+' בחירות"><i style="width:'+Math.round(n*100/all.length)+'%"></i></i><p>'+(n===all.length?"הכול מלא. אפשר לשנות עד הנעילה":b.count+" מתוך "+d.players.length+" כבר התחילו לבחור")+'</p></div>';
+    if((b.scorers||[]).length)h+='<div class="sn-seg" role="group" aria-label="סוג הבחירה">'+["אלופות","מלכי שערים"].map((x,i)=>'<button type="button" data-x="bnSeg" data-i="'+i+'" aria-pressed="'+(seg===i)+'">'+x+'</button>').join("")+'</div>';
+    h+='<div class="bn-g">'+keys.map(bnTile).join("")+'</div><p class="sn-note">'+(open?"כל בחירה נשמרת מיד. הבחירות של האחרים נחשפות רק אחרי הנעילה.":"הבחירות ננעלו. נגיעה בכרטיס מראה מה בחרו כולם. הנקודות נכנסות כשהליגה מסתיימת.")+'</p>';
+    if(!open&&(b.all||[]).length)h+='<div class="sn-card sn-due">'+moreRow('data-x="snOpen" data-k="bnAll" aria-haspopup="dialog"',"הבחירות של כולם","לפי שם, עם הנקודות","לצפייה")+'</div>';
+  }
+  if(!bnNatOpen()&&nat)h+='<h3 class="bn-h">ליגת האומות</h3>'+nat;
+  const ql=periodQHtml(false);if(ql)h+='<h3 class="bn-h">שאלות שננעלו</h3>'+ql;
+  el.innerHTML=h+'</div>';
+  if(key){const x=el.querySelector(key);if(x)x.focus({preventScroll:true});}
+  if(S.sn&&/^bn/.test(S.sn.k))renderSn();
+}
+
+function bnLoadScorers(){bnKeys(S.data.bonus,1).forEach(k=>{const l=k.slice(2);if(!lstatsGet(l)||Date.now()-(S.lstatsAt[l]||0)>216e5)loadLstats(l);});}
+const bnTitle=k=>k==="nat"?"מי תזכה בליגת האומות?":bnOpen()?bnLg(k)+(bnSc(k)?": מלך השערים":": האלופה"):bnSc(k)?"מלך השערים: "+bnLg(k):"מה בחרו ב"+bnLg(k);
+function bnSheet(k){
+  const b=S.data.bonus;
+  if(k==="nat"?bnNatOpen():bnOpen()){
+    const cur=(b.mine||{})[k]||"",sc=bnSc(k),s=sc&&(b.scorers||[]).find(x=>x.key===k);
+    const list=(sc?((s&&s.list)||[]).map(p=>({v:p.name,t:p.heb||p.name,s:goalsTxt(+p.goals)})):(k==="nat"?b.nat.tops:bonusTeams(k)).map(t=>({v:t.en,t:t.heb,s:""})));
+    if(cur&&!list.some(x=>x.v===cur))list.unshift({v:cur,t:bnMine(k),s:""});
+    if(!list.length)return '<p class="sn-note">הרשימה עוד לא זמינה. אפשר לנסות שוב בעוד כמה דקות.</p>';
+    return '<div class="bn-l">'+list.map(x=>{const on=x.v===cur,c=sc?null:mnKit(x.t);return '<button type="button" class="bn-o" data-x="bnPick" data-k="'+esc(k)+'" data-v="'+esc(x.v)+'" aria-pressed="'+on+'">'+(c?'<i style="background:'+c[0]+'"></i>':"")+'<b>'+esc(x.t)+'</b><span>'+(on?"הבחירה שלך":esc(x.s))+'</span></button>';}).join("")+(cur?'<button type="button" class="bn-o" data-x="bnPick" data-k="'+esc(k)+'" data-v=""><b>להסיר את הבחירה</b></button>':"")+'</div>';
+  }
+  const g=bnGroups(k),ans=k==="nat"?b.nat.answer:b.answers&&b.answers[k];
+  if(!g.list.length)return '<p class="sn-note">אין כאן בחירות.</p>';
+  return '<div class="bn-w">'+g.list.map(x=>{const st=bnNow(k,x.v),tint=bnTint(k,x.v,st);return '<div'+(tint?' style="'+tint+'"':"")+'><span><b>'+esc(x.v)+'</b><small>'+x.who.map(esc).join(", ")+'</small></span><em>'+(ans?(x.per>0?ptsTxt(x.per):""):st.top?(bnSc(k)?"מוביל עכשיו":"מובילה עכשיו"):esc(st.t.split(", ")[0].replace(/^מוביל עכשיו:.*/,"")))+'</em></div>';}).join("")+'</div>'+(ans?'<p class="sn-note">התוצאה: '+esc(ans)+'</p>':"")+(g.no.length?'<p class="sn-note">בלי בחירה: '+g.no.map(esc).join(", ")+'</p>':"");
+}
+function bnAllSheet(){
+  const b=S.data.bonus,cats=bnKeys(b,0).concat(bnKeys(b,1),b.nat&&!bnNatOpen()?["nat"]:[]);
+  return (b.all||[]).slice().sort((x,y)=>(y.me?1:0)-(x.me?1:0)||x.name.localeCompare(y.name,"he")).map(x=>{
+    const sum=cats.reduce((s,k)=>s+((x.per&&x.per[k])||0),0);
+    return '<details class="bn-p"'+(x.me?" open":"")+'><summary><b>'+esc(x.name)+'</b><span>'+(sum?ptsTxt(sum):cats.filter(k=>x.picks[k]).length+" בחירות")+'</span></summary><dl>'+cats.map(k=>'<div><dt>'+(bnSc(k)?"מלך השערים, ":"")+esc(bnLg(k))+'</dt><dd>'+(x.picks[k]?esc(x.picks[k]):"לא נבחר")+(x.per&&x.per[k]>0?", "+ptsTxt(x.per[k]):"")+'</dd></div>').join("")+'</dl></details>';
+  }).join("");
+}
+async function bnSave(k,v){
+  const d=S.data,nat=k==="nat";if(!d||!d.me||!S.token)return;
+  if(!(nat?bnNatOpen():bnOpen())){toast("הבחירות כבר ננעלו");closeSn();renderBonus();return;}
+  const prev=d.bonus.mine,mine=Object.assign({},prev||{});mine[k]=v;d.bonus.mine=mine;S.wrote++;
+  closeSn();renderBonus();
+  
+  const r=await sendOptimistic("bonus",()=>nat?call("api_bonus_nat",S.token,v):call("api_bonus",S.token,mine),()=>{S.data.bonus.mine=prev;renderAll();});
+  if(r)S.wrote++;
+  if(r==="latest"){toast(v?"הבחירה נשמרה":"הבחירה הוסרה");renderAll();load();}
+}
+
+ 
+function storyCardHtml(){const lr=lastDoneRound();if(!lr||!S.data.me||lsGet("ucl-story")===lr)return "";return '<div class="sn-card sn-due">'+moreRow('data-x="story"',"סיפור המחזור מוכן",esc(ROUND_LABEL[lr]||lr)+": המנצח, ההפתעה והפספוס","לצפייה")+'</div>';}
+const stName=l=>{const a=l.map(esc);return a.length>4?a.slice(0,3).join(", ")+" ועוד "+(a.length-3):a.length>1?a.slice(0,-1).join(", ")+" ו"+a[a.length-1]:a[0]||"";};
+const stEx=n=>n===1?"בול אחד":n===2?"שני בולים":n+" בולים";
+const stTint=n=>{const c=plKit(n);return mnSide(c[0],c[1],isDark());};
+const stTitle=t=>'<h2>'+t+'</h2>';
+function stMatch(t,m,h,a,cap,sub){
+  const k=matchCols(m,isDark()),sd=(n,g,c)=>'<span style="color:'+c.text+'"><b style="font-size:'+nameSz(n,24,18)+'px">'+esc(n)+'</b><em>'+g+'</em></span>';
+  return stTitle(t)+'<div class="st-art" style="background:'+k.a.tint+'"><i class="mn-seam"></i><i class="mn-home" style="background:'+k.h.tint+'"></i>'+sd(m.home,h,k.h)+sd(m.away,a,k.a)+'</div><div class="st-cap"><b>'+cap+'</b><p>'+sub+'</p></div>';
+}
+
+function stMine(D){
+  const me=S.data.me;if(!me)return [];
+  return D.ms.map(m=>({m:m,x:m.all.find(y=>y.name===me.name)})).filter(o=>o.x&&o.x.pts>0).sort((a,b)=>b.x.pts-a.x.pts);
+}
+function storySlides(D){
+  const L=esc(ROUND_LABEL[D.r]||D.r),s=[],nP=D.ms.reduce((t,m)=>t+m.all.length,0),w=D.win[0],max=7;
+  const strip=m=>{const k=matchCols(m,isDark());return '<li style="background:'+k.a.tint+'"><i class="mn-seam"></i><i class="mn-home" style="background:'+k.h.tint+'"></i><span style="color:'+k.h.text+'"><b>'+esc(m.home)+'</b><em>'+m.hg+'</em></span><span style="color:'+k.a.text+'"><em>'+m.ag+'</em><b>'+esc(m.away)+'</b></span></li>';};
+  s.push(stTitle("סיפור המחזור")+'<div class="st-open"><b>'+L+'</b><p>'+(D.ms.length===1?"משחק אחד":D.ms.length+" משחקים")+", "+(nP===1?"ניחוש אחד":nP+" ניחושים")+'</p></div><ul class="st-ms">'+D.ms.slice(0,max).map(strip).join("")+'</ul><p class="st-hint">'+(D.ms.length>max?"ועוד "+(D.ms.length-max)+" משחקים. ":"")+'נגיעה בצד שמאל להמשך, בצד ימין לחזרה</p>');
+  if(w){
+    const c=stTint(w.name),nx=D.rows.find(x=>x.rank>w.rank),gap=nx?w.pts-nx.pts:0;
+    s.push('<div class="st-bg" style="background:'+c.tint+'"></div>'+stTitle(D.win.length>1?"המקום הראשון במחזור, במשותף":"המקום הראשון במחזור")+'<div class="st-who" style="color:'+c.text+'"><b>'+stName(D.win.map(x=>x.name))+'</b><strong>'+w.pts+'</strong><span>'+(w.pts===1?"נקודה":"נקודות")+'</span><p>'+[w.ex?stEx(w.ex):"",gap>0?ptsTxt(gap)+" יותר מ"+esc(nx.name):""].filter(Boolean).join(", ")+'</p></div>');
+  }
+  if(D.best)s.push(stMatch("הניחוש של המחזור",D.best.m,D.best.m.hg,D.best.m.ag,stName(D.best.who),D.best.n===1?"הבול היחיד במשחק הזה, מתוך "+D.best.tot+" ניחושים":D.best.n+" מתוך "+D.best.tot+" ניחשו בדיוק את התוצאה"));
+  if(D.sur&&D.sur.sh<0.5){const n=D.sur.who.length,t=D.sur.m.all.length;s.push(stMatch("ההפתעה",D.sur.m,D.sur.m.hg,D.sur.m.ag,n?(n===1?"ניחוש אחד":n+" ניחושים")+" מתוך "+t+" בכיוון הנכון":"אף אחד לא ניחש את הכיוון",n?"נגד הזרם, ובצדק: "+stName(D.sur.who):t+" ניחושים, ואף אחד מהם לא קרוב"));}
+  if(D.miss)s.push(stMatch("הפספוס הכי כואב",D.miss.m,D.miss.x.h,D.miss.x.a,"הניחוש של "+esc(D.miss.x.name),"בפועל המשחק נגמר "+esc(D.miss.m.home)+" "+sc(D.miss.m.hg,D.miss.m.ag)+" "+esc(D.miss.m.away)));
+  if(D.mv)s.push(stTitle("מי זז בטבלה")+'<div class="st-mv">'+[D.mv.up,D.mv.down].filter(Boolean).map(x=>{const c=stTint(x.name),n=Math.abs(x.dv);return '<div style="background:'+c.tint+';color:'+c.text+'"><b>'+esc(x.name)+'</b><p>'+(x.dv>0?"עלייה של ":"ירידה של ")+(n===1?"מקום אחד":n===2?"שני מקומות":n+" מקומות")+'</p><div><span>'+x.from+'</span>'+ICO("M20 12H4M11 5l-7 7 7 7",36)+'<strong>'+x.to+'</strong></div></div>';}).join("")+'</div><p class="st-hint">לפי נקודות הניחושים</p>');
+  if(D.me){
+    const l=stMine(D),c=stTint(D.me.name),o=x=>x.pts==null?0:x.joker?x.pts/2:x.pts;
+    s.push(stTitle("המחזור שלך")+'<div class="st-me" style="--c:'+(isDark()?"var(--ink)":c.text)+'"><strong>'+D.me.pts+'</strong><b>'+(D.me.pts===1?"נקודה":"נקודות")+", מקום "+(BN_ORD[D.me.rank]||D.me.rank)+'</b></div><div class="st-pts">'+(l.length?l.slice(0,4).map(y=>'<div><span><b>'+(o(y.x)===3?"בול":"כיוון")+(y.x.joker?" עם ג'וקר":"")+'</b><small>'+esc(y.m.home)+' נגד '+esc(y.m.away)+'</small></span><em class="'+(o(y.x)===3?"x":"d")+'">'+y.x.pts+'</em></div>').join("")+(l.length>4?'<p>ועוד '+(l.length===5?"משחק אחד":(l.length-4)+" משחקים")+' עם נקודות</p>':""):'<p>הפעם בלי נקודות. המחזור הבא מתחיל מאפס לכולם.</p>')+'</div>');
+  }
+  const top=S.data.standings.slice(0,3),c=stFull(D);
+  s.push({full:c,html:'<div class="st-bg two" style="background:'+c.dark+'"></div>'+stTitle(L+", ניחושי הצמרת")+'<div class="st-end"><p>'+(w?"המקום הראשון במחזור":"סוף המחזור")+'</p><b>'+(w?stName(D.win.map(x=>x.name)):L)+'</b><span>'+(w?ptsTxt(w.pts)+(w.ex?", "+stEx(w.ex):""):"אף ניחוש לא הביא נקודות")+'</span></div>'+(top.length?'<div class="st-top"><p>הטבלה עכשיו</p><ol>'+top.map(x=>'<li><span>'+x.rank+'</span><b>'+esc(x.name)+'</b><span>'+x.pts+'</span></li>').join("")+'</ol></div>':"")});
+  return s.map(x=>typeof x==="string"?{html:x}:x);
+}
+
+function stFull(D){
+  const w=D.win[0],k=w?plKit(w.name):["#0C1B3D",MN_WHITE],s=mnSide(k[0],k[1],false),white=s.ink===MN_WHITE;
+  return {bg:s.full,ink:s.ink,dark:mnMix(s.full,white?"#000000":"#FFFFFF",white?.82:.7)};
+}
+function openStory(r){
+  r=r||lastDoneRound();if(!r)return;closeSheet();closeStory();
+  const D=storyData(r),a=document.activeElement;S.story={D:D,i:0,slides:storySlides(D),back:a&&a.dataset&&a.dataset.x?snKey(a):""};lsSet("ucl-story",r);
+  const d=document.createElement("div");d.className="st";d.id="story";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","סיפור המחזור");
+  d.innerHTML='<div class="st-in"><div class="st-s" aria-live="polite"></div><button type="button" class="st-n p" data-x="storyPrev" aria-label="הקודם"></button><button type="button" class="st-n n" data-x="storyNext" aria-label="הבא"></button><div class="st-bars" aria-hidden="true">'+S.story.slides.map(()=>'<i><b></b></i>').join("")+'</div><button type="button" class="mn-x st-x" data-x="storyX" aria-label="סגירה">'+ICO("M6 6l12 12M18 6L6 18")+'</button><div class="st-f" hidden><button type="button" class="mn-main" data-x="storyShare">לשתף את המחזור</button><button type="button" class="mn-back" data-x="storyText">לשלוח כטקסט</button></div></div>';
+  document.body.appendChild(d);document.body.classList.add("noscroll");renderStory();d.querySelector(".st-x").focus({preventScroll:true});
+}
+function renderStory(){
+  const d=$("#story"),st=S.story;if(!d||!st)return;const s=st.slides[st.i],last=st.i===st.slides.length-1,box=d.firstChild;
+  box.style.background=s.full?s.full.bg:"";box.style.color=s.full?s.full.ink:"";
+  const c=d.querySelector(".st-s"),n=c.cloneNode(false);n.innerHTML=s.html;c.replaceWith(n); 
+  n.classList.toggle("last",last);
+  d.querySelectorAll(".st-bars>i").forEach((b,j)=>{b.className=j<st.i||(j===st.i&&calmUi())?"done":j===st.i?"cur":"";});
+  d.querySelector(".st-f").hidden=!last;d.querySelector(".st-n.n").hidden=last;d.querySelector(".st-n.p").hidden=!st.i;
+  const a=document.activeElement;if(!a||a===document.body||a.hidden)d.querySelector(last?".st-f .mn-main":".st-x").focus({preventScroll:true});
+  clearTimeout(S.storyT);if(!last&&!calmUi())S.storyT=setTimeout(()=>storyGo(1),6000);
+}
+function storyGo(k){const st=S.story;if(!st)return;const j=st.i+k;if(j<0||j>=st.slides.length)return;st.i=j;renderStory();}
+function closeStory(){
+  clearTimeout(S.storyT);const d=$("#story");if(d)d.remove();if(!S.story)return;
+  const b=S.story.back;S.story=null;document.body.classList.remove("noscroll");if(S.tab==="games")renderGames();
+  const n=b&&document.querySelector("#"+S.tab+" "+b);if(n)n.focus({preventScroll:true});
+}
+function storyText(D){
+  const L=ROUND_LABEL[D.r]||D.r,t=["סיפור המחזור, "+L+" | ניחושי הצמרת"],mt=(m,h,a)=>m.home+" "+h+"–"+a+" "+m.away;
+  if(D.win.length)t.push("המקום הראשון: "+D.win.map(x=>x.name).join(", ")+" ("+ptsTxt(D.win[0].pts)+")");
+  if(D.mv&&D.mv.up)t.push("העלייה של המחזור: "+D.mv.up.name+", ממקום "+D.mv.up.from+" למקום "+D.mv.up.to);
+  if(D.best)t.push("הניחוש של המחזור: "+D.best.who.join(", ")+", "+mt(D.best.m,D.best.m.hg,D.best.m.ag));
+  if(D.sur&&D.sur.sh<0.5)t.push("ההפתעה: "+mt(D.sur.m,D.sur.m.hg,D.sur.m.ag)+" ("+Math.round(D.sur.sh*100)+"% ניחשו את הכיוון)");
+  if(D.miss)t.push("הפספוס: הניחוש של "+D.miss.x.name+", "+mt(D.miss.m,D.miss.x.h,D.miss.x.a));
+  t.push(APP_LINK);return t.join("\n");
+}
+function storySendText(){
+  const D=S.story&&S.story.D;if(!D)return;const t=storyText(D);
+  if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open(WA+"?text="+encodeURIComponent(t),"_blank");
+}
+
+function storyCanvas(D){
+  const W=1080,H=1560,P=54,G="#F5B82E",N="#0C1B3D",c=stFull(D),w=D.win[0],top=S.data.standings.slice(0,3),R=W-P-60,Lx=P+60,bot=H-110;
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),F=z=>"600 "+z+"px Rubik, Arial";
+  const txt=(t,X,Y,z,col,al,max)=>{x.font=F(z);while(max&&x.measureText(t).width>max&&z>24){z-=2;x.font=F(z);}x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y);};
+  x.direction="rtl";x.textBaseline="middle";x.fillStyle=G;x.fillRect(0,0,W,H);
+  x.save();x.beginPath();if(x.roundRect)x.roundRect(P,P,W-2*P,bot-P,64);else x.rect(P,P,W-2*P,bot-P);x.clip();
+  x.fillStyle=c.bg;x.fillRect(0,0,W,H);x.fillStyle=c.dark;x.beginPath();x.moveTo(0,H*.56);x.lineTo(W,H*.38);x.lineTo(W,H);x.lineTo(0,H);x.fill();
+  txt(ROUND_LABEL[D.r]||D.r,R,P+96,50,c.ink,"right",W-2*P-120);
+  txt(w?"המקום הראשון במחזור":"סוף המחזור",R,P+220,44,c.ink,"right");
+  txt(w?D.win.map(y=>y.name).join(", "):"בלי נקודות הפעם",R,P+340,140,c.ink,"right",W-2*P-120);
+  if(w){txt(String(w.pts),R,P+570,300,c.ink,"right");txt(w.pts===1?"נקודה":"נקודות",R,P+760,56,c.ink,"right");if(w.ex)txt(stEx(w.ex),Lx,P+760,56,c.ink,"left");}
+  txt("הטבלה עכשיו",R,P+910,44,c.ink,"right");
+  top.forEach((r,i)=>{const Y=P+1016+i*126;x.globalAlpha=.35;x.fillStyle=c.ink;x.fillRect(Lx,Y-63,R-Lx,3);x.globalAlpha=1;txt(String(r.rank),R,Y,64,c.ink,"right");txt(r.name,R-100,Y,64,c.ink,"right",W*.56);txt(String(r.pts),Lx,Y,64,c.ink,"left");});
+  x.restore();txt("ניחושי הצמרת 2026/27",W-P,H-56,32,N,"right");x.direction="ltr";txt("michael41002-art.github.io/ucl",P,H-56,26,N,"left");
+  return cv;
+}
+
+ 
+
+S.rlx={h:2,a:0,j:false,o:-1};
+function rulesList(){return [...document.querySelectorAll("#rules .card>div")].map(d=>{const h=d.querySelector("h3");return {h:h?h.textContent:"",p:[...d.children].filter(x=>x!==h).map(x=>x.outerHTML).join("")};});}
+function rulesDemo(h,a,j){
+  const ex=h===2&&a===1,dir=h>a,p=(ex?3:dir?1:0)*(j?2:1),jk=j&&(ex||dir)?", כפול ג'וקר":"";
+  return {p:p,k:ex?"x":dir?"d":"m",t:ex?"בול":dir?"כיוון":"פספוס",s:(ex?"בדיוק התוצאה":dir?"המנצחת נכונה, התוצאה לא":h===a?"הניחוש היה תיקו":"הניחוש היה ניצחון לצ'לסי")+jk};
+}
+function rulesSheet(){
+  const X=S.rlx,r=rulesDemo(X.h,X.a,X.j),k=matchCols({home:"ארסנל",away:"צ'לסי"},isDark());
+  const sd=(n,s,v,c)=>'<button type="button" class="sn-sd" style="color:'+c.text+'" data-x="rlG" data-k="'+s+'" aria-label="עוד שער ל'+esc(n)+' בניחוש, עכשיו '+v+'"><b>'+esc(n)+'</b><b class="sn-big">'+v+'</b></button>';
+  return '<div class="mn-hero"><div class="mn-art rl-art" style="background:'+k.a.tint+'"><i class="mn-seam"></i><i class="mn-home" style="background:'+k.h.tint+'"></i>'+sd("ארסנל","h",X.h,k.h)+sd("צ'לסי","a",X.a,k.a)+'</div><div class="rl-b"><p>נוגעים בצדדים ומשנים את הניחוש. נגיד שהמשחק נגמר '+sc(2,1)+' לארסנל:</p><div class="rl-r '+r.k+'" aria-live="polite"><strong>'+r.p+'</strong><span><b>'+r.t+'</b><small>'+r.s+'</small></span></div><button type="button" class="mn-b2 jok" data-x="rlJ" aria-pressed="'+X.j+'">'+(X.j?"ג'וקר על המשחק הזה":"לשים ג'וקר")+'</button></div></div>'
+    +'<h3 class="bn-h">כל החוקים</h3><div class="sn-card rl-l">'+rulesList().map((x,i)=>'<div><button type="button" data-x="rlO" data-i="'+i+'" aria-expanded="'+(X.o===i)+'"><b>'+esc(x.h)+'</b>'+ICO("M6 9l6 6 6-6",20)+'</button>'+(X.o===i?'<div class="rules">'+x.p+'</div>':"")+'</div>').join("")+'</div>';
+}
+function openRules(){if(!S.data)return;S.rlx={h:2,a:0,j:false,o:-1};openSn("rules");}
+function closeRules(){if(S.sn&&S.sn.k==="rules")closeSn();}
+
+ 
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-x]");if(!t)return;const a=t.dataset.x,X=S.rlx;
+  if(a==="bnSeg"){S.bnSeg=+t.dataset.i;renderBonus();}
+  else if(a==="bnT")openSn("bn",t.dataset.k);
+  else if(a==="bnPick")bnSave(t.dataset.k,t.dataset.v);
+  else if(a==="storyText")storySendText();
+  else if(a==="rlG"){const k=t.dataset.k;X[k]=(X[k]+1)%6;renderSn();}
+  else if(a==="rlJ"){X.j=!X.j;renderSn();}
+  else if(a==="rlO"){const i=+t.dataset.i;X.o=X.o===i?-1:i;renderSn();}
+});
+document.addEventListener("keydown",e=>{
+  if(!S.story)return;
+  if(e.key==="ArrowLeft")storyGo(1);else if(e.key==="ArrowRight")storyGo(-1);
+  else if(e.key==="Tab"){const l=[...document.querySelectorAll("#story button")].filter(b=>b.offsetParent),f=l[0],z=l[l.length-1],c=document.activeElement;if(!f)return;if(!$("#story").contains(c)){e.preventDefault();f.focus();}else if(e.shiftKey&&c===f){e.preventDefault();z.focus();}else if(!e.shiftKey&&c===z){e.preventDefault();f.focus();}}
 });
 
 
