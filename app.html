@@ -776,7 +776,7 @@ const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(
 
 const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
 const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
-const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="8115e0e",BUSY="השרת עמוס כרגע, מנסים שוב";
+const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="86ca0ba",BUSY="השרת עמוס כרגע, מנסים שוב";
 const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
 
@@ -843,7 +843,7 @@ async function load(){
   }catch(e){S.loadErr=errMsg(e);scheduleLoadRetry();}
   if(S.data&&S.token){pendRestore();flushAll();}
   loading=false;renderAll();
-  if(!S.loadErr){leaguePrefetch();errFlush();}
+  if(!S.loadErr){leaguePrefetch();errFlush();preload();}
   pushInit();
   showNews();
   if(location.hash==="#admin")openAdminDeep();
@@ -1109,9 +1109,35 @@ function boldGuess(list){
     if(share>.34&&df<3)return;const s=(1-share)*3+df*.6+(+x.h + +x.a)*.3;if(s>bs){bs=s;best=x;}});
   return best;
 }
-function pvSave(id,d){
-  const all=(devGet("pv",864e5)||{d:{}}).d;all[id]={at:Date.now(),d:d};
+function pvSave(id,d){pvSaveAll({[id]:d});}
+function pvSaveAll(o){
+  const all=(devGet("pv",864e5)||{d:{}}).d;Object.keys(o).forEach(id=>{all[id]={at:Date.now(),d:o[id]};});
   Object.keys(all).sort((a,b)=>all[b].at-all[a].at).slice(20).forEach(k=>delete all[k]);devPut("pv",all);
+}
+
+
+const PRE_PV=3*36e5,pvNone={};
+let preT=null,preBusy=false;
+const preOk=()=>!!(S.token&&S.data&&S.data.me)&&!document.hidden&&navigator.onLine!==false&&!document.body.classList.contains("kg-open")&&!(navigator.connection&&navigator.connection.saveData);
+function preload(){clearTimeout(preT);preT=setTimeout(preloadNow,2000);}
+async function preloadNow(){
+  if(preBusy||!preOk())return;preBusy=true;
+  try{await chatPreload();if(preOk())await pvPreload();}catch(e){}
+  preBusy=false;
+}
+
+function pvWanted(){
+  const t=now(),saved=(devGet("pv",864e5)||{d:{}}).d;
+  return S.data.matches.filter(m=>!m.final&&!m.note&&!locked(m)&&kick(m)-t<8*864e5).sort((a,b)=>kick(a)-kick(b)).slice(0,8).map(m=>m.id)
+    .filter(id=>!(saved[id]&&Date.now()-saved[id].at<PRE_PV)&&!(Date.now()-(pvNone[id]||0)<PRE_PV));
+}
+async function pvPreload(){
+  const ids=pvWanted();if(!ids.length)return;
+  const r=await call("api_previews",S.token,ids),got=Object.keys(r.p);
+  r.none.forEach(id=>{pvNone[id]=Date.now();});
+  if(!got.length)return;
+  pvSaveAll(r.p);S.pv=S.pv||{};Object.assign(S.pv,r.p);
+  if(S.pvOpen&&got.some(id=>S.pvOpen.has(id)))renderGames();
 }
 async function togglePv(id){
   S.pvOpen=S.pvOpen||new Set();S.pv=S.pv||{};
@@ -3427,6 +3453,17 @@ async function chatPoll(){
     }
   }catch(e){if(first&&tok===S.token){CH.err=errMsg(e);if(CH.msgs.length)toast(CH.err);else renderChatList();}CH.idle+=4;}
   CH.busy=false;chatSchedule();
+}
+
+async function chatPreload(){
+  const tok=S.token,last=S.data.chat&&S.data.chat.last;if(!last||S.tab==="chat"||CH.busy)return;
+  const mine=CH.tok===tok,c=devGet("chat",7*864e5),l=mine?CH.msgs:c&&c.d.t===tok?c.d.msgs:[];
+  if(l.length&&l[l.length-1].id>=last)return;
+  const live=mine&&CH.loaded,r=await call("api_chat",tok,live?CH.cur:0,0,true);
+  if(tok!==S.token||S.tab==="chat"||(mine&&live!==CH.loaded))return; 
+  if(live)chatMerge(r);else if(CH.tok===tok){CH.msgs=r.msgs;CH.pin=r.pin||null;}
+  const msgs=live?CH.msgs:r.msgs;
+  devPut("chat",{t:tok,msgs:msgs.slice(-60),pin:live?CH.pin:r.pin||null});
 }
 async function chatLoadOld(){
   if(CH.oldBusy||!CH.more||!CH.loaded)return;
