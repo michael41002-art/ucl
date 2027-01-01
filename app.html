@@ -1165,14 +1165,14 @@ function pushBanner(){
   }
   if(S.pushOn)return "";
   if(lsGet("ucl-push-x")||!S.pushChecked)return "";
-  return '<div class="banner"><span>תזכורת לטלפון כמה שעות לפני משחק שעוד לא ניחשת</span><span class="ctl"><button class="btn" type="button" data-x="pushOn">הפעלת תזכורות</button><button class="btn ghost small" type="button" data-x="pushX">לא עכשיו</button></span></div>';
+  return '<div class="banner"><span>תזכורת לטלפון לפני משחק שעוד לא ניחשת או שאלה שעוד לא ענית עליה</span><span class="ctl"><button class="btn" type="button" data-x="pushOn">הפעלת תזכורות</button><button class="btn ghost small" type="button" data-x="pushX">לא עכשיו</button></span></div>';
 }
 function pushCardHtml(){
   const d=S.data;if(!d||!d.me||!d.vapid)return "";
   let body;
   if(!pushSupported())body='<p>במכשיר הזה אי אפשר לקבל תזכורות. באייפון צריך להוסיף את האפליקציה למסך הבית ולפתוח אותה משם.</p>';
   else if(S.pushOn)body='<p class="pushline"><span>🔔 תזכורות פעילות במכשיר הזה</span><button type="button" data-x="pushTest">שליחת בדיקה</button><button type="button" data-x="pushOff">כיבוי</button></p>';
-  else body='<p>תזכורת כמה שעות לפני משחק שעוד לא ניחשת.</p><div><button class="btn" type="button" data-x="pushOn">הפעלת תזכורות</button></div>';
+  else body='<p>תזכורת כמה שעות לפני משחק שעוד לא ניחשת או שאלה שעוד לא ענית עליה.</p><div><button class="btn" type="button" data-x="pushOn">הפעלת תזכורות</button></div>';
   return '<div class="card"><div><h2>תזכורות לטלפון</h2></div>'+body+'</div>';
 }
 function pushKeyBytes(k){const s=k.replace(/-/g,"+").replace(/_/g,"/");const r=atob(s+"=".repeat((4-s.length%4)%4));const a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
