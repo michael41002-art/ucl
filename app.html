@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ניחושי הצמרת</title>
+<meta name="google" content="notranslate">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1A2233" media="(prefers-color-scheme: dark)">
@@ -498,7 +499,7 @@ body.kbd.inchat main .wrap{padding-bottom:16px}
 .mn-sum{margin:0 0 10px;font-size:14px;color:var(--muted)}.mn-sum b{color:var(--ink)}.mn-jump{border-color:transparent;background:var(--gold-bg);color:var(--gold);font-weight:600}
 .mlist{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:2px 14px}.day h3{font-size:15px;font-weight:600;color:var(--ink);margin-top:14px}
 .mrow{padding:8px 0 14px;scroll-margin:90px}.mrow+.mrow{border-top:1px solid var(--line)}.mrow.flash{animation:mflash 1.6s;border-radius:12px}
-.mn-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.mn-top .mn-when b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.mn-top .ctl{flex-wrap:nowrap}
+.mn-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.mn-top .mn-when b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.mn-top .ctl{flex-wrap:nowrap}.mn-top .pill{display:inline-block;white-space:nowrap}
 .mn-jk{border:0;background:none;padding:0;min-height:44px}.mn-jk span{display:inline-block;padding:5px 11px;border-radius:99px;background:var(--surface-2);color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}.mn-jk[aria-pressed="true"] span{background:#F6D88F;color:#26324D}
 .mn-line{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px minmax(0,1fr);gap:8px;align-items:center}
 .mn-line .g{width:48px;height:52px;border:1.5px solid transparent;border-radius:12px;background:var(--surface-2);font-weight:600}.mn-line .g::placeholder{color:var(--muted);opacity:1}.mn-line .g:focus{border-color:var(--accent);background:var(--surface)}
@@ -777,7 +778,7 @@ const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(
 
 const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
 const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
-const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="8f5b665",BUSY="השרת עמוס כרגע, מנסים שוב";
+const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="63e1508",BUSY="השרת עמוס כרגע, מנסים שוב";
 const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
 
@@ -4776,6 +4777,14 @@ function goLink(){
 function openLink(u){const i=String(u||"").indexOf("#");S.goto=i<0?"":String(u).slice(i+1);goLink();}
 if(/^#(pick|q|table|delete)(=|$)/.test(location.hash||"")){S.goto=location.hash.slice(1);try{history.replaceState(history.state,"",location.pathname+location.search);}catch(e){}}
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.open)openLink(e.data.open);});
+
+window.addEventListener("hashchange",()=>{
+  const h=location.hash||"",own=/^#(pick|q|table|delete)(=|$)/.test(h);
+  if(/^#join=/.test(h)){groupDeepLink();return;}
+  if(!own&&h!=="#chat")return;
+  try{history.replaceState(history.state,"",location.pathname+location.search);}catch(e){}
+  if(own)openLink(h);else setTab("chat");
+});
 const _renderAllNav=renderAll;renderAll=function(){_renderAllNav();if(S.goto)goLink();};
 
 
