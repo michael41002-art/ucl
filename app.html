@@ -776,7 +776,7 @@ const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(
 
 const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
 const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
-const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="495fb60",BUSY="השרת עמוס כרגע, מנסים שוב";
+const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="44c5038",BUSY="השרת עמוס כרגע, מנסים שוב";
 const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
 
@@ -941,7 +941,7 @@ function badge(n){
   const h=badge0(n),id=S.data&&S.data.logos&&S.data.logos[n];
   if(!id)return h;
   const src=String(id).indexOf("c:")===0?"https:"+"/"+"/a.espncdn.com/combiner/i?img=/i/teamlogos/countries/500/"+String(id).slice(2)+".png&h=96&w=96":String(id).indexOf("t:")===0?"https:"+"/"+"/r2.thesportsdb.com/images/media/team/badge/"+String(id).slice(2)+"/small":"https:"+"/"+"/a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/"+id+".png&h=96&w=96";
-  return h.replace('<span class="badge"','<span class="badge hasl"').replace(/<\/span>$/,'<img src="'+src+'" alt="" loading="lazy" onerror="this.parentNode.classList.remove(\'hasl\');this.remove()"></span>');
+  return h.replace('<span class="badge"','<span class="badge hasl"').replace(/<\/span>$/,'<img src="'+logoSrc(src)+'" data-u="'+src.replace(/&/g,"&amp;")+'" alt="" loading="lazy" onerror="this.parentNode.classList.remove(\'hasl\');this.remove()"></span>');
 }
 function badge0(n){
   const t=TB[n];
@@ -1966,11 +1966,11 @@ if(window.__appNew)setTimeout(window.appUpdated,500);
 document.addEventListener("input",e=>{if(!e.target.matches("#bcTitle,#bcText"))return;const T=$("#npT"),B=$("#npB");if(T)T.textContent="📣 "+(($("#bcTitle").value||"").trim()||"הודעה מהמנהל");if(B)B.textContent=($("#bcText").value||"").trim()||"כאן יופיע תוכן ההודעה";});
 
 function openAdminDeep(){
-  try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+  try{history.replaceState(history.state,"",location.pathname+location.search);}catch(e){}
   if(!(S.data&&S.data.me&&S.data.me.admin))return;
   closeNews();S.adminCode=S.token;S.admin=null;S.atab="dash";setTab("admin");window.scrollTo(0,0);renderAdmin();adminLoad();
 }
-if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.open&&String(e.data.open).indexOf("#admin")>=0){location.hash="admin";if(S.data)openAdminDeep();}});
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.open&&String(e.data.open).indexOf("#admin")>=0){if(S.data)openAdminDeep();else location.hash="admin";}});
 function inactiveHtml(){
   const X=S.aex;if(!X)return "";
   const inv=X.invite;
@@ -4619,6 +4619,118 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft")storyGo(1);else if(e.key==="ArrowRight")storyGo(-1);
   else if(e.key==="Tab"){const l=[...document.querySelectorAll("#story button")].filter(b=>b.offsetParent),f=l[0],z=l[l.length-1],c=document.activeElement;if(!f)return;if(!$("#story").contains(c)){e.preventDefault();f.focus();}else if(e.shiftKey&&c===f){e.preventDefault();z.focus();}else if(!e.shiftKey&&c===z){e.preventDefault();f.focus();}}
 });
+
+
+
+const navProf=()=>S.prevTab&&S.prevTab!=="profile"?S.prevTab:"table";
+function navTab(t){
+  if(t==="games")return 0;
+  if(t==="admin")return 2;
+  if(t!=="profile"||S.profMine)return 1;
+  return 1+navTab(navProf())+(S.prCame&&!S.prVs&&S.data&&S.data.me&&S.profile!==S.data.me.name?1:0);
+}
+
+const navLast=()=>[...document.querySelectorAll(".newsov")].pop();
+const NAV=[
+  [()=>!!navLast(),()=>navLast().click()],
+  [()=>!!$("#onb"),()=>closeOnb()],
+  [()=>!!S.story,()=>closeStory()],
+  [()=>{const d=$("#sheet");return !!d&&!d.hidden;},()=>closeSheet()],
+  [()=>!!S.sn,()=>closeSn()],
+  [()=>!!S.night,()=>closeNight()],
+  [()=>{const m=duelMatch();return !!(m&&!S.duel.card&&S.pvOpen&&S.pvOpen.has(m.id));},()=>{duelInfo(false);renderDuel();}],
+  [()=>!!S.duel,()=>closeDuel()],
+];
+const navDepth=()=>NAV.filter(l=>l[0]()).length+navTab(S.tab);
+function navBack(){
+  const l=NAV.find(x=>x[0]());if(l){l[1]();return;}
+  if(S.tab==="profile"&&!S.profMine){const b=document.querySelector('[data-x="profBack"]');if(b){b.click();return;}}
+  if(S.tab==="admin"&&S.data&&S.data.me){S.prevTab="games";S.profile=S.data.me.name;S.profMine=true;setTab("profile");window.scrollTo(0,0);return;}
+  if(S.tab!=="games")setTab("games");
+}
+const navState=()=>{const s=history.state;return s&&+s.app||0;};
+let navN=navState(),navDrop=0;
+function navSync(){
+  const s=history.state;if(navDrop||(s&&(s.kick||s.pvp)))return;
+  const d=navDepth();
+  try{
+    while(navN<d)history.pushState({app:++navN},"");
+    
+    if(navN>d){history.go(d-navN);navDrop=setTimeout(()=>{navDrop=0;navN=navState();},1500);}
+  }catch(e){}
+}
+window.addEventListener("popstate",e=>{
+  const s=e.state,n=s&&+s.app||0;if(s&&(s.kick||s.pvp))return;
+  if(navDrop){clearTimeout(navDrop);navDrop=0;}
+  else for(let i=navN;i>n;i--)navBack();
+  navN=n;navSync();
+});
+let navT=0;const navSoon=()=>{if(!navT)navT=setTimeout(()=>{navT=0;navSync();},0);};
+new MutationObserver(navSoon).observe(document.body,{childList:true,attributes:true,attributeFilter:["class"]});
+["click","keydown"].forEach(t=>document.addEventListener(t,navSoon,true));
+const _setTabNav=setTab;setTab=function(t){_setTabNav(t);navSoon();logoSoon();};
+
+
+
+S.goto="";
+function goMissing(id){
+  const open=S.data.matches.filter(m=>!m.final&&!m.note&&!locked(m)&&!m.mine).sort((a,b)=>kick(a)-kick(b));
+  return open.find(m=>m.id===id)||open.find(m=>kick(m)-now()<8*864e5)||null;
+}
+function goLink(){
+  const m=/^(pick|q|table)(?:=(.*))?$/.exec(S.goto||"");if(!m||!S.data){if(!m)S.goto="";return;}
+  const s=history.state;
+  if(!S.data.me||$("#onb")||(s&&(s.kick||s.pvp))){S.goto="";return;} 
+  let k=m[2]||"";try{k=decodeURIComponent(k);}catch(e){}
+  const x=m[1]==="pick"?goMissing(k):null,q=m[1]==="q"?qList().find(y=>y.round===k)||qList()[0]:null;
+  
+  if(S.stale&&((m[1]==="pick"&&(!x||(k&&x.id!==k)))||(m[1]==="q"&&(!q||(k&&q.round!==k)))))return;
+  S.goto="";for(let l,i=0;i<9&&(l=NAV.find(y=>y[0]()));i++)l[1]();
+  if(m[1]==="table"){setTab("table");window.scrollTo(0,0);return;}
+  if(x){S.round=x.round;lsSet("ucl-round",x.round);S.gleague="all";setTab("games");renderGames();openDuel(x.id);return;}
+  if(m[1]==="pick"&&k&&S.data.matches.some(y=>y.id===k)){gotoMatch(k);return;} 
+  setTab("games");window.scrollTo(0,0);
+  if(q)qGo(q.round,true);
+}
+function openLink(u){const i=String(u||"").indexOf("#");S.goto=i<0?"":String(u).slice(i+1);goLink();}
+if(/^#(pick|q|table)(=|$)/.test(location.hash||"")){S.goto=location.hash.slice(1);try{history.replaceState(history.state,"",location.pathname+location.search);}catch(e){}}
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.open)openLink(e.data.open);});
+const _renderAllNav=renderAll;renderAll=function(){_renderAllNav();if(S.goto)goLink();};
+
+
+
+const LG_KEEP=30*864e5,LG_MAX=250,LG_BOX="ucl-logos",LG_URL=/^https:\/\/(a\.espncdn\.com|r2\.thesportsdb\.com)\//;
+const logoMem={};let logoBusy=false;const logoTried={};
+const logoSrc=u=>logoMem[u]||u;
+async function logoLoad(){
+  try{
+    const c=await caches.open(LG_BOX),ks=await c.keys();
+    if(ks.length>LG_MAX)await Promise.all(ks.slice(0,ks.length-LG_MAX).map(k=>c.delete(k)));
+    await Promise.all(ks.slice(-LG_MAX).map(async k=>{
+      const r=await c.match(k);if(!r)return;
+      logoMem[k.url]=URL.createObjectURL(await r.blob());
+      if(Date.now()-(+r.headers.get("x-at")||0)<LG_KEEP)logoTried[k.url]=1;
+    }));
+    document.querySelectorAll(".badge img").forEach(i=>{if(logoMem[i.src])i.src=logoMem[i.src];});
+  }catch(e){}
+  logoSoon();
+}
+
+async function logoSave(){
+  if(logoBusy||document.hidden||navigator.onLine===false||document.body.classList.contains("kg-open"))return;logoBusy=true;
+  try{
+    const c=await caches.open(LG_BOX),us=[...new Set([...document.querySelectorAll(".badge img[data-u]")].map(i=>i.dataset.u))].filter(u=>LG_URL.test(u)&&!logoTried[u]).slice(0,40);
+    for(let i=0;i<us.length;i+=6)await Promise.all(us.slice(i,i+6).map(async u=>{
+      logoTried[u]=1;
+      try{const r=await fetch(u,{mode:"cors",credentials:"omit"});if(!r.ok)return;const b=await r.blob();if(!/^image\//.test(b.type)||b.size>1e5)return;
+        await c.put(u,new Response(b,{headers:{"content-type":b.type,"x-at":String(Date.now())}}));}catch(e){}
+    }));
+  }catch(e){}
+  logoBusy=false;
+}
+let logoT=0;function logoSoon(){clearTimeout(logoT);logoT=setTimeout(logoSave,3000);}
+const _renderAllLogo=renderAll;renderAll=function(){_renderAllLogo();logoSoon();};
+if(window.caches)logoLoad();
 
 
 
