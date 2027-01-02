@@ -667,6 +667,15 @@ main .wrap>:empty{display:none}.wsw+.rounds{margin-top:0}
 .alb-i{position:sticky;bottom:8px;margin:0;border-radius:14px;padding:12px 14px;background:#16233F;color:#fff;box-shadow:0 0 0 1px #55648A;font-size:14px;line-height:1.5;text-align:center}
 @media (prefers-reduced-motion:no-preference){.alb:not(.still) .nw{animation:albop .6s .25s cubic-bezier(.2,.9,.3,1.3) backwards}@keyframes albop{from{transform:rotateY(90deg) scale(.85)}}}
 .alb-c{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:12px 0 0;border:0;padding:8px 14px;text-align:start}.alb-c>span:nth-child(2){flex:1;min-width:0}.alb-c b{display:block;font-weight:600}.alb-c small{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:var(--muted)}.alb-c em{flex:none;font-style:normal;font-size:14px;font-weight:600;color:var(--accent)}.alb-m{flex:none;display:flex}.alb-m i{width:30px;height:40px;border-radius:7px;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line)}.alb-m i+i{margin-inline-start:-10px;transform:rotate(-7deg)}.alb-m .no{background:var(--surface);border:1.5px dashed var(--muted);box-sizing:border-box}.alb-c.nw .alb-m i{box-shadow:0 0 0 2px #E0A526}
+ 
+.brk-ic{display:block;color:var(--accent)}.brk-h h2,.brk-f h2{margin:0;font-size:24px;font-weight:600;line-height:1.3}.brk-h p,.brk-f p{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.brk-f{display:flex;flex-direction:column;gap:14px;min-height:calc(100dvh - 120px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}.brk-p{display:flex;gap:4px}.brk-p i{flex:1;height:6px;border-radius:3px;background:var(--line)}.brk-p i.on{background:var(--accent)}.brk-p i.now{background:var(--ink)}
+.brk-v{position:relative;flex:1;min-height:260px;border-radius:20px;overflow:hidden;background:#fff}.brk-v button{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;padding:0}.brk-v .h{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%)}.brk-v .a{clip-path:polygon(0 0,56.6% 0,40.6% 100%,0 100%)}
+.brk-v span{position:absolute;top:50%;width:44%;transform:translateY(-50%);text-align:center}.brk-v .h span{right:3%}.brk-v .a span{left:3%}.brk-v b{display:block;font-weight:700;line-height:1.15;overflow-wrap:anywhere}.brk-v small{display:block;margin-top:8px;font-size:14px;font-weight:600}.brk-v button:focus-visible{outline:4px solid #F6D88F;outline-offset:-8px}
+.brk-b{display:flex;gap:10px}.brk-b button{flex:1}.brk-b button:disabled{visibility:hidden}
+.brk-t{display:block;width:100%;max-width:400px;margin:0 auto}.brk-t path{fill:none;stroke:var(--line);stroke-width:1.5}.brk-t text{font-weight:600;font-size:11px;text-anchor:middle;dominant-baseline:central;direction:ltr}.brk-t g{cursor:pointer;outline:none}.brk-t .c{stroke:var(--muted);stroke-width:1}.brk-t .no{fill:var(--bg);stroke:var(--line);stroke-width:1.5}.brk-t .ok{fill:#D99A12}.brk-t .c.out{fill:var(--bg);stroke-dasharray:3 3}.brk-t text.out{fill:var(--muted);text-decoration:line-through}.brk-t g[aria-pressed=true] .c,.brk-t g:focus-visible .c{stroke:var(--ink);stroke-width:3.5}
+.brk-i{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 4px;min-height:48px;margin:0;font-size:15px;line-height:1.5;text-align:center}.brk-i button{min-height:44px;margin-inline-start:8px;border:0;border-radius:12px;padding:0 16px;background:var(--accent-soft);font-weight:600}
+.brk-a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}.brk-a+.brk-a{border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -792,7 +801,7 @@ const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(
 
 const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
 const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
-const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="50dae4e",BUSY="השרת עמוס כרגע, מנסים שוב";
+const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="b948c02",BUSY="השרת עמוס כרגע, מנסים שוב";
 const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
 
@@ -2309,7 +2318,7 @@ function renderGames(){
   const act=!!me&&ms.some(m=>!locked(m)&&!m.note);
   const nowL=ms.filter(isLiveNow);
   
-  let h=israelCardHtml()+googleLinkHtml()+liveNowHtml(ms)+(nowL.length&&!ms.some(m=>!locked(m)&&!m.note&&!pickNow(m))?"":heroHtml(ms))+qDeckHtml()+(nowL.length?"":albumCardHtml())+leaguesBackHtml()+weekSwitchHtml(ms);
+  let h=israelCardHtml()+googleLinkHtml()+liveNowHtml(ms)+(nowL.length&&!ms.some(m=>!locked(m)&&!m.note&&!pickNow(m))?"":heroHtml(ms))+qDeckHtml()+(nowL.length?"":brkCardHtml()+albumCardHtml())+leaguesBackHtml()+weekSwitchHtml(ms);
   if(me){const fin=ms.filter(m=>m.final);if(fin.length)h+='<p class="mn-sum">הנקודות שלך במחזור: <b>'+fin.reduce((s,m)=>s+(m.minePts||0),0)+'</b></p>';}
   
   
@@ -2572,6 +2581,11 @@ const OUT={
     
     send:x=>x.id==="nat"?call("api_bonus_nat",x.tok,x.v):S.stale?Promise.reject(new Error("אין חיבור לשרת")):call("api_bonus",x.tok,Object.assign({},S.data.bonus.mine||{},{[x.id]:x.v})),
     done:x=>x.v?"הבחירה נשמרה":"הבחירה הוסרה",reload:true},
+  
+  brk:{
+    get:d=>d.bracket?d.bracket.mine:null,
+    show:(d,_,v,force)=>{if(d.bracket&&(force||brkOpen(d.bracket)))d.bracket.mine=v;},
+    send:x=>call("api_bracket",x.tok,x.v),done:x=>x.v.every(Boolean)?"העץ שלך נשמר":""},
   fav:{
     get:d=>{const p=d.players.find(x=>x.id===d.me.id);return p&&p.favKey||"";},
     show:(d,_,v)=>{const p=d.players.find(x=>x.id===d.me.id),q=d.teams.find(x=>x.key===v);if(p){p.favKey=v;p.fav=q?q.heb:"";}},
@@ -2604,7 +2618,7 @@ function outFlush(key){
       const o=last();
       if(!o){const q=outGet();if(q[key]){q[key].p=x.v;outSet(q);}return null;} 
       delete o[key];outSet(o);
-      if(x.tok===S.token){toast(A.done(x));if(A.reload)load();}
+      if(x.tok===S.token){const d=A.done(x);if(d)toast(d);if(A.reload)load();}
       return "ok";
     }catch(e){
       const msg=errMsg(e),o=last();
@@ -2735,7 +2749,7 @@ function renderAdmin(){
   const ae=document.activeElement;if(ae&&el.contains(ae)&&ae.matches("input,select,textarea"))return;
   if(!S.admin){el.innerHTML='<div class="empty"><strong>טוען…</strong></div>';return;}
   if(!S.data){el.innerHTML="";return;}
-  const A=S.admin,P=adminParts(),main=isMain(),keep=admKeep(el),fkey=admKey(el);
+  const A=S.admin,P=adminParts(),main=isMain(),keep=admKeep(el),fkey=admKey(el),y0=window.scrollY,sec0=el.dataset.sec;
   const secs=ASEC.filter(x=>admSecOk(x[0]));
   let at=ATAB_OLD[S.atab]||S.atab;if(!secs.some(x=>x[0]===at))at=secs[0][0];S.atab=at;
   const nTask=P?admTasks(P).length:0;
@@ -2748,6 +2762,7 @@ function renderAdmin(){
     can("questions")&&admTool("q","שאלת השבוע",()=>P.nextq+qAdminHtml(A),P.D.nextQ?"השאלה הבאה מוכנה":"השאלה הבאה עוד לא נוצרה"),
     can("questions")&&admTool("pq","שאלות חודש ועונה",()=>periodAdminHtml(A),"כתיבה, עריכה וקביעת תשובה"),
     main&&admTool("champs","אלופות ומלכי שערים",()=>champsHtml(A),"ממלאים בסוף העונה"),
+    main&&admTool("brk","עץ הנוקאאוט",brkAdminHtml,"ליגת האלופות, משמינית הגמר"),
     main&&admTool("locks","נעילת הבונוס",locksHtml,"עד מתי אפשר לבחור"),
     main&&admTool("tops","קבוצות הצמרת",()=>topsHtml(A),"אילו משחקים נכנסים"),
     main&&admTool("isr","ליגת העל",()=>isrHtml(A),"מקור התוצאות")]);
@@ -2779,6 +2794,8 @@ function renderAdmin(){
   el.dataset.ctx=admCtx();admRestore(el,keep);
   if(fkey){const n=el.querySelector(fkey);if(n)n.focus({preventScroll:true});}
   applyPlayerFilter();applyAuditFilter();applyMatchFilter();
+  
+  if(sec0===at&&window.scrollY!==y0)window.scrollTo(0,y0);el.dataset.sec=at;
   if(S.ascroll){const t=document.getElementById(S.ascroll);S.ascroll=null;if(t)setTimeout(()=>t.scrollIntoView({behavior:"smooth",block:"start"}),30);}
 }
 document.addEventListener("click",async e=>{
@@ -4193,7 +4210,7 @@ function renderTableInner(){
   }
   h+='<div id="recapSlot"></div><section class="sn-more"><h2>עוד על החבורה</h2>'
     +(lastDoneRound()?moreRow('data-x="story"',"סיפור המחזור","המנצח, ההפתעה והפספוס","לצפייה")+(d.me?moreRow('data-x="tmom"',"מה השתנה במחזור","הטבלה זזה משחק אחרי משחק","לצפייה"):""):"")
-    +(d.me?albumRow(d.me.name,true):"")
+    +(d.me&&d.bracket?moreRow('data-x="brk" aria-haspopup="dialog"',"עץ הנוקאאוט",brkOpen(d.bracket)?"פתוח למילוי עד "+brkUntil(d.bracket):"לוח נפרד, עם העצים של כולם","לצפייה"):"")+(d.me?albumRow(d.me.name,true):"")
     +moreRow('data-x="snOpen" data-k="stats"',"שיאים וסטטיסטיקות","מי נועז, מי צפוי ומי מדויק בכל ליגה","לצפייה")
     +moreRow('data-x="share" data-k="table"',"תמונה של הטבלה","כל השמות והנקודות, לקבוצה בוואטסאפ","לשתף")+'</section></div>';
   const a=document.activeElement,key=a&&el.contains(a)?snKey(a):"";
@@ -4379,9 +4396,9 @@ function renderSn(){
     return;
   }
   const s0=d.querySelector(".sn-scr"),top=s0?s0.scrollTop:0,a=document.activeElement,key=a&&d.contains(a)?snKey(a):"";
-  if(N.k==="stats"||N.k==="rules"||N.k==="album"){
-    const t=N.k==="rules"?"איך זה עובד":N.k==="album"?"אלבום המדבקות":"שיאים וסטטיסטיקות";d.className="mn-ov";d.setAttribute("aria-label",t);
-    let b="";if(N.k==="rules")b=rulesSheet();else if(N.k==="album"){b=inGroup(()=>albumHtml(N));N.shown=true;}else try{b=inGroup(()=>statsHtml()+groupStatsHtml());}catch(e){logErr("groupStatsHtml",e);}
+  if(N.k==="stats"||N.k==="rules"||N.k==="album"||N.k==="brk"){
+    const t=N.k==="rules"?"איך זה עובד":N.k==="album"?"אלבום המדבקות":N.k==="brk"?"עץ הנוקאאוט":"שיאים וסטטיסטיקות";d.className="mn-ov";d.setAttribute("aria-label",t);
+    let b="";if(N.k==="rules")b=rulesSheet();else if(N.k==="album"){b=inGroup(()=>albumHtml(N));N.shown=true;}else if(N.k==="brk")b=inGroup(()=>brkHtml(N));else try{b=inGroup(()=>statsHtml()+groupStatsHtml());}catch(e){logErr("groupStatsHtml",e);}
     d.innerHTML='<div class="mn-bar sn-bar"><b>'+t+'</b>'+x+'</div><div class="sn-scr"><div class="tstack">'+(b||'<p class="sn-note">הסטטיסטיקות יופיעו אחרי המשחקים הראשונים.</p>')+'</div></div>';
   }else{
     d.className="sn-sheet";d.setAttribute("aria-label",snTitle(N));
@@ -4907,6 +4924,146 @@ document.addEventListener("click",e=>{
   if(S.sn&&S.sn.k==="album"){S.sn.a=n;S.sn.t="";renderSn();const s=document.querySelector("#season .sn-scr"),x=document.querySelector("#season .mn-x");if(s)s.scrollTop=0;if(x)x.focus({preventScroll:true});}
   else{openSn("album",n);if(S.tab==="games")renderGames();} 
 });
+
+
+
+const BRK_N=["שמינית הגמר","רבע הגמר","חצי הגמר","הגמר"],BRK_L=[8,4,2,1],BRK_OFF=[0,8,12,14],BRK_PTS=[1,2,4,8];
+const brkR=n=>n<8?0:n<12?1:n<14?2:3;
+const brkPair=(T,l,n)=>n<8?[T[n*2].en,T[n*2+1].en]:[l[(n-8)*2]||"",l[(n-8)*2+1]||""];
+
+function brkClean(T,l){const o=[];for(let n=0;n<15;n++){const t=l[n]||"";o.push(t&&brkPair(T,o,n).indexOf(t)>=0?t:"");}return o;}
+const brkOpen=b=>!!b&&!b.win&&now()<Date.parse(b.lockAt);
+const brkMine=b=>brkClean(b.teams,b.mine||[]);
+const brkHe=(b,en)=>{const t=b.teams.find(x=>x.en===en);return t?t.heb:en;};
+const brkNext=p=>p.indexOf("");
+
+function brkOut(b,t){const w=b.win||[];return w.some((x,n)=>x&&x!==t&&brkPair(b.teams,w,n).indexOf(t)>=0);}
+function brkBoard(b){
+  const ok=new Set(S.data.players.map(p=>p.id)),l=(b.all||[]).filter(x=>ok.has(x.id)).slice().sort((x,y)=>y.pts-x.pts||x.name.localeCompare(y.name,"he"));
+  return l.map(x=>Object.assign({rank:1+l.filter(y=>y.pts>x.pts).length},x));
+}
+function brkPick(b,n,t){const p=brkMine(b);p[n]=t;outSave("brk","x",brkClean(b.teams,p));}
+
+const brkUntil=b=>esc(fFull.format(new Date(b.lockAt)));
+const BRK_ICO='<svg class="brk-ic" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v8h12V6M13 14v6M21 34v-8h12v8M27 26v-6M13 20h14"/><circle cx="20" cy="20" r="4.5" fill="currentColor" stroke="none"/></svg>';
+function brkCardHtml(){
+  const b=S.data.bracket;if(!b||!S.data.me)return "";
+  const p=brkMine(b),n=p.filter(Boolean).length,open=brkOpen(b);let t,s,go="לעץ",nw=false;
+  if(open){
+    if(n<15){t="עץ הנוקאאוט פתוח";s=(n?n+" מתוך 15 בחירות, עד ":"15 בחירות, עד ")+brkUntil(b);go=n?"להמשיך":"למלא";nw=true;}
+    else{t="העץ שלך מוכן";s="האלופה שבחרת: "+esc(brkHe(b,p[14]));}
+  }else{
+    const l=inGroup(()=>brkBoard(b)),m=l.find(x=>x.id===S.data.me.id);
+    t=m?ptsTxt(m.pts)+" בעץ הנוקאאוט":"עץ הנוקאאוט";s=m?"מקום "+m.rank+" מתוך "+l.length:n?"העץ ננעל":"לא מילאת הפעם. אפשר לראות את העצים של החברים";
+  }
+  return '<button type="button" class="sn-card alb-c'+(nw?" nw":"")+'" data-x="brk" aria-haspopup="dialog"><span aria-hidden="true">'+BRK_ICO+'</span><span><b>'+t+'</b><small>'+s+'</small></span><em>'+go+'</em></button>';
+}
+
+ 
+function brkFillHtml(b,p,n){
+  const r=brkR(n),k=n-BRK_OFF[r],q=brkPair(b.teams,p,n),he=q.map(t=>brkHe(b,t)),c=matchCols({home:he[0],away:he[1]},isDark()),done=p.filter(Boolean).length;
+  const half=(i,s)=>'<button type="button" class="'+s+'" data-x="brkPick" data-i="'+i+'" aria-pressed="'+(p[n]===q[i])+'" style="background:'+c[s].full+';color:'+c[s].ink+'"><span><b style="font-size:'+nameSz(he[i],26,22)+'px">'+esc(he[i])+'</b>'+(p[n]===q[i]?'<small>הבחירה שלך</small>':"")+'</span></button>';
+  return '<div class="brk-f"><div><h2>'+(r===3?"מי תזכה בגביע?":"מי עולה?")+'</h2><p>'+BRK_N[r]+(BRK_L[r]>1?", "+(k+1)+" מתוך "+BRK_L[r]:"")+'. '+(BRK_PTS[r]===1?"נקודה אחת":BRK_PTS[r]+" נקודות")+' לבחירה נכונה.</p></div>'
+    +'<div class="brk-p" role="img" aria-label="'+done+' מתוך 15 בחירות">'+p.map((x,i)=>'<i class="'+(i===n?"now":x?"on":"")+'"></i>').join("")+'</div>'
+    +'<div class="brk-v">'+half(0,"h")+half(1,"a")+'</div>'
+    +'<div class="brk-b"><button type="button" class="mn-b2" data-x="brkGo" data-i="'+(n-1)+'"'+(n?"":" disabled")+'>לבחירה הקודמת</button><button type="button" class="mn-b2" data-x="brkTree">לראות את העץ</button></div></div>';
+}
+
+ 
+const BRK_Y=[20,70,118,163],brkXY=(row,i)=>{const n=8>>row,top=i<n,y=BRK_Y[row];return [300-(i%n+.5)*300/n,top?y:420-y];};
+function brkTreeHtml(b,p,N){
+  const win=b.win||[];let g="",l="";
+  const node=(key,t,x,y,R,n)=>{
+    if(!t)return '<circle cx="'+x+'" cy="'+y+'" r="'+R+'" class="no"/>';
+    const he=brkHe(b,t),k=mnKit(he),ok=n>=0&&win[n]===t,out=n>=0&&!ok&&brkOut(b,t),s=esc(he)+(ok?", ניחוש נכון":out?", הודחה":"");
+    return '<g tabindex="0" role="button" data-x="brkT" data-k="'+key+'" aria-pressed="'+(N.t===key)+'" aria-label="'+s+'"><circle cx="'+x+'" cy="'+y+'" r="'+(R+5)+'" fill="transparent"/>'+(ok?'<circle cx="'+x+'" cy="'+y+'" r="'+(R+3.5)+'" class="ok"/>':"")
+      +'<circle cx="'+x+'" cy="'+y+'" r="'+R+'" class="c'+(out?" out":"")+'"'+(out?"":' style="fill:'+k[0]+'"')+'/><text x="'+x+'" y="'+y+'"'+(out?' class="out"'+(R>20?' style="font-size:17px"':""):' style="fill:'+albInk(k[0])+(R>20?";font-size:17px":"")+'"')+'>'+esc(TB[he]?TB[he][0]:t.replace(/[^A-Za-z]/g,"").slice(0,3).toUpperCase())+'</text></g>';};
+  const line=(x,y,u,v)=>{const m=(y+v)/2;l+='<path d="M'+x+' '+y+'V'+m+'H'+u+'V'+v+'"/>';};
+  for(let i=0;i<16;i++){const a=brkXY(0,i),c=brkXY(1,i>>1);line(a[0],a[1],c[0],c[1]);g+=node("t"+i,b.teams[i].en,a[0],a[1],16,-1);}
+  for(let n=0;n<14;n++){const r=brkR(n),i=n-BRK_OFF[r],a=brkXY(r+1,i),c=r<2?brkXY(r+2,i>>1):[150,210];line(a[0],a[1],c[0],c[1]);g+=node("n"+n,p[n],a[0],a[1],16,n);}
+  g+=node("n14",p[14],150,210,27,14);
+  return '<svg class="brk-t" viewBox="0 0 300 420" role="group" aria-label="עץ הנוקאאוט">'+l+g+'</svg>';
+}
+const BRK_TO=["עולה לרבע הגמר","עולה לחצי הגמר","עולה לגמר","זוכה בגביע"];
+function brkInfo(b,p,N,edit){
+  const k=N.t||"",i=+k.slice(1),n=k[0]==="t"?i>>1:i,t=k&&(k[0]==="t"?b.teams[i].en:p[i]);
+  if(!t)return '<p class="brk-i" aria-live="polite">'+(b.win?"טבעת זהב: ניחוש נכון. קו מקווקו: הודחה.":edit?"נגיעה בקבוצה מציגה את השם שלה ומאפשרת לשנות":"נגיעה בקבוצה מציגה את השם שלה")+'</p>';
+  const w=(b.win||[])[i],s=k[0]==="t"?BRK_N[0]:BRK_TO[brkR(i)]+(w===t?". ניחוש נכון, "+ptsTxt(BRK_PTS[brkR(i)]):brkOut(b,t)?". הודחה":"");
+  return '<p class="brk-i" aria-live="polite"><span><b>'+esc(brkHe(b,t))+'</b>, '+s+'</span>'+(edit?'<button type="button" data-x="brkGo" data-i="'+n+'">לשנות</button>':"")+'</p>';
+}
+function brkHtml(N){
+  const b=S.data.bracket;if(!b)return '<p class="sn-note">העץ לא פתוח כרגע.</p>';
+  const open=brkOpen(b),mine=brkMine(b),nx=brkNext(mine),note='<p class="sn-note">הניקוד בעץ: נקודה לכל קבוצה שעולה מהשמינית, 2 מרבע הגמר, 4 מחצי הגמר ו-8 לאלופה. עולה מי שהמשיכה לשלב הבא, גם בהארכה או בפנדלים. זה לוח נפרד, והוא לא משפיע על הטבלה הראשית.</p>';
+  if(open){
+    
+    if(!N.tree){const n=N.i>=0&&brkPair(b.teams,mine,N.i).every(Boolean)?N.i:nx;if(n>=0)return brkFillHtml(b,mine,n);}
+    return '<div class="brk-h"><h2>'+(nx<0?"העץ שלך מוכן":mine.filter(Boolean).length+" מתוך 15 בחירות")+'</h2><p>'+(nx<0?"האלופה שבחרת: "+esc(brkHe(b,mine[14]))+". ":"")+'אפשר לשנות עד '+brkUntil(b)+'.</p></div>'+brkTreeHtml(b,mine,N)+brkInfo(b,mine,N,true)
+      +(nx<0?"":'<button type="button" class="mn-go" data-x="brkGo" data-i="'+nx+'">להמשיך למלא</button>')
+      +'<p class="sn-note">'+(b.n===0?"עוד אף אחד לא סיים למלא.":b.n===1?"עץ אחד כבר מלא.":b.n+" עצים כבר מלאים.")+' העצים של האחרים נחשפים אחרי הנעילה.</p>'+note;
+  }
+  const L=brkBoard(b),me=S.data.me.id,real=N.a==="*",id=real?"":N.a||me,x=L.find(y=>y.id===id),p=real?b.win:x?x.p:id===me?mine:new Array(15).fill("");
+  const won=(b.win||[]).filter(Boolean).length,hit=p.filter((t,n)=>t&&t===(b.win||[])[n]).length,ch=p[14],he=ch?esc(brkHe(b,ch)):"";
+  const h=real?'<h2>העץ בפועל</h2><p>'+(ch?he+" זכתה בגביע.":"מי עלתה עד עכשיו.")+'</p>'
+    :x?'<h2>'+(id===me?"":esc(x.name)+": ")+ptsTxt(x.pts)+'</h2><p>מקום '+x.rank+' מתוך '+L.length+'. '+(won?hit+" נכונות מתוך "+won+" שהוכרעו. ":"")+(ch?"האלופה בעץ: "+he+(b.win&&b.win[14]===ch?", והיא זכתה":brkOut(b,ch)?", שהודחה":", עדיין בפנים")+".":"")+'</p>'
+    :'<h2>לא מילאת את העץ</h2><p>העץ ננעל עם השריקה הראשונה של שמינית הגמר. אפשר לעקוב אחרי העצים של החברים.</p>';
+  const row=(k,t,s,go)=>k===(real?"*":id)?'<div class="sn-row"><span><b>'+t+'</b><small>'+s+'</small></span><em class="n">'+go+'</em></div>':moreRow('data-x="brk" data-n="'+esc(k)+'"',t,s,go);
+  return '<div class="brk-h">'+h+'</div>'+brkTreeHtml(b,p,N)+brkInfo(b,p,N,false)
+    +(L.length?'<section class="sn-more"><h2>הלוח של העץ</h2>'+L.map(y=>row(y.id,y.rank+". "+esc(y.name)+(y.id===me?" (אני)":""),y.p[14]?"האלופה: "+esc(brkHe(b,y.p[14]))+(brkOut(b,y.p[14])?", הודחה":""):"בלי אלופה",ptsTxt(y.pts))).join("")+(won?row("*","העץ בפועל","מי עלתה באמת","לצפייה"):"")+'</section>':"")+note;
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest('[data-x^="brk"]'),b=S.data&&S.data.bracket;if(!t||!S.data||!S.data.me)return;
+  const a=t.dataset.x,N=S.sn&&S.sn.k==="brk"?S.sn:null,top=()=>{const s=document.querySelector("#season .sn-scr");if(s)s.scrollTop=0;};
+  if(a==="brk"){
+    if(!N){openSn("brk",t.dataset.n||"");return;}
+    N.a=t.dataset.n;N.t="";renderSn();top();const x=document.querySelector("#season .mn-x");if(x)x.focus({preventScroll:true});return;
+  }
+  if(!N||!b)return;
+  if(a==="brkT"){N.t=N.t===t.dataset.k?"":t.dataset.k;renderSn();return;}
+  if(a==="brkTree"){N.tree=true;N.t="";renderSn();top();return;}
+  if(a==="brkGo"){N.tree=false;N.i=+t.dataset.i;N.t="";renderSn();top();return;}
+  if(a==="brkPick"){
+    if(!brkOpen(b)){toast("העץ כבר ננעל");load();renderSn();return;}
+    const p=brkMine(b),n=N.i>=0&&brkPair(b.teams,p,N.i).every(Boolean)?N.i:brkNext(p);if(n<0)return;
+    brkPick(b,n,brkPair(b.teams,p,n)[+t.dataset.i]);N.i=-1;N.tree=brkNext(brkMine(b))<0;
+    renderSn();if(S.tab==="games")renderGames();top();const f=document.querySelector("#season .brk-v button")||document.querySelector("#season .mn-x");if(f)f.focus({preventScroll:true});
+  }
+});
+document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest('g[data-x="brkT"]');if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});
+
+ 
+const BA={d:null,o:null,err:"",busy:false};
+async function brkAdm(act,arg,ok){
+  if(BA.busy)return;BA.busy=true;
+  try{BA.d=await call("api_admin_bracket",S.adminCode,act,arg||{});BA.o=null;BA.err="";S.admN++;if(ok)toast(ok);if(act!=="get")load();}
+  catch(x){if(act==="get")BA.err=errMsg(x);else toast(errMsg(x));}
+  BA.busy=false;renderAdmin();
+}
+function brkAdminHtml(){
+  const d=BA.d,btn=(a,t,c)=>'<button type="button" class="btn '+(c||"")+'" data-xb="'+a+'">'+t+'</button>';
+  if(!d){if(!BA.err&&!BA.busy)setTimeout(()=>brkAdm("get"),0);return '<div class="card"><p>'+(BA.err?esc(BA.err):"טוען…")+'</p>'+(BA.err?'<div class="row">'+btn("get","לנסות שוב")+'</div>':"")+'</div>';}
+  if(!d.ready)return '<div class="card"><h2>עץ הנוקאאוט</h2><p>אחרי ההגרלה של שמינית הגמר מביאים מכאן את 8 הזוגות, מסדרים אותם לפי העץ הרשמי ופותחים לשחקנים.</p><div class="row">'+btn("import","להביא את הזוגות")+'</div></div>';
+  const T=BA.o||d.teams.map(t=>t.en),he=en=>(d.teams.find(t=>t.en===en)||{heb:en}).heb,st=d.on?(d.locked?"נעול. ":"פתוח לשחקנים. "):"עוד מוסתר מהשחקנים. ";
+  let h='<div class="card"><h2>עץ הנוקאאוט</h2><p>'+st+'הנעילה: '+esc(fFull.format(new Date(d.lockAt)))+'. '+(d.n===1?"עץ אחד נשמר":d.n+" עצים נשמרו")+'.</p>'+(d.warn?'<p><b>לבדוק: '+esc(d.warn)+'</b></p>':"");
+  if(d.on&&d.locked){
+    h+='<p>מי שעלתה מתעדכנת לבד כל שעה. אם משהו לא נכון, בוחרים כאן ידנית.</p>'+d.win.map((w,n)=>{const q=brkPair(d.teams,d.win,n);if(!q[0]||!q[1])return "";
+      return '<div class="field"><label for="bw-'+n+'">'+BRK_N[brkR(n)]+': '+esc(he(q[0]))+' או '+esc(he(q[1]))+'</label><select id="bw-'+n+'" data-xbw="'+n+'"><option value="">לפי ESPN'+(!d.man[n]&&w?": "+esc(he(w)):"")+'</option>'+q.map(t=>'<option value="'+esc(t)+'"'+(d.man[n]===t?" selected":"")+'>'+esc(he(t))+'</option>').join("")+'</select></div>';}).join("")+'<div class="row">'+btn("off","להסתיר את העץ","ghost")+'</div></div>';
+    return h;
+  }
+  h+='<p>הסדר חשוב: המנצחות של שני זוגות באותו רבע גמר נפגשות. רבעי הגמר 1 ו-2 מובילים לאותו חצי גמר, וגם 3 ו-4. צריך להשוות לעץ הרשמי של אופ"א לפני שפותחים.</p>';
+  for(let i=0;i<8;i++)h+=(i%2?"":'<h3 class="bn-h">רבע גמר '+(i/2+1)+'</h3>')+'<div class="brk-a"><span>'+esc(he(T[i*2]))+' נגד '+esc(he(T[i*2+1]))+'</span>'+(i?'<button type="button" class="btn small ghost" data-xb="up" data-i="'+i+'" aria-label="להעלות את '+esc(he(T[i*2]))+' נגד '+esc(he(T[i*2+1]))+'">למעלה</button>':"")+'</div>';
+  const noHe=d.teams.filter(t=>!/[\u0590-\u05FF]/.test(t.heb));
+  h+=noHe.map(t=>'<div class="field"><label for="bh-'+d.teams.indexOf(t)+'">השם בעברית של <bdi>'+esc(t.en)+'</bdi></label><input id="bh-'+d.teams.indexOf(t)+'" data-keep maxlength="24" dir="auto"></div>').join("");
+  return h+'<div class="row">'+(BA.o||noHe.length?btn("save","לשמור"):"")+(d.on?btn("off","להסתיר את העץ","ghost"):BA.o?"":btn("on","לפתוח לשחקנים"))+btn("import","לרענן מ-ESPN","ghost")+'</div></div>';
+}
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-xb]");if(!t||!S.adminCode)return;const a=t.dataset.xb,d=BA.d;
+  if(a==="up"){const o=(BA.o||d.teams.map(x=>x.en)).slice(),i=+t.dataset.i*2;o.splice(i-2,4,o[i],o[i+1],o[i-2],o[i-1]);BA.o=o;renderAdmin();return;}
+  if(a==="save"){const heb={};d.teams.forEach((x,i)=>{const n=document.getElementById("bh-"+i);if(n&&n.value.trim())heb[x.en]=n.value.trim();});brkAdm("save",{teams:BA.o||d.teams.map(x=>x.en),heb:heb},"נשמר");return;}
+  if(a==="on"&&!await appConfirm("לפתוח את העץ לכולם?","כל השחקנים יראו אותו במסך המשחקים ויוכלו למלא עד השריקה הראשונה. כדאי לוודא שהסדר זהה לעץ הרשמי.","לפתוח"))return;
+  if(a==="off"&&!await appConfirm("להסתיר את העץ?","הוא ייעלם אצל כולם. הבחירות נשמרות ויחזרו אם ייפתח שוב.","להסתיר",true))return;
+  brkAdm(a,{},{import:"הזוגות עודכנו",on:"העץ פתוח לשחקנים",off:"העץ הוסתר"}[a]||"");
+});
+document.addEventListener("change",e=>{const t=e.target.closest&&e.target.closest("[data-xbw]");if(!t)return;t.blur();brkAdm("win",{n:+t.dataset.xbw,t:t.value},"עודכן");});
 
 
 
