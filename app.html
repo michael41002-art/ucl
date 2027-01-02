@@ -667,6 +667,9 @@ main .wrap>:empty{display:none}.wsw+.rounds{margin-top:0}
 .alb-i{position:sticky;bottom:8px;margin:0;border-radius:14px;padding:12px 14px;background:#16233F;color:#fff;box-shadow:0 0 0 1px #55648A;font-size:14px;line-height:1.5;text-align:center}
 @media (prefers-reduced-motion:no-preference){.alb:not(.still) .nw{animation:albop .6s .25s cubic-bezier(.2,.9,.3,1.3) backwards}@keyframes albop{from{transform:rotateY(90deg) scale(.85)}}}
 .alb-c{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:12px 0 0;border:0;padding:8px 14px;text-align:start}.alb-c>span:nth-child(2){flex:1;min-width:0}.alb-c b{display:block;font-weight:600}.alb-c small{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:var(--muted)}.alb-c em{flex:none;font-style:normal;font-size:14px;font-weight:600;color:var(--accent)}.alb-m{flex:none;display:flex}.alb-m i{width:30px;height:40px;border-radius:7px;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line)}.alb-m i+i{margin-inline-start:-10px;transform:rotate(-7deg)}.alb-m .no{background:var(--surface);border:1.5px dashed var(--muted);box-sizing:border-box}.alb-c.nw .alb-m i{box-shadow:0 0 0 2px #E0A526}
+.pf-k{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted)}.pf-k i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.pf-k .s,.pf-r .s{background:#D99A12}.pf-k .c,.pf-r .c{background:var(--accent)}.pf-k .o,.pf-r .o{background:var(--muted);opacity:.45}
+.pf-r{padding:10px 0;border-top:1px solid var(--line)}.pf-r p{display:flex;justify-content:space-between;gap:12px;margin:0;color:var(--ink)}.pf-r>div{display:flex;height:8px;margin:6px 0;border-radius:4px;overflow:hidden}.pf-r small{font-size:14px;line-height:1.5;color:var(--muted)}
  
 .brk-ic{display:block;color:var(--accent)}.brk-h h2,.brk-f h2{margin:0;font-size:24px;font-weight:600;line-height:1.3}.brk-h p,.brk-f p{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
 .brk-f{display:flex;flex-direction:column;gap:14px;min-height:calc(100dvh - 120px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}.brk-p{display:flex;gap:4px}.brk-p i{flex:1;height:6px;border-radius:3px;background:var(--line)}.brk-p i.on{background:var(--accent)}.brk-p i.now{background:var(--ink)}
@@ -802,8 +805,8 @@ const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(
 
 const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
 const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
-const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="53e7434",BUSY="השרת עמוס כרגע, מנסים שוב";
-const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
+const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="514fe4b",BUSY="השרת עמוס כרגע, מנסים שוב";
+let PRF;const call=(fn,...args)=>{const go=n=>{const t0=Date.now(),pr=PRF;PRF=undefined;const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args,p:pr}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}PRF=[fn+(fn==="api_state"&&d.result&&d.result.same?":same":""),Date.now()-t0];return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
 
 const S={data:null,staleTabs:{},token:lsGet("ucl-token"),tab:"games",round:lsGet("ucl-round"),drafts:{},saveState:{},openAll:new Set(),pick:null,join:false,loadErr:null,clockSkew:0};
@@ -1588,6 +1591,7 @@ function sysCards(){
   
   const T=X.triggers;
   C.trig='<div class="card"><h2>משימות אוטומטיות</h2>'+(T.error?'<p class="err2">'+esc(T.error)+'</p>':T.list.map(t=>'<div class="arow"><span class="names2">'+'<i class="ad-dot '+(t.n===1?'':t.n?'warn':'bad')+'" aria-hidden="true"></i>'+esc(t.he)+'<small class="meta2">'+(t.n===1?'פעיל':t.n?'רשום '+t.n+' פעמים':'חסר')+'</small></span></div>').join(""))+'<p class="muted2">עדכון אחרון: '+(X.sync.at?tf.format(new Date(X.sync.at))+' ('+ago(X.sync.at)+')':'עוד לא')+(X.sync.fails?' · '+X.sync.fails+' כשלים ברצף':'')+'</p>'+(X.sync.res?'<p class="muted2" dir="auto">'+esc(X.sync.res)+'</p>':'')+'<div class="row"><button type="button" class="btn ghost small" data-ax="sysTrig">בדיקה ותיקון של המשימות</button><button type="button" class="btn ghost small" data-ax="sysCache">ניקוי מטמון</button></div></div>';
+  C.perf=perfHtml(X.perf);
   
   const er=X.errs||[];
   C.errs='<div class="card"><div class="summary"><h2>תקלות</h2>'+(er.length?'<button type="button" class="btn ghost small" data-ax="errClear">ניקוי הרשימה</button>':'')+'</div><p>'+(er.length?'מה שנשבר אצל השחקנים או בשרת, האחרון למעלה. בלי שמות ובלי פרטים אישיים.':'לא דווחה אף תקלה.')+'</p>'+er.map(r=>'<div class="arow"><span class="names2"><span dir="auto">'+esc(r.w)+'</span><small class="meta2" dir="ltr" style="text-align:end;overflow-wrap:anywhere">'+esc(r.m)+'</small><small class="meta2">'+(r.n===1?'פעם אחת':r.n+' פעמים')+(r.players?', '+(r.players===1?'אצל שחקן אחד':'אצל '+r.players+' שחקנים'):'')+(r.dev.length?', '+r.dev.map(esc).join(" ו־"):'')+'. לאחרונה '+ago(r.last)+(r.build?', גרסה <bdi>'+esc(r.build)+'</bdi>':'')+'</small></span></div>').join("")+'</div>';
@@ -1596,6 +1600,24 @@ function sysCards(){
   
   C.exp='<div class="card"><h2>גיבוי ידני</h2><p>הורדה של לשונית כקובץ CSV. בלי קודים, אסימונים, מיילים והתראות.</p><div class="row"><select id="sysExp">'+SYS_EXPORT.map(e=>'<option value="'+e[0]+'">'+e[1]+'</option>').join("")+'</select><button type="button" class="btn ghost small" data-ax="sysExport">הורדה</button></div></div>';
   return C;
+}
+
+const PERF_HE={"api_state":"טעינת הנתונים","api_state:same":"רענון בלי חדש","api_pick":"שמירת ניחוש","api_picks":"שמירת כמה ניחושים","api_live":"משחקים חיים","api_league":"טבלאות הליגות","api_leaguestats":"סטטיסטיקות ליגה",
+  "api_preview":"נתוני משחק","api_previews":"נתוני משחקים מראש","api_chat":"צ'אט","api_chat_send":"שליחת הודעה","api_chat_react":"תגובה בצ'אט","api_answer":"תשובה לשאלה","api_joker":"ג'וקר","api_bonus":"בחירת בונוס","api_bracket":"עץ הנוקאאוט",
+  "api_push_pending":"התראות","api_admin":"מסך הניהול","api_admin_dash":"לוח הבקרה","api_admin_health":"בדיקת המערכת","api_pvp_inbox":"הזמנות לדו-קרב","api_pvp_poll":"מהלך בדו-קרב"};
+const perfSec=ms=>(ms/1000).toFixed(1)+" שנ'";
+function perfRow(r,mx){
+  const sheet=Math.min(r.sheet,r.ms),own=r.ms-sheet,rest=r.total==null?null:Math.max(0,r.total-r.ms),bar=(c,v)=>v?'<i class="'+c+'" style="width:'+Math.round(v/mx*1000)/10+'%"></i>':"";
+  return '<div class="pf-r"><p><b>'+(PERF_HE[r.fn]||'<bdi>'+esc(r.fn.replace(/^api_/,""))+'</bdi>')+'</b><span>'+(rest==null?perfSec(r.ms)+" בשרת":perfSec(r.ms+rest))+'</span></p><div aria-hidden="true">'+bar("s",sheet)+bar("c",own)+bar("o",rest)+'</div>'
+    +'<small>גיליון '+perfSec(sheet)+', קוד '+perfSec(own)+(rest==null?"":", Google והרשת "+perfSec(rest))+'. '+(r.n===1?"פעם אחת":r.n+" פעמים")+(r.slow?", "+r.slow+"% מעל 2 שניות בשרת":"")+'</small></div>';
+}
+function perfHtml(P){
+  if(!P)return '<div class="card"><p>המדידה תופיע אחרי העדכון הבא של השרת.</p></div>';
+  const y=P.sync,mx=Math.max(1,...P.rows.map(r=>Math.max(r.total||0,r.ms)));
+  return '<div class="card"><h2>מהירות השרת</h2>'+(y?'<p>עדכון התוצאות האחרון: '+perfSec(y.ms)+', '+y.req+' פניות ל-ESPN'+(y.fail?', '+y.fail+' נכשלו':"")+'.</p>':"")
+    +'<p class="pf-k"><span><i class="s"></i>גיליון</span><span><i class="c"></i>הקוד שלנו</span><span><i class="o"></i>Google והרשת</span></p>'
+    +(P.rows.length?P.rows.map(r=>perfRow(r,mx)).join(""):'<p>עוד אין מדידות.</p>')
+    +'<p class="muted2">ממוצעים של עד 7 הימים האחרונים. נשמרים רק שם הפעולה והזמן, בלי מי ביצע אותה.</p></div>';
 }
 
 function sysPart(k){const C=sysCards();return typeof C==="string"?C:(C[k]||"");}
@@ -2784,6 +2806,7 @@ function renderAdmin(){
   else body=P.status+(maintOn()?sysPart("maint"):"")+admMore([
     admTool("rules","חוקי ניקוד וסימולציה",rulesHtml,"מה היה קורה עם חוקים אחרים"),
     admTool("errs","תקלות",()=>sysPart("errs"),"מה נשבר אצל השחקנים"),
+    admTool("perf","מהירות השרת",()=>sysPart("perf"),"כמה זמן לוקחת כל פעולה, ולמה"),
     admTool("integ","תקינות הנתונים",()=>S.sys?sysPart("top")+sysPart("integ"):sysPart("top"),"בדיקה של הגיליון"),
     admTool("trig","משימות אוטומטיות ומטמון",()=>sysPart("trig"),"מה רץ ומתי"),
     admTool("sheets","הלשוניות בגיליון",()=>sysPart("sheets"),"כמה שורות בכל אחת"),
