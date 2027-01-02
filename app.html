@@ -675,6 +675,7 @@ main .wrap>:empty{display:none}.wsw+.rounds{margin-top:0}
 .brk-b{display:flex;gap:10px}.brk-b button{flex:1}.brk-b button:disabled{visibility:hidden}
 .brk-t{display:block;width:100%;max-width:400px;margin:0 auto}.brk-t path{fill:none;stroke:var(--line);stroke-width:1.5}.brk-t text{font-weight:600;font-size:11px;text-anchor:middle;dominant-baseline:central;direction:ltr}.brk-t g{cursor:pointer;outline:none}.brk-t .c{stroke:var(--muted);stroke-width:1}.brk-t .no{fill:var(--bg);stroke:var(--line);stroke-width:1.5}.brk-t .ok{fill:#D99A12}.brk-t .c.out{fill:var(--bg);stroke-dasharray:3 3}.brk-t text.out{fill:var(--muted);text-decoration:line-through}.brk-t g[aria-pressed=true] .c,.brk-t g:focus-visible .c{stroke:var(--ink);stroke-width:3.5}
 .brk-i{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 4px;min-height:48px;margin:0;font-size:15px;line-height:1.5;text-align:center}.brk-i button{min-height:44px;margin-inline-start:8px;border:0;border-radius:12px;padding:0 16px;background:var(--accent-soft);font-weight:600}
+.brk-s{display:flex;flex-direction:column;gap:14px}.brk-s b{font-size:17px;font-weight:600}.brk-s p{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
 .brk-a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}.brk-a+.brk-a{border-top:1px solid var(--line)}
 </style>
 </head>
@@ -801,7 +802,7 @@ const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(
 
 const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
 const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
-const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="b948c02",BUSY="השרת עמוס כרגע, מנסים שוב";
+const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="53e7434",BUSY="השרת עמוס כרגע, מנסים שוב";
 const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
 
@@ -4210,7 +4211,7 @@ function renderTableInner(){
   }
   h+='<div id="recapSlot"></div><section class="sn-more"><h2>עוד על החבורה</h2>'
     +(lastDoneRound()?moreRow('data-x="story"',"סיפור המחזור","המנצח, ההפתעה והפספוס","לצפייה")+(d.me?moreRow('data-x="tmom"',"מה השתנה במחזור","הטבלה זזה משחק אחרי משחק","לצפייה"):""):"")
-    +(d.me&&d.bracket?moreRow('data-x="brk" aria-haspopup="dialog"',"עץ הנוקאאוט",brkOpen(d.bracket)?"פתוח למילוי עד "+brkUntil(d.bracket):"לוח נפרד, עם העצים של כולם","לצפייה"):"")+(d.me?albumRow(d.me.name,true):"")
+    +(d.me&&(d.bracket||brkSoon())?moreRow('data-x="brk" aria-haspopup="dialog"',"עץ הנוקאאוט",!d.bracket?"ליגת האלופות, נפתח אחרי ההגרלה":brkOpen(d.bracket)?"פתוח למילוי עד "+brkUntil(d.bracket):"לוח נפרד, עם העצים של כולם","לצפייה"):"")+(d.me?albumRow(d.me.name,true):"")
     +moreRow('data-x="snOpen" data-k="stats"',"שיאים וסטטיסטיקות","מי נועז, מי צפוי ומי מדויק בכל ליגה","לצפייה")
     +moreRow('data-x="share" data-k="table"',"תמונה של הטבלה","כל השמות והנקודות, לקבוצה בוואטסאפ","לשתף")+'</section></div>';
   const a=document.activeElement,key=a&&el.contains(a)?snKey(a):"";
@@ -4946,8 +4947,18 @@ function brkPick(b,n,t){const p=brkMine(b);p[n]=t;outSave("brk","x",brkClean(b.t
 
 const brkUntil=b=>esc(fFull.format(new Date(b.lockAt)));
 const BRK_ICO='<svg class="brk-ic" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v8h12V6M13 14v6M21 34v-8h12v8M27 26v-6M13 20h14"/><circle cx="20" cy="20" r="4.5" fill="currentColor" stroke="none"/></svg>';
+
+const BRK_SOON=Date.parse("2027-03-09T17:45:00Z"),BRK_HIDE="ucl-brksoon";
+const brkSoon=()=>!S.data.bracket&&now()<BRK_SOON;
+function brkSoonHtml(){
+  const no=Array.from({length:16},()=>({en:"",heb:""}));
+  return '<div class="brk-h"><h2>נפתח אחרי ההגרלה</h2><p>ההגרלה של שמינית הגמר בליגת האלופות צפויה בסוף פברואר. אחריה ממלאים את כל הדרך עד הגביע, עד השריקה הראשונה ב-9 במרץ.</p></div>'+brkTreeHtml({teams:no},[],{})
+    +'<div class="brk-s"><div><b>15 בחירות</b><p>בכל משחק בוחרים מי עולה, מהשמינית ועד האלופה. אפשר לשנות עד הנעילה.</p></div><div><b>עד 32 נקודות</b><p>נקודה לכל קבוצה שעולה מהשמינית, 2 מרבע הגמר, 4 מחצי הגמר ו-8 לאלופה.</p></div><div><b>לוח נפרד</b><p>העץ לא משפיע על הטבלה הראשית. העצים של כולם נחשפים אחרי הנעילה.</p></div></div>'
+    +(lsGet(BRK_HIDE)?"":'<button type="button" class="mn-b2" data-x="brkHide">הבנתי, להסתיר את הכרטיס</button>');
+}
 function brkCardHtml(){
-  const b=S.data.bracket;if(!b||!S.data.me)return "";
+  const b=S.data.bracket;if(!S.data.me)return "";
+  if(!b)return brkSoon()&&!lsGet(BRK_HIDE)?'<button type="button" class="sn-card alb-c" data-x="brk" aria-haspopup="dialog"><span aria-hidden="true">'+BRK_ICO+'</span><span><b>עץ הנוקאאוט בדרך</b><small>ליגת האלופות, נפתח אחרי ההגרלה</small></span><em>מה זה?</em></button>':"";
   const p=brkMine(b),n=p.filter(Boolean).length,open=brkOpen(b);let t,s,go="לעץ",nw=false;
   if(open){
     if(n<15){t="עץ הנוקאאוט פתוח";s=(n?n+" מתוך 15 בחירות, עד ":"15 בחירות, עד ")+brkUntil(b);go=n?"להמשיך":"למלא";nw=true;}
@@ -4992,7 +5003,7 @@ function brkInfo(b,p,N,edit){
   return '<p class="brk-i" aria-live="polite"><span><b>'+esc(brkHe(b,t))+'</b>, '+s+'</span>'+(edit?'<button type="button" data-x="brkGo" data-i="'+n+'">לשנות</button>':"")+'</p>';
 }
 function brkHtml(N){
-  const b=S.data.bracket;if(!b)return '<p class="sn-note">העץ לא פתוח כרגע.</p>';
+  const b=S.data.bracket;if(!b)return brkSoon()?brkSoonHtml():'<p class="sn-note">העץ לא פתוח כרגע.</p>';
   const open=brkOpen(b),mine=brkMine(b),nx=brkNext(mine),note='<p class="sn-note">הניקוד בעץ: נקודה לכל קבוצה שעולה מהשמינית, 2 מרבע הגמר, 4 מחצי הגמר ו-8 לאלופה. עולה מי שהמשיכה לשלב הבא, גם בהארכה או בפנדלים. זה לוח נפרד, והוא לא משפיע על הטבלה הראשית.</p>';
   if(open){
     
@@ -5017,6 +5028,7 @@ document.addEventListener("click",e=>{
     if(!N){openSn("brk",t.dataset.n||"");return;}
     N.a=t.dataset.n;N.t="";renderSn();top();const x=document.querySelector("#season .mn-x");if(x)x.focus({preventScroll:true});return;
   }
+  if(a==="brkHide"){lsSet(BRK_HIDE,"1");closeSn(true);renderAll();toast("הכרטיס הוסתר. ההסבר נשאר במסך הדירוג");return;}
   if(!N||!b)return;
   if(a==="brkT"){N.t=N.t===t.dataset.k?"":t.dataset.k;renderSn();return;}
   if(a==="brkTree"){N.tree=true;N.t="";renderSn();top();return;}
