@@ -662,6 +662,10 @@ main .wrap>:empty{display:none}.wsw+.rounds{margin-top:0}
 .mo-tb .mo-in{padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box;gap:12px}.mo-tb h2{margin:0;min-height:36px;padding-inline-end:48px;font-size:26px;font-weight:600;line-height:1.3}.mo-m{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:72px;box-sizing:border-box;border-radius:18px;padding:10px 16px;background:var(--surface);box-shadow:var(--shadow)}.mo-m b{display:block;font-size:16px;font-weight:600;line-height:1.3}.mo-m small{display:block;font-size:14px;color:var(--muted)}.mo-m strong{font-size:26px;font-weight:600;color:var(--hit)}.mo-m strong.z{color:var(--muted)}
 .mo-l{position:relative;flex:0 1 auto;height:100%;min-height:0;overflow:hidden;border-radius:18px;background:var(--surface)}.mo-l ol{position:absolute;inset:0;margin:0;padding:0;list-style:none}.mo-l li{position:absolute;inset:0 0 auto;height:48px;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr) 44px 48px;align-items:center;padding:0 14px;background:var(--surface)}.mo-l li.mo-me{z-index:1;background:var(--me)}.mo-l li>span{color:var(--muted);font-weight:600}.mo-l li b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mo-l .mo-me b,.mo-l .mo-me>span{font-weight:700;color:var(--ink)}.mo-l em{font-style:normal;font-size:14px;font-weight:600;color:var(--hit);opacity:0}.mo-l .got em{opacity:1}.mo-l strong{text-align:end;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}.mo-tb .mo-go{margin-top:auto;width:100%}
 @media (prefers-reduced-motion:no-preference){.mo-in{animation:moin .25s ease}@keyframes moin{from{opacity:0}}.mo-ab,.mo-hb{transition:background-color .45s}.mo-c small,.mo-r{transition:opacity .15s}.mo-g{transition:transform .45s .1s cubic-bezier(.3,.9,.3,1)}.mo-band{transition:transform .4s .1s cubic-bezier(.2,.9,.3,1)}.lock .mo-g span{animation:molk .38s cubic-bezier(.2,.9,.3,1.5)}@keyframes molk{from{transform:scale(1.16)}}.mo-l ol,.mo-l li{transition:transform .7s cubic-bezier(.3,.9,.3,1)}.mo-l em{transition:opacity .25s}.set .mo-l ol,.set .mo-l li{transition:none}}
+.alb{display:flex;flex-direction:column;gap:20px}.alb-h{display:flex;align-items:center;gap:14px}.alb-h strong{font-size:56px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.alb-h p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}.alb h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 8px;font-size:18px;font-weight:600}.alb h3 span{font-size:14px;font-weight:400;color:var(--muted)}
+.alb-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.alb-s{position:relative;height:112px;min-width:0;border:0;border-radius:14px;padding:0;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.alb-s i{position:absolute;inset:0;clip-path:polygon(0 74%,100% 56%,100% 100%,0 100%)}.alb-s b{position:absolute;inset:10px 6px auto;font-weight:600;line-height:1.15;overflow-wrap:anywhere}.alb-s em{position:absolute;inset:auto 6px 7px;font-style:normal;font-size:13px;font-weight:600}.alb-s.no{background:none;border:1.5px dashed var(--muted);box-shadow:none}.alb-s.no b{font-weight:500;color:var(--muted)}.alb-s.nw{box-shadow:0 0 0 3px #E0A526}.alb-s[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:1px}
+.alb-i{position:sticky;bottom:8px;margin:0;border-radius:14px;padding:12px 14px;background:#16233F;color:#fff;box-shadow:0 0 0 1px #55648A;font-size:14px;line-height:1.5;text-align:center}
+@media (prefers-reduced-motion:no-preference){.alb:not(.still) .nw{animation:albop .6s .25s cubic-bezier(.2,.9,.3,1.3) backwards}@keyframes albop{from{transform:rotateY(90deg) scale(.85)}}}
 </style>
 </head>
 <body>
@@ -787,7 +791,7 @@ const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(
 
 const devGet=(k,max)=>{try{const o=JSON.parse(lsGet("ucl-c-"+k)||"null");return o&&o.d&&Date.now()-o.at<max?o:null;}catch(e){return null;}};
 const devPut=(k,d)=>lsSet("ucl-c-"+k,d==null?null:JSON.stringify({at:Date.now(),d:d}));
-const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="f2a1886",BUSY="השרת עמוס כרגע, מנסים שוב";
+const API="https://script.google.com/macros/s/AKfycbyyBcBzjWO62UXWzQO_rAGViSNII3fQU-HK7u7IL0npJN86XAguAy8xHydLehCyneUJ/exec",BUILD="93c7e9e",BUSY="השרת עמוס כרגע, מנסים שוב";
 const call=(fn,...args)=>{const go=n=>{const ac=typeof AbortController==="function"?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),45000):0;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).catch(e=>{throw new Error(e&&e.name==="AbortError"?"השרת לא הגיב בזמן, נסו שוב":"אין חיבור לשרת, נסו שוב");}).then(r=>{if(!r.ok)throw new Error("בעיית חיבור לשרת, נסו שוב");return r.text();}).then(t=>{clearTimeout(to);let d;try{d=JSON.parse(t);}catch(x){throw new Error("השרת לא זמין כרגע, נסו שוב בעוד רגע");}if(d.error){if(d.error===BUSY&&n<3)return new Promise(w=>setTimeout(w,1000*(n+1)+Math.random()*800)).then(()=>go(n+1));throw new Error(/[\u0590-\u05FF]/.test(d.error)?d.error:"השרת עמוס כרגע, נסו שוב בעוד רגע");}return d.result;},e=>{clearTimeout(to);throw e;});};return go(0);};
 const errMsg=e=>(e&&e.message?String(e.message).replace(/^Error:\s*/,""):"משהו השתבש, נסו שוב");
 
@@ -4188,6 +4192,7 @@ function renderTableInner(){
   }
   h+='<div id="recapSlot"></div><section class="sn-more"><h2>עוד על החבורה</h2>'
     +(lastDoneRound()?moreRow('data-x="story"',"סיפור המחזור","המנצח, ההפתעה והפספוס","לצפייה")+(d.me?moreRow('data-x="tmom"',"מה השתנה במחזור","הטבלה זזה משחק אחרי משחק","לצפייה"):""):"")
+    +(d.me?albumRow(d.me.name,true):"")
     +moreRow('data-x="snOpen" data-k="stats"',"שיאים וסטטיסטיקות","מי נועז, מי צפוי ומי מדויק בכל ליגה","לצפייה")
     +moreRow('data-x="share" data-k="table"',"תמונה של הטבלה","כל השמות והנקודות, לקבוצה בוואטסאפ","לשתף")+'</section></div>';
   const a=document.activeElement,key=a&&el.contains(a)?snKey(a):"";
@@ -4227,7 +4232,8 @@ function seasonTab(name,row,isMe){
   o+=h.length>1?weekChart(h,name,d.players.length):'<p class="sn-note">הגרף יופיע אחרי שיהיו ניחושים בשני מחזורים.</p>';
   const adj=(d.adjust||[]).filter(a=>a.name===name);
   if(adj.length)o+='<div class="sn-card sn-pad"><h3>תיקוני נקודות</h3>'+adj.map(a=>'<div class="arow"><span class="names2">'+esc(a.reason)+'</span><b class="'+(a.pts>0?"pos":"neg")+'"><bdi dir="ltr">'+(a.pts>0?"+":"")+a.pts+'</bdi></b></div>').join("")+'</div>';
-  if(isMe)o+='<section class="sn-more">'+(d.players.length>1?moreRow('data-x="snOpen" data-k="rival"',"ראש בראש","מול כל אחד מהחבורה","לבחור"):"")+(bonusPending()?"":moreRow('data-tab="bonus"',"בונוס ושאלות עונתיות","הניחושים שלך שמורים","לצפייה"))+(arcadeOn()?moreRow('data-tab="arcade"',"אזור המשחקים","משחקים קצרים בין מחזור למחזור","לשחק"):"")+'</section>';
+  if(!isMe&&d.me)o+='<section class="sn-more">'+albumRow(name)+'</section>';
+  if(isMe)o+='<section class="sn-more">'+albumRow(name,true)+(d.players.length>1?moreRow('data-x="snOpen" data-k="rival"',"ראש בראש","מול כל אחד מהחבורה","לבחור"):"")+(bonusPending()?"":moreRow('data-tab="bonus"',"בונוס ושאלות עונתיות","הניחושים שלך שמורים","לצפייה"))+(arcadeOn()?moreRow('data-tab="arcade"',"אזור המשחקים","משחקים קצרים בין מחזור למחזור","לשחק"):"")+'</section>';
   return o;
 }
 function picksTab(name,isMe){
@@ -4372,9 +4378,9 @@ function renderSn(){
     return;
   }
   const s0=d.querySelector(".sn-scr"),top=s0?s0.scrollTop:0,a=document.activeElement,key=a&&d.contains(a)?snKey(a):"";
-  if(N.k==="stats"||N.k==="rules"){
-    const t=N.k==="rules"?"איך זה עובד":"שיאים וסטטיסטיקות";d.className="mn-ov";d.setAttribute("aria-label",t);
-    let b="";if(N.k==="rules")b=rulesSheet();else try{b=inGroup(()=>statsHtml()+groupStatsHtml());}catch(e){logErr("groupStatsHtml",e);}
+  if(N.k==="stats"||N.k==="rules"||N.k==="album"){
+    const t=N.k==="rules"?"איך זה עובד":N.k==="album"?"אלבום המדבקות":"שיאים וסטטיסטיקות";d.className="mn-ov";d.setAttribute("aria-label",t);
+    let b="";if(N.k==="rules")b=rulesSheet();else if(N.k==="album"){b=inGroup(()=>albumHtml(N));N.shown=true;}else try{b=inGroup(()=>statsHtml()+groupStatsHtml());}catch(e){logErr("groupStatsHtml",e);}
     d.innerHTML='<div class="mn-bar sn-bar"><b>'+t+'</b>'+x+'</div><div class="sn-scr"><div class="tstack">'+(b||'<p class="sn-note">הסטטיסטיקות יופיעו אחרי המשחקים הראשונים.</p>')+'</div></div>';
   }else{
     d.className="sn-sheet";d.setAttribute("aria-label",snTitle(N));
@@ -4744,12 +4750,12 @@ function bullNew(list){
   return nw;
 }
 function bullMoment(list){
-  const m=list[0],c=matchCols(m,isDark()),more=list.length-1,base=m.joker?m.minePts/2:m.minePts;
+  const op=albumOpened(list),m=list[0],c=matchCols(m,isDark()),more=list.length-1,base=m.joker?m.minePts/2:m.minePts;
   const sz=Math.min(nameSz(m.home,26,18),nameSz(m.away,26,18)),nm=(t,k,s)=>'<b class="mo-t '+k+'" style="--t:'+s.text+';--i:'+s.ink+';font-size:'+sz+'px">'+esc(t)+'</b>';
   momOpen("mo-b","בול: "+m.home+" "+m.hg+", "+m.away+" "+m.ag,
     '<div class="mo-art" style="--hp:'+c.h.tint+';--ap:'+c.a.tint+';--hf:'+c.h.full+';--af:'+c.a.full+'" aria-hidden="true"><i class="mo-ab"></i><i class="mo-hb"></i><i class="mo-sl"></i>'+nm(m.home,"h",c.h)+nm(m.away,"a",c.a)
     +'<div class="mo-c"><small>התוצאה</small><div class="mo-r"><span style="color:'+c.h.text+'">?</span><span style="color:'+c.a.text+'">?</span></div><small>הניחוש שלך</small><div class="mo-g"><span>'+m.mine.h+'</span><span>'+m.mine.a+'</span></div></div></div>'
-    +'<div class="mo-band"><b>בול</b><p aria-live="polite"></p><small>'+(more?(more===1?"ועוד בול אחד":"ועוד "+more+" בולים")+" מאז הביקור האחרון":"")+'</small><button type="button" class="mn-main mo-go" hidden>המשך</button></div>',
+    +'<div class="mo-band"><b>בול</b><p aria-live="polite"></p><small>'+(more?(more===1?"ועוד בול אחד":"ועוד "+more+" בולים")+" מאז הביקור האחרון":"")+(op?(more?"<br>":"")+(op===1?"נפתחה מדבקה חדשה באלבום":"נפתחו "+op+" מדבקות חדשות באלבום"):"")+'</small><button type="button" class="mn-main mo-go" hidden>המשך</button></div>',
     async(d,wait,on,M)=>{
       const R=[...d.querySelectorAll(".mo-r span")],G=[...d.querySelectorAll(".mo-g span")],V=[m.hg,m.ag],p=d.querySelector(".mo-band p"),still=calmUi();
       await wait(600);if(!on())return;
@@ -4836,6 +4842,61 @@ function tableMomentAuto(){
   if(now()-Math.max(...d.matches.filter(m=>m.round===r).map(kick))<7*864e5)tableMoment(r);
 }
 document.addEventListener("click",e=>{const t=e.target.closest('[data-x="tmom"]');if(t&&!S.mom)if(!tableMoment(lastDoneRound()))toast("אין שינויים במחזור הזה");});
+
+
+
+const ALB_LG=["eng","esp","ger","ita","isr"],ALB_SEEN="ucl-album";
+
+function albumPages(){
+  const lg={};
+  S.data.matches.forEach(m=>{if(m.note&&!m.final)return;[m.home,m.away].forEach(t=>{const k=ALB_LG.indexOf(m.league)>=0?m.league:m.league==="nat"?"nat":"";if(!lg[t])lg[t]=k;});});
+  return ALB_LG.concat("","nat").map(k=>({k:k,t:k===""?"קבוצות נוספות":k==="nat"?"נבחרות":LGN[k]||k,teams:Object.keys(lg).filter(t=>lg[t]===k).sort((a,b)=>a.localeCompare(b,"he"))})).filter(p=>p.teams.length);
+}
+
+function albumOf(name){
+  const o={};
+  S.data.matches.filter(m=>m.final&&m.all).sort(byKick).forEach(m=>{const x=m.all.find(y=>y.name===name);if(x&&snBase(x)===3)[m.home,m.away].forEach(t=>{const a=o[t]=o[t]||{n:0,m:m};a.n++;});});
+  return o;
+}
+const albumCount=(name,pages)=>{const o=albumOf(name);return (pages||albumPages()).reduce((s,p)=>s+p.teams.filter(t=>o[t]).length,0);};
+const albumTxt=n=>n===0?"עוד אין מדבקות":n===1?"מדבקה אחת":n+" מדבקות";
+
+function albumOpened(list){
+  const o=albumOf(S.data.me.name),c={};list.forEach(m=>[m.home,m.away].forEach(t=>{c[t]=(c[t]||0)+1;}));
+  return Object.keys(c).filter(t=>o[t]&&o[t].n<=c[t]).length;
+}
+
+function albumNew(){
+  let s=null;try{s=JSON.parse(lsGet(ALB_SEEN)||"null");}catch(e){}
+  const u=S.data.me.id,have=Object.keys(albumOf(S.data.me.name));if(!S.stale)lsSet(ALB_SEEN,JSON.stringify({u:u,t:have}));
+  return s&&s.u===u?have.filter(t=>s.t.indexOf(t)<0):[];
+}
+const albumRow=(name,me)=>{const P=albumPages(),all=P.reduce((s,p)=>s+p.teams.length,0);return all?moreRow('data-x="album" data-n="'+esc(name)+'" aria-haspopup="dialog"',me?"אלבום המדבקות":"האלבום של "+esc(name),albumCount(name,P)+" מתוך "+all+" מדבקות","לצפייה"):"";};
+const albInk=c=>mnCon(c,MN_WHITE)>=mnCon(c,MN_DARK)?MN_WHITE:MN_DARK;
+function albumInfo(N,o){
+  const t=N.t;if(!t)return "נגיעה במדבקה מציגה את הבול שפתח אותה";
+  const a=o[t];if(!a)return esc(t)+" עוד חסרה. בול במשחק שלה יפתח אותה.";
+  return "הבול שפתח אותה: "+esc(a.m.home)+" "+a.m.hg+", "+esc(a.m.away)+" "+a.m.ag+" ("+esc(ROUND_LABEL[a.m.round]||a.m.round)+")";
+}
+function albumHtml(N){
+  const me=S.data.me.name,name=S.data.players.some(p=>p.name===N.a)?N.a:me,mine=name===me,P=albumPages(),o=albumOf(name);
+  if(mine&&!N.nw)N.nw=albumNew();
+  const nw=mine?N.nw:[],all=P.reduce((s,p)=>s+p.teams.length,0),got=albumCount(name,P);
+  const card=t=>{const a=o[t],k=mnKit(t),b='<b style="font-size:'+nameSz(t,15,13)+'px'+(a?";color:"+albInk(k[0]):"")+'">'+esc(t)+'</b>';
+    return '<button type="button" class="alb-s'+(a?"":" no")+(nw.indexOf(t)>=0?" nw":"")+'" data-x="albT" data-n="'+esc(t)+'" aria-pressed="'+(N.t===t)+'"'+(a?' style="background:'+k[0]+'"':"")+' aria-label="'+esc(t)+", "+(a?(a.n===1?"בול אחד":a.n+" בולים"):"עוד חסרה")+'">'+b+(a?'<i style="background:'+k[1]+'"></i><em style="color:'+albInk(k[1])+'">'+(a.n===1?"בול אחד":a.n+" בולים")+'</em>':"")+'</button>';};
+  const fr=S.data.players.filter(p=>p.name!==name).map(p=>({n:p.name,c:albumCount(p.name,P)})).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n,"he"));
+  return '<div class="alb'+(N.shown?" still":"")+'"><div class="alb-h"><strong>'+got+'</strong><p>'+(mine?"":"האלבום של "+esc(name)+". ")+'מתוך '+all+' מדבקות. כל בול פותח את המדבקות של שתי הקבוצות.</p></div>'
+    +P.map(p=>{const n=p.teams.filter(t=>o[t]).length;return '<section><h3>'+esc(p.t)+'<span>'+(n===p.teams.length?"הושלם":n+" מתוך "+p.teams.length)+'</span></h3><div class="alb-g">'+p.teams.map(card).join("")+'</div></section>';}).join("")
+    +(fr.length?'<section class="sn-more"><h2>האלבומים של החברים</h2>'+fr.map(f=>moreRow('data-x="album" data-n="'+esc(f.n)+'"',esc(f.n)+(f.n===me?" (אני)":""),albumTxt(f.c),"לצפייה")).join("")+'</section>':"")
+    +'<p class="alb-i" aria-live="polite">'+albumInfo(N,o)+'</p></div>';
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest('[data-x="album"],[data-x="albT"]');if(!t||!S.data||!S.data.me)return;
+  if(t.dataset.x==="albT"){if(!S.sn)return;S.sn.t=t.dataset.n;renderSn();return;}
+  const n=t.dataset.n||S.data.me.name;
+  if(S.sn&&S.sn.k==="album"){S.sn.a=n;S.sn.t="";renderSn();const s=document.querySelector("#season .sn-scr"),x=document.querySelector("#season .mn-x");if(s)s.scrollTop=0;if(x)x.focus({preventScroll:true});}
+  else openSn("album",n);
+});
 
 
 
